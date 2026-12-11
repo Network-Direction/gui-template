@@ -1,11 +1,22 @@
+/*
+  sidebar.css
+  Control the formatting and layout of the sidebar component
+*/
+
 .layout {
   display: flex;
-  min-height: 100vh;
+  height: 100vh;         /* exactly one screen; main content scrolls itself if needed */
+  height: 100dvh;        /* mobile browsers: excludes the collapsing address bar */
 }
 
 .sidebar {
-  background-color: #1e293b;
-  color: #f8fafc;
+  background-color: var(--sidebar-bg);
+  color: var(--sidebar-text);
+  position: sticky;      /* stays in view while the page scrolls */
+  top: 0;
+  height: 100vh;         /* exactly one screen tall, so the toggle sits at the bottom */
+  box-sizing: border-box;
+  flex-shrink: 0;
   transition: width 0.25s ease;
   display: flex;
   flex-direction: column;
@@ -35,8 +46,8 @@
 
 .toggle-btn {
   background: none;
-  border: 1px solid #475569;
-  color: #f8fafc;
+  border: 1px solid var(--sidebar-border);
+  color: var(--sidebar-text);
   border-radius: 4px;
   cursor: pointer;
   padding: 0.25rem 0.5rem;
@@ -53,19 +64,58 @@
   align-items: center;
   gap: 0.75rem;
   padding: 0.75rem;
-  color: #cbd5e1;
+  color: var(--sidebar-link);
   text-decoration: none;
   border-radius: 6px;
   white-space: nowrap;
 }
 
 .nav-link:hover {
-  background-color: #334155;
+  background-color: var(--sidebar-hover);
   color: #ffffff;
 }
 
 .main-content {
   flex: 1;
+  min-width: 0;
+  overflow-y: auto;      /* scrollbar only appears when content is actually too long */
   padding: 2rem;
-  background-color: #f1f5f9;
+  background-color: var(--content-bg);
+}
+
+.nav-link.active {
+  background-color: var(--accent);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* Small screens */
+@media (max-width: 768px) {
+  .sidebar {
+    height: 100dvh;
+    padding: 1rem 0.5rem;
+  }
+
+  .sidebar.collapsed {
+    width: 56px;
+  }
+
+  /* Open sidebar floats over the content instead of squeezing it */
+  .sidebar.open {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    width: min(240px, 80vw);
+    box-shadow: 4px 0 16px rgba(0, 0, 0, 0.35);
+  }
+
+  /* Keep the content clear of the collapsed rail the open sidebar was occupying */
+  .sidebar.open + .main-content {
+    margin-left: 56px;
+  }
+
+  .main-content {
+    padding: 1rem;
+  }
 }

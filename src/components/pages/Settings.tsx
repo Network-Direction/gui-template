@@ -1,6 +1,6 @@
 function Settings() {
   return (
-    <div>
+    <div className="page-center">
       <h1>Settings</h1>
     </div>
   )

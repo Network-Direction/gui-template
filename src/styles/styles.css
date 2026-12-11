@@ -1,0 +1,83 @@
+/*
+styles.css
+The global stylesheet for the application
+*/
+
+
+/*
+-------------
+    Theme
+-------------
+*/
+
+/* Default theme settings */
+:root {
+  --sidebar-bg: #1e293b;
+  --sidebar-text: #f8fafc;
+  --sidebar-link: #cbd5e1;
+  --sidebar-border: #475569;
+  --sidebar-hover: #334155;
+  --accent: #2563eb;
+  --content-bg: #f1f5f9;
+  --content-text: #0f172a;
+}
+
+/* Dark theme settings (to override default) */
+[data-theme='dark'] {
+  --sidebar-bg: #0f172a;
+  --sidebar-hover: #1e293b;
+  --content-bg: #020617;
+  --content-text: #f1f5f9;
+}
+
+.theme-toggle {
+  margin-top: auto;   /* pins it to the bottom of the sidebar */
+  background: none;
+  border: none;
+  width: 100%;
+  cursor: pointer;
+  font: inherit;
+}
+
+
+/*
+---------------
+    Elements
+---------------
+*/
+*,
+*::before,
+*::after {
+  box-sizing: border-box;   /* padding is included in element sizes */
+}
+
+body {
+  margin: 0;                /* remove the browser's default 8px margin */
+  background-color: var(--content-bg);
+  color: var(--content-text);
+}
+
+
+/*
+--------------
+    Classes
+--------------
+*/
+
+/* Flex container that centres its content horizontally and vertically */
+.page-center {
+  display: flex;
+  justify-content: center; /* horizontal */
+  align-items: center;     /* vertical */
+  min-height: 100vh;
+}
+
+/* Inside the main area, fill the space left after the padding */
+.main-content .page-center {
+  min-height: 100%;
+}
+
+.page-center h1 {
+  margin: 0;
+  text-align: center;
+}

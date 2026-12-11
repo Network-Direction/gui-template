@@ -1,6 +1,6 @@
 function About() {
   return (
-    <div>
+    <div className="page-center">
       <h1>About</h1>
     </div>
   )
