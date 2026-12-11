@@ -1,11 +1,23 @@
-function Home() {
+/**
+ * @fileoverview The 'Home' page component
+ * Dummy page with no functionality, used as a template.
+ */
+
+
+/**
+ * The 'Home' template page.
+ */
+export function Home() {
   return (
     <div className="page stack">
+
+      {/* Header section. */}
       <header className="page-header">
         <h1>Home</h1>
         <p>Overview of your device or service.</p>
       </header>
 
+      {/* A grid of cards showing key metrics or status indicators for the device or service. */}
       <section className="grid">
         <div className="card">
           <span className="card-label">Status</span>
@@ -24,6 +36,7 @@ function Home() {
         </div>
       </section>
 
+      {/* A table showing recent activity or events related to the device or service. */}
       <section>
         <h2>Recent activity</h2>
         <div className="table-wrap">
@@ -55,8 +68,7 @@ function Home() {
           </table>
         </div>
       </section>
+    
     </div>
   )
 }
-
-export default Home

@@ -1,7 +1,11 @@
-/*
-  sidebar.css
-  Control the formatting and layout of the sidebar component
-*/
+/**
+ * sidebar.css
+ * Control the formatting and layout of the sidebar component
+ */
+
+/* =========================================
+  APP LAYOUT
+  ========================================= */
 
 .layout {
   display: flex;
@@ -88,6 +92,12 @@
   color: var(--accent-text);
   font-weight: 600;
 }
+
+
+
+/* =========================================
+   UTILITIES & MEDIA QUERIES
+   ========================================= */
 
 /* Small screens */
 @media (max-width: 768px) {

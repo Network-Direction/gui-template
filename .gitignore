@@ -1,4 +1,47 @@
+# ==========================================
+# Custom Files
+# ==========================================
+
+CLAUDE.md
+todo.md
+
+# ==========================================
+# Secrets & Environment Variables
+# ==========================================
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+*.local
+
+# ==========================================
+# Dependencies & Package Managers
+# ==========================================
+node_modules/
+.pnp
+.pnp.js
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+
+# ==========================================
+# Build Outputs & Caches
+# ==========================================
+dist/
+dist-ssr/
+build/
+out/
+.next/
+.vite/
+.cache/
+coverage/
+
+# ==========================================
 # Logs
+# ==========================================
 logs
 *.log
 npm-debug.log*
@@ -7,20 +50,30 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-node_modules
-dist
-dist-ssr
-*.local
+# ==========================================
+# Temporary Files
+# ==========================================
 
-# Editor directories and files
+*.tmp
+*.temp
+*.swp
+*.sw?
+
+
+# ==========================================
+# Operating System & IDE Files
+# ==========================================
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Editors & IDEs
 .vscode/*
 !.vscode/extensions.json
-.idea
-.DS_Store
+.idea/
 *.suo
 *.ntvs*
 *.njsproj
 *.sln
-*.sw?
 
-CLAUDE.md
