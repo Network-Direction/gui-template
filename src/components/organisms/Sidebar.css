@@ -72,7 +72,7 @@
 
 .nav-link:hover {
   background-color: var(--sidebar-hover);
-  color: #ffffff;
+  color: var(--sidebar-text);
 }
 
 .main-content {
@@ -85,7 +85,7 @@
 
 .nav-link.active {
   background-color: var(--accent);
-  color: #ffffff;
+  color: var(--accent-text);
   font-weight: 600;
 }
 
