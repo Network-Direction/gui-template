@@ -1,0 +1,104 @@
+/**
+ * themes.css
+ * The global stylesheet for the light and dark themes
+ */
+
+
+/* =========================================
+   VARIABLES & TOKENS
+   ========================================= */
+
+/* Global style (regardless of theme) */
+:root {
+  /* Sidebar (dark in both themes) */
+  --sidebar-text: #f8fafc;
+  --sidebar-link: #cbd5e1;
+  --sidebar-border: #475569;
+
+  /* Shape, depth, type */
+  --radius: 8px;
+  --radius-lg: 12px;
+  --focus-ring: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent);       /* Global, but relies on --accent, which is theme-based */
+  --font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* Light theme (default theme) */
+:root {
+  /* Surfaces */
+  --content-bg: #f8fafc;      /* page */
+  --surface: #ffffff;         /* cards, panels, inputs */
+  --surface-raised: #f1f5f9;  /* table headers, hovered rows */
+  --border: #e2e8f0;
+
+  /* Text */
+  --content-text: #0f172a;
+  --text-muted: #64748b;
+
+  /* Accent */
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-text: #ffffff;     /* text on accent backgrounds */
+
+  /* Status */
+  --success: #16a34a;
+  --warning: #d97706;
+  --danger: #dc2626;
+
+  /* Sidebar */
+  --sidebar-bg: #1e293b;
+  --sidebar-hover: #334155;
+
+  /* Shape, depth, type */
+  --shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 4px 12px rgba(15, 23, 42, 0.06);
+
+  /* Tell the browser about the color scheme */
+  color-scheme: light;
+}
+
+/* Dark theme overrides */
+[data-theme='dark'] {
+  /* Surfaces */
+  --content-bg: #0b1120;
+  --surface: #111827;
+  --surface-raised: #1e293b;
+  --border: #1f2a3d;
+
+  /* Text */
+  --content-text: #e2e8f0;
+  --text-muted: #94a3b8;
+
+  /* Accent */
+  --accent: #60a5fa;
+  --accent-hover: #93c5fd;
+  --accent-text: #0b1120;
+
+  /* Status */
+  --success: #4ade80;
+  --warning: #fbbf24;
+  --danger: #f87171;
+
+  /* Sidebar */
+  --sidebar-bg: #0f172a;
+  --sidebar-hover: #1e293b;
+
+  /* Shape, depth, type */
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 12px rgba(0, 0, 0, 0.3);
+
+  /* Tell the browser about the color scheme */
+  color-scheme: dark;
+}
+
+
+
+/* =========================================
+   APP LAYOUT
+   ========================================= */
+.theme-toggle {
+  margin-top: auto;   /* pins it to the bottom of the sidebar */
+  background: none;
+  border: none;
+  width: 100%;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+}

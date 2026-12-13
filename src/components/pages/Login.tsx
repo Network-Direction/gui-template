@@ -3,6 +3,8 @@
   Dummy page with no functionality, used as a template.
 */
 
+import { TextField } from "../molecules/TextField";
+
 /**
  * The 'Login' template page.
  * Displayed outside the standard layout (no sidebar)
@@ -15,17 +17,8 @@ export function Login() {
         <h1>Login</h1>
         <p className="text-muted">Sign in to continue.</p>
         
-        {/* Username */}
-        <div className="field">
-          <label htmlFor="username">Username</label>
-          <input id="username" className="input" type="text" autoComplete="username" />
-        </div>
-        
-        {/* Password */}
-        <div className="field">
-          <label htmlFor="password">Password</label>
-          <input id="password" className="input" type="password" autoComplete="current-password" />
-        </div>
+        <TextField label="Username" usage="username" type="text" placeholder="username" />
+        <TextField label="Password" usage="password" type="password" placeholder="current-password" />
 
         {/* Submit button */}
         <button className="btn btn-block" type="submit">Sign in</button>

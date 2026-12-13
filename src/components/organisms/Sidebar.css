@@ -1,16 +1,19 @@
 /**
- * sidebar.css
+ * Sidebar.css
  * Control the formatting and layout of the sidebar component
  */
+
 
 /* =========================================
   APP LAYOUT
   ========================================= */
 
-.layout {
-  display: flex;
-  height: 100vh;         /* exactly one screen; main content scrolls itself if needed */
-  height: 100dvh;        /* mobile browsers: excludes the collapsing address bar */
+.main-content {
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;      /* scrollbar only appears when content is actually too long */
+  padding: 2rem;
+  background-color: var(--content-bg);
 }
 
 .sidebar {
@@ -77,14 +80,6 @@
 .nav-link:hover {
   background-color: var(--sidebar-hover);
   color: var(--sidebar-text);
-}
-
-.main-content {
-  flex: 1;
-  min-width: 0;
-  overflow-y: auto;      /* scrollbar only appears when content is actually too long */
-  padding: 2rem;
-  background-color: var(--content-bg);
 }
 
 .nav-link.active {

@@ -6,42 +6,21 @@
 import { useEffect, useState } from 'react';
 import { NavLink } from 'react-router-dom';
 
+import './Sidebar.css';
+
+// Variables
+import { MOBILE_QUERY } from '../../config/responsive.ts';
+import { navItems } from '../../config/navigation.ts';
+
+// Molecules
+import { ThemeToggle } from '../molecules/ThemeToggle.tsx';
+
 // Icons from Font Awesome 6 (react-icons/fa6)
-import type { IconType } from 'react-icons';
 import {
   FaChevronLeft,
   FaChevronRight,
-  FaCircleInfo,
-  FaGear,
-  FaHouse,
-  FaMoon,
-  FaRightToBracket,
-  FaSun,
 } from 'react-icons/fa6';
 
-// Custom hooks
-import { useTheme } from '../../hooks/useTheme';
-
-// Custom styles
-import './Sidebar.css';
-
-// The type structure for a navigation item
-interface NavItem {
-  label: string;
-  path: string;
-  icon: IconType;
-}
-
-// The navigation items to load
-const navItems: NavItem[] = [
-  { label: 'Home', path: '/', icon: FaHouse },
-  { label: 'About', path: '/about', icon: FaCircleInfo },
-  { label: 'Settings', path: '/settings', icon: FaGear },
-  { label: 'Login', path: '/login', icon: FaRightToBracket },
-];
-
-// Define a small screen (responsive design)
-const MOBILE_QUERY = '(max-width: 768px)';
 
 /**
  * The sidebar component, displayed on the left side of the page.
@@ -52,9 +31,6 @@ export function Sidebar() {
   // Start collapsed on small screens, open on larger ones
   const [isOpen, setIsOpen] = useState(() => !window.matchMedia(MOBILE_QUERY).matches);
   
-  // Set the light/dark theme and toggle function from the custom hook
-  const { theme, toggleTheme } = useTheme();
-
   // Collapse or expand automatically when the screen crosses the breakpoint
   useEffect(() => {
     const mql = window.matchMedia(MOBILE_QUERY);
@@ -102,14 +78,7 @@ export function Sidebar() {
       </nav>
 
       {/* Theme toggle button */}
-      <button
-        className="nav-link theme-toggle"
-        onClick={toggleTheme}
-        aria-label="Toggle Theme"
-      >
-        <span className="nav-icon">{theme === 'light' ? <FaSun /> : <FaMoon />}</span>
-        {isOpen && <span className="nav-text">{theme === 'light' ? 'Dark Mode' : 'Light Mode'}</span>}
-      </button>
+      <ThemeToggle isOpen={isOpen} />
     </aside>
   );
 }

@@ -1,0 +1,29 @@
+/**
+ * StatusCard.css
+ * Control the formatting and layout of the status card component
+ */
+
+/* =========================================
+   APP LAYOUT
+   ========================================= */
+
+.card-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.card-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin: 0.25rem 0;
+}
+
+
+/*
+    Note:
+    The 'card' class is used to style the card container.
+    This is used in several components, so this is in `styles.css` instead of here.
+*/

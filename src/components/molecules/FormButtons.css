@@ -1,0 +1,15 @@
+/**
+ * FormButtons.css
+ * Control the formatting and layout of the save/cancel buttons component
+ */
+
+/* =========================================
+   APP LAYOUT
+   ========================================= */
+
+.button-form {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}

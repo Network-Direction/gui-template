@@ -3,6 +3,15 @@
  * Dummy page with no functionality, used as a template.
  */
 
+import './Home.css'
+
+// Atoms
+import { PageHeader } from '../atoms/PageHeader.tsx';
+import { StatusCard } from '../molecules/StatusCard.tsx';
+
+// Organisms
+import { StatusTable } from '../organisms/StatusTable.tsx';
+
 
 /**
  * The 'Home' template page.
@@ -10,63 +19,32 @@
 export function Home() {
   return (
     <div className="page stack">
-
-      {/* Header section. */}
-      <header className="page-header">
-        <h1>Home</h1>
-        <p>Overview of your device or service.</p>
-      </header>
+      <PageHeader title="Home" description="Overview of your device or service." />
 
       {/* A grid of cards showing key metrics or status indicators for the device or service. */}
       <section className="grid">
-        <div className="card">
-          <span className="card-label">Status</span>
-          <p className="card-value">Online</p>
-          <span className="badge badge-success">Healthy</span>
-        </div>
-        <div className="card">
-          <span className="card-label">Uptime</span>
-          <p className="card-value">12d 4h</p>
-          <span className="text-muted">Since last restart</span>
-        </div>
-        <div className="card">
-          <span className="card-label">Alerts</span>
-          <p className="card-value">2</p>
-          <span className="badge badge-warning">Needs attention</span>
-        </div>
+        <StatusCard title="Status" description="Online" badge={{ type: 'success', label: 'Healthy' }} />
+        <StatusCard title="Uptime" description="12d 4h" badge={{ type: 'success', label: 'Stable' }} />
+        <StatusCard title="Alerts" description="2" badge={{ type: 'warning', label: 'Needs attention' }} />
       </section>
 
       {/* A table showing recent activity or events related to the device or service. */}
       <section>
         <h2>Recent activity</h2>
-        <div className="table-wrap">
-          <table className="table">
-            <thead>
-              <tr>
-                <th>Event</th>
-                <th>Time</th>
-                <th>Status</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Firmware check</td>
-                <td>10:42</td>
-                <td><span className="badge badge-success">OK</span></td>
-              </tr>
-              <tr>
-                <td>Sensor calibration</td>
-                <td>09:15</td>
-                <td><span className="badge badge-warning">Warning</span></td>
-              </tr>
-              <tr>
-                <td>Cloud sync</td>
-                <td>08:03</td>
-                <td><span className="badge badge-danger">Failed</span></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+        <StatusTable
+          rows={[
+            { event: 'System reboot', time: '11:23', status: { type: 'success', label: 'OK' } },
+            { event: 'Network outage', time: '10:58', status: { type: 'danger', label: 'Failed' } },
+            { event: 'Firmware check', time: '10:42', status: { type: 'success', label: 'OK' } },
+            { event: 'Sensor calibration', time: '09:15', status: { type: 'warning', label: 'Warning' } },
+            { event: 'Cloud sync', time: '08:03', status: { type: 'danger', label: 'Failed' } },
+            { event: 'System reboot', time: '11:23', status: { type: 'success', label: 'OK' } },
+            { event: 'Network outage', time: '10:58', status: { type: 'danger', label: 'Failed' } },
+            { event: 'Firmware check', time: '10:42', status: { type: 'success', label: 'OK' } },
+            { event: 'Sensor calibration', time: '09:15', status: { type: 'warning', label: 'Warning' } },
+            { event: 'Cloud sync', time: '08:03', status: { type: 'danger', label: 'Failed' } },
+          ]}
+        />
       </section>
     
     </div>

@@ -1,0 +1,21 @@
+/**
+ * ToggleRow.css
+ * Control the formatting and layout of the ToggleRow component
+ */
+
+/* =========================================
+   APP LAYOUT
+   ========================================= */
+
+/* Toggle row used in settings lists */
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.setting-row:last-child { border-bottom: none; }
+.setting-row p { margin: 0; }
+

@@ -1,0 +1,16 @@
+/**
+ * MainLayout.css
+ * Control the formatting and layout of the main app content
+ */
+
+
+/* =========================================
+  APP LAYOUT
+  ========================================= */
+
+.layout {
+  display: flex;
+  height: 100vh;         /* exactly one screen; main content scrolls itself if needed */
+  height: 100dvh;        /* mobile browsers: excludes the collapsing address bar */
+}
+

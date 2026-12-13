@@ -4,73 +4,11 @@
  */
 
 
- /* =========================================
-   1. VARIABLES & TOKENS
+/* =========================================
+   RESET & BASE ELEMENTS
    ========================================= */
-
-/* Global theme */
-:root {
-  /* Surfaces */
-  --content-bg: #f8fafc;      /* page */
-  --surface: #ffffff;         /* cards, panels, inputs */
-  --surface-raised: #f1f5f9;  /* table headers, hovered rows */
-  --border: #e2e8f0;
-
-  /* Text */
-  --content-text: #0f172a;
-  --text-muted: #64748b;
-
-  /* Accent */
-  --accent: #2563eb;
-  --accent-hover: #1d4ed8;
-  --accent-text: #ffffff;     /* text on accent backgrounds */
-
-  /* Status */
-  --success: #16a34a;
-  --warning: #d97706;
-  --danger: #dc2626;
-
-  /* Sidebar (dark in both themes) */
-  --sidebar-bg: #1e293b;
-  --sidebar-text: #f8fafc;
-  --sidebar-link: #cbd5e1;
-  --sidebar-border: #475569;
-  --sidebar-hover: #334155;
-
-  /* Shape, depth, type */
-  --radius: 8px;
-  --radius-lg: 12px;
-  --shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 4px 12px rgba(15, 23, 42, 0.06);
-  --focus-ring: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent);
-  --font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-
-  color-scheme: light;
-}
-
-/* Dark theme overrides */
-[data-theme='dark'] {
-  --content-bg: #0b1120;
-  --surface: #111827;
-  --surface-raised: #1e293b;
-  --border: #1f2a3d;
-
-  --content-text: #e2e8f0;
-  --text-muted: #94a3b8;
-
-  --accent: #60a5fa;
-  --accent-hover: #93c5fd;
-  --accent-text: #0b1120;
-
-  --success: #4ade80;
-  --warning: #fbbf24;
-  --danger: #f87171;
-
-  --sidebar-bg: #0f172a;
-  --sidebar-hover: #1e293b;
-
-  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 12px rgba(0, 0, 0, 0.3);
-
-  color-scheme: dark;   /* native scrollbars, inputs and checkboxes follow the theme */
+*, *::before, *::after {
+  box-sizing: border-box;
 }
 
 /* Keyboard focus is always visible, in both themes */
@@ -84,14 +22,6 @@
   background: color-mix(in srgb, var(--accent) 30%, transparent);
 }
 
-
-
-/* =========================================
-   2. RESET & BASE ELEMENTS
-   ========================================= */
-*, *::before, *::after {
-  box-sizing: border-box;
-}
 
 body {
   margin: 0;                /* remove the browser's default 8px margin */
@@ -134,14 +64,8 @@ hr {
 
 
 /* =========================================
-   3. APP LAYOUT
+   APP LAYOUT
    ========================================= */
-
-/* Inside the main area, fill the space left after the padding */
-.main-content .page-center {
-  min-height: 100%;
-  padding: 0;
-}
 
 /* Flex container that centres its content horizontally and vertically */
 .page-center {
@@ -151,6 +75,12 @@ hr {
   min-height: 100vh;
   min-height: 100dvh;
   padding: 1rem;
+}
+
+/* Inside the main area, fill the space left after the padding */
+.main-content .page-center {
+  min-height: 100%;
+  padding: 0;
 }
 
 .page-center h1 {
@@ -164,41 +94,24 @@ hr {
   margin: 0 auto;
 }
 
-.page-header {
-  margin-bottom: 1.5rem;
-}
-
-.page-header h1 {
-  margin: 0 0 0.25rem;
-}
-
-.page-header p {
-  margin: 0;
-  color: var(--text-muted);
-}
-
-/* Responsive grid: as many columns as fit, never narrower than 240px */
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
-  gap: 1rem;
-}
-
 .stack {
   display: flex;
   flex-direction: column;
   gap: 1rem;
 }
 
-.theme-toggle {
-  margin-top: auto;   /* pins it to the bottom of the sidebar */
-  background: none;
-  border: none;
+.input,
+.select {
   width: 100%;
-  cursor: pointer;
+  padding: 0.55rem 0.75rem;
   font: inherit;
-  text-align: left;
+  color: var(--content-text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
+
 
 /* Card */
 .card {
@@ -217,20 +130,6 @@ hr {
 
 .card p:last-child {
   margin-bottom: 0;
-}
-
-.card-label {
-  font-size: 0.8rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--text-muted);
-}
-
-.card-value {
-  font-size: 1.75rem;
-  font-weight: 700;
-  margin: 0.25rem 0;
 }
 
 .text-muted { color: var(--text-muted); }
@@ -282,95 +181,6 @@ hr {
   font-weight: 600;
 }
 
-.input,
-.select {
-  width: 100%;
-  padding: 0.55rem 0.75rem;
-  font: inherit;
-  color: var(--content-text);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
-}
-
-.input::placeholder { color: var(--text-muted); }
-
-.input:hover,
-.select:hover { border-color: var(--text-muted); }
-
-.input:focus,
-.select:focus {
-  outline: none;
-  border-color: var(--accent);
-  box-shadow: var(--focus-ring);
-}
-
-/* Toggle row used in settings lists */
-.setting-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.85rem 0;
-  border-bottom: 1px solid var(--border);
-}
-.setting-row:last-child { border-bottom: none; }
-.setting-row p { margin: 0; }
-
-/* Badges */
-.badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.15rem 0.6rem;
-  font-size: 0.8rem;
-  font-weight: 600;
-  border-radius: 999px;
-  color: var(--badge-color, var(--text-muted));
-  background: color-mix(in srgb, var(--badge-color, var(--text-muted)) 15%, transparent);
-}
-.badge::before {
-  content: '';
-  width: 0.45rem;
-  height: 0.45rem;
-  border-radius: 50%;
-  background: currentColor;
-}
-.badge-success { --badge-color: var(--success); }
-.badge-warning { --badge-color: var(--warning); }
-.badge-danger  { --badge-color: var(--danger); }
-
-/* Tables: wrap in .table-wrap so wide tables scroll on small screens */
-.table-wrap {
-  overflow-x: auto;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  background: var(--surface);
-}
-
-.table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.95rem;
-}
-.table th,
-.table td {
-  padding: 0.7rem 1rem;
-  text-align: left;
-  border-bottom: 1px solid var(--border);
-  white-space: nowrap;
-}
-.table th {
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--text-muted);
-  background: var(--surface-raised);
-}
-.table tbody tr:last-child td { border-bottom: none; }
-.table tbody tr:hover { background: var(--surface-raised); }
-
 /* Login: narrow card centred on a full-screen page */
 .auth-card {
   width: 100%;
@@ -384,7 +194,7 @@ hr {
 
 
 /* =========================================
-   4. UTILITIES & MEDIA QUERIES
+   UTILITIES & MEDIA QUERIES
    ========================================= */
 
 /* Respect users who ask for less motion */
