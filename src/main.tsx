@@ -5,10 +5,16 @@ import { createRoot } from 'react-dom/client'
 import './styles/themes.css'
 import './styles/styles.css'
 
+// The main app
 import App from './App.tsx'
+
+// The light/dark theme provider
+import { ThemeProvider } from './context/ThemeContext.tsx'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App />
+    <ThemeProvider>
+      <App />
+    </ThemeProvider>
   </StrictMode>,
 )
