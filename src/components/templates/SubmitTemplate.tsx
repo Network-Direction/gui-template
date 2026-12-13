@@ -1,5 +1,5 @@
 /**
- * @fileoverview Submit template
+ * @fileoverview SubmitTemplate
  * Creates a form within a card, and a number of text fields
  * Used with cases such as a login screen
  */

@@ -14,7 +14,7 @@ export function FormButtons() {
     return (
         <div className="button-form">
             <button className="btn" type="submit">Save changes</button>
-            <button className="btn btn-secondary" type="button">Cancel</button>
+            <button className="btn btn-secondary btn-danger" type="button">Cancel</button>
         </div>
     )
 }

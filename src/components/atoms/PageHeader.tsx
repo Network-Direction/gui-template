@@ -22,7 +22,7 @@ export function PageHeader({ title, description }: HeaderProps) {
     return (
         <header className="page-header">
             <h1>{title}</h1>
-            <p>{description}</p>
+            {description && <p>{description}</p>}
         </header>
     );
 };
