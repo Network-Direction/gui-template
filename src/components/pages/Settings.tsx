@@ -30,35 +30,3 @@ export function Settings() {
     />
   );
 }
-
-
-
-
-
-/**
- * The 'Settings' template page.
- */
-// export function Settings() {
-//   return (
-//     <div className="page stack">
-//       <PageHeader title="Settings" description="Configure how the application behaves." />
-
-//       {/* A form to configure settings for the application. */}
-//       <form className="card" onSubmit={(e) => e.preventDefault()}>
-//         <h2>General</h2>
-
-//         {/* Configure device name */}
-//         <TextField label="Device Name" usage="device-name" type="text" placeholder="My device" />
-
-//         {/* A dropdown to configure the region. */}
-//         <DropDown label="Region" usage="region" placeholder="Select a Region" options={["Europe", "North America", "Asia Pacific"]} />
-
-//         {/* A toggle to configure notifications. */}
-//         <ToggleRow label="Notifications" description="Receive alerts when something needs attention." defaultState='on'/>
-
-//         {/* Action buttons. */}   
-//         <FormButtons/> 
-//       </form>
-//     </div>
-//   )
-// }

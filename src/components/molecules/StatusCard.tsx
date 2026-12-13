@@ -9,7 +9,7 @@ import './StatusCard.css';
 import '../../styles/styles.css';
 import { Badge, type BadgeProps } from '../atoms/Badge.tsx';
 
-interface StatusCardProps {
+export interface StatusCardProps {
     title: string;
     description?: string;
     badge?: BadgeProps;
