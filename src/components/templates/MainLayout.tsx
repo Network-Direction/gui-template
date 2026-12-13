@@ -1,5 +1,5 @@
 /**
- * @fileoverview Main layout
+ * @fileoverview Main layout template
  * 
  * Defines the layout for the main app
  * Separate to the sidebar (<aside />)
