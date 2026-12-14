@@ -10,17 +10,22 @@ import { ToggleRow, type ToggleRowProps } from "../molecules/ToggleRow";
 import { FormButtons } from '../molecules/FormButtons.tsx';
 
 
-// New type, so components can be used as a discriminated union (select-case later on)
+// Let components be used as a discriminated union
 type FieldConfig = 
   | (TextFieldProps & { kind: "text" })
   | (DropDownProps & { kind: "dropdown" })
   | (ToggleRowProps & { kind: "toggle" });
 
+// Allow multiple cards
+type CardConfig = {
+  subheading?: string;
+  fields: FieldConfig[]
+}
+
 export interface FormTemplateProps {
   title: string;
   description: string;
-  subheading?: string;
-  fields: FieldConfig[]
+  cards: CardConfig[]
 }
 
 
@@ -31,25 +36,32 @@ export interface FormTemplateProps {
  * 
  * @param title - The title of the page
  * @param description - The description to add below the title
- * @param subheading - A smaller heading on the form
- * @param fields - An array of fields to add (text, dropdown, checkbox)
+ * @param cards - Details for each card
  */
-export function FormTemplate({ title, description, subheading, fields }: FormTemplateProps) {
+export function FormTemplate({ title, description, cards }: FormTemplateProps) {
   return (
     <div className="page stack">
       <PageHeader title={title} description={description}/>
 
-      <form className="card" onSubmit={(e) => e.preventDefault()}>
-        {subheading && <h2>{subheading}</h2>}
+      {/* One form for the whole page, so Save submits every card's fields */}
+      <form className="stack" onSubmit={(e) => e.preventDefault()}>
+        {cards.map((card, cardIndex) => (
+          <section
+            key={card.subheading ?? `card-${cardIndex}`}
+            className="card"
+          >
+            {card.subheading && <h2>{card.subheading}</h2>}
 
-        {fields.map((field, index) => {
-          switch (field.kind) {
-            case "text": return <TextField key={field.usage} {...field} />;
-            case "dropdown": return <DropDown key={field.usage} {...field} />;
-            case "toggle": return <ToggleRow key={`toggle-${index}`} {...field} />;
-          }
-        })}
+            {card.fields.map((field, index) => {
+              switch (field.kind) {
+                case "text": return <TextField key={field.usage} {...field} />;
+                case "dropdown": return <DropDown key={field.usage} {...field} />;
+                case "toggle": return <ToggleRow key={`toggle-${index}`} {...field}/>;
+              }})}
+          </section>
+        ))}
 
+        {/* Page-level buttons, shown once after the last card */}
         <FormButtons/>
       </form>
     </div>
