@@ -16,10 +16,6 @@ export function StatusGrid({ statusCards }: StatusGridProps) {
       { statusCards.map((card, index) => (
           <StatusCard key={`${index}-${card.title}`} {...card} />
       ))}
-
-      {/* <StatusCard title="Status" description="Online" badge={{ type: 'success', label: 'Healthy' }} />
-      <StatusCard title="Uptime" description="12d 4h" badge={{ type: 'success', label: 'Stable' }} />
-      <StatusCard title="Alerts" description="2" badge={{ type: 'warning', label: 'Needs attention' }} /> */}
     </section>
   );
 }

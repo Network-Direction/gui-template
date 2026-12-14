@@ -13,8 +13,8 @@ import { FormButtons } from '../molecules/FormButtons.tsx';
 // New type, so components can be used as a discriminated union (select-case later on)
 type FieldConfig = 
   | (TextFieldProps & { kind: "text" })
-  | (DropDownProps & {kind: "dropdown" })
-  | (ToggleRowProps) & {kind: "toggle"};
+  | (DropDownProps & { kind: "dropdown" })
+  | (ToggleRowProps & { kind: "toggle" });
 
 export interface FormTemplateProps {
   title: string;
