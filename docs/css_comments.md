@@ -30,12 +30,3 @@ File contents are grouped into these sections:
 </br></br>
 
 
-Show the start of each section:
-
-```css
-/* =========================================
-  APP LAYOUT
-  ========================================= */
-```
-
-

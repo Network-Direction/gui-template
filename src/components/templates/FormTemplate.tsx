@@ -3,6 +3,8 @@
  * Creates a page with a form, such as for a settings page
  */
 
+import type { FormEvent } from "react";
+import { useToast } from "../../hooks/useToast";
 import { PageHeader } from "../atoms/PageHeader";
 import { TextField, type TextFieldProps } from "../molecules/TextField";
 import { DropDown, type DropDownProps } from "../molecules/DropDown";
@@ -39,12 +41,25 @@ export interface FormTemplateProps {
  * @param cards - Details for each card
  */
 export function FormTemplate({ title, description, cards }: FormTemplateProps) {
+  // Hooks must be called at the top of the component, not inside the handler
+  const toast = useToast();
+
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+    // Stop the browser's default full-page form submit
+    e.preventDefault();
+
+    /**
+     * @todo Replace with the real save, and call toast.error() if it fails
+     */
+    toast.success("Changes saved");
+  };
+
   return (
     <div className="page stack">
       <PageHeader title={title} description={description}/>
 
       {/* One form for the whole page, so Save submits every card's fields */}
-      <form className="stack" onSubmit={(e) => e.preventDefault()}>
+      <form className="stack" onSubmit={handleSubmit}>
         {cards.map((card, cardIndex) => (
           <section
             key={card.subheading ?? `card-${cardIndex}`}

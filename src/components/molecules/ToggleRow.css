@@ -3,10 +3,6 @@
  * Control the formatting and layout of the ToggleRow component
  */
 
-/* =========================================
-   APP LAYOUT
-   ========================================= */
-
 /* Toggle row used in settings lists */
 .setting-row {
   display: flex;

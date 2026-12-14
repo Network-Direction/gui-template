@@ -1,0 +1,101 @@
+/**
+ * Toast.css
+ * Control the formatting and layout of a single toast notification
+ */
+
+.toast {
+  /* Colour for the edge and icon, overridden by each variant (same approach as .badge) */
+  --toast-color: var(--accent);
+
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: var(--surface);
+  color: var(--content-text);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--toast-color);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+
+  /* Let the toast be clicked, even though the container ignores pointer events */
+  pointer-events: auto;
+}
+.toast-success { --toast-color: var(--success); }
+.toast-error   { --toast-color: var(--danger); }
+.toast-info    { --toast-color: var(--accent); }
+
+.toast-icon {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  border-radius: 50%;
+  color: var(--toast-color);
+  background: color-mix(in srgb, var(--toast-color) 15%, transparent);
+}
+
+.toast-message {
+  flex: 1;
+  margin: 0;
+  overflow-wrap: anywhere;   /* long messages wrap, rather than overflow on small screens */
+}
+
+.toast:hover,
+.toast:focus-within {
+  animation-play-state: paused;
+}
+
+.toast-close {
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  padding: 0 0.25rem;
+  font: inherit;
+  font-size: 1.25rem;
+  line-height: 1;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.toast-close:hover { color: var(--content-text); }
+.toast-close:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+  border-radius: var(--radius);
+}
+
+/* Only animate for people who haven't asked for reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+  .toast {
+    /* animation: toast-slide-in 0.2s ease-out; */
+    animation: 
+        toast-slide-in 0.3s ease-out,
+        toast-slide-out ease 4.0s forwards;
+  }
+}
+
+@keyframes toast-slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes toast-slide-out {
+  from {
+    opacity: 1;
+    transform: translateY(0.5rem);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(0);
+  }
+}

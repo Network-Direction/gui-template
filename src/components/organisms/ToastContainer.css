@@ -1,0 +1,27 @@
+/**
+ * ToastContainer.css
+ * Control the position and stacking of the toast notifications
+ */
+
+.toast-container {
+  position: fixed;
+  bottom: 1rem;
+  right: 1rem;
+  z-index: 1000;   /* above the sidebar and page content */
+
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-width: 24rem;
+
+  /* The container can span a lot of the screen, so don't let it block clicks. Each toast turns this back on */
+  pointer-events: none;
+}
+
+/* Small screens: span the width, so toasts aren't cramped. Matches MOBILE_QUERY in config/responsive.ts */
+@media (max-width: 768px) {
+  .toast-container {
+    left: 1rem;
+    max-width: none;
+  }
+}

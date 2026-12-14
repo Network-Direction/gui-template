@@ -1,3 +1,9 @@
+/**
+ * @fileoverview The main entry point to the app
+ * Context provider for theme (light/dark)
+ * Context provider for toast popups
+ */
+
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 
@@ -12,10 +18,15 @@ import App from './App.tsx'
 // The light/dark theme provider
 import { ThemeProvider } from './context/ThemeContext.tsx'
 
+// The toast notification provider
+import { ToastProvider } from './context/ToastContext.tsx'
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <ThemeProvider>
-      <App />
+      <ToastProvider>
+        <App />
+      </ToastProvider>
     </ThemeProvider>
   </StrictMode>,
 )
