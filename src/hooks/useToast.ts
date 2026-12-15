@@ -1,5 +1,6 @@
 /**
  * @fileoverview A custom React hook to manage toast popups
+ * @exports useToast
  */
 
 

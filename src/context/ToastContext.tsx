@@ -1,5 +1,6 @@
 /**
  * @fileoverview Provider for the Toast pop up.
+ * @exports ToastProvider
  */
 
 import { useState, useRef, useCallback, useMemo, type ReactNode } from 'react';

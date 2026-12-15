@@ -21,11 +21,16 @@ import { ThemeProvider } from './context/ThemeContext.tsx'
 // The toast notification provider
 import { ToastProvider } from './context/ToastContext.tsx'
 
+// The modal handler
+import { ModalProvider } from './context/ModalContext.tsx'
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <ThemeProvider>
       <ToastProvider>
-        <App />
+        <ModalProvider>
+          <App />
+        </ModalProvider>
       </ToastProvider>
     </ThemeProvider>
   </StrictMode>,

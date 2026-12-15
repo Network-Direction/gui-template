@@ -4,13 +4,13 @@
 
 CLAUDE.md
 todo.md
+.claude/settings.local.json
 
 # ==========================================
 # Secrets & Environment Variables
 # ==========================================
 .env
 .env.local
-.env.*.local
 *.pem
 *.key
 *.local
@@ -38,6 +38,8 @@ out/
 .vite/
 .cache/
 coverage/
+*.tsbuildinfo
+.eslintcache
 
 # ==========================================
 # Logs
@@ -63,12 +65,16 @@ lerna-debug.log*
 # ==========================================
 # Operating System & IDE Files
 # ==========================================
-# Windows
+Windows
 Thumbs.db
 ehthumbs.db
 Desktop.ini
+.DS_Store
 
+
+# ==========================================
 # Editors & IDEs
+# ==========================================
 .vscode/*
 !.vscode/extensions.json
 .idea/

@@ -1,11 +1,3 @@
-/**
- * TextField.css
- * Control the formatting and layout of the TextField component
- */
-
-/* =========================================
-   APP LAYOUT
-   ========================================= */
 
 .input::placeholder { color: var(--text-muted); }
 

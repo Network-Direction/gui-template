@@ -1,7 +1,3 @@
-/**
- * Toast.css
- * Control the formatting and layout of a single toast notification
- */
 
 .toast {
   /* Colour for the edge and icon, overridden by each variant (same approach as .badge) */
@@ -71,7 +67,6 @@
 /* Only animate for people who haven't asked for reduced motion */
 @media (prefers-reduced-motion: no-preference) {
   .toast {
-    /* animation: toast-slide-in 0.2s ease-out; */
     animation: 
         toast-slide-in 0.3s ease-out,
         toast-slide-out ease 4.0s forwards;
