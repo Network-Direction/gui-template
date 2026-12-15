@@ -7,7 +7,7 @@
 import { useContext } from 'react';
 
 // Import context
-import { ToastContext } from '../context/toastContextObject'
+import { ToastContext } from '../context/toastContextObject';
 
 
 /**

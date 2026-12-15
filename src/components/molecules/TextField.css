@@ -4,10 +4,3 @@
 .input:hover,
 .select:hover { border-color: var(--text-muted); }
 
-.input:focus,
-.select:focus {
-  outline: none;
-  border-color: var(--accent);
-  box-shadow: var(--focus-ring);
-}
-

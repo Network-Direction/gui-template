@@ -7,7 +7,8 @@
 import { useEffect } from 'react';
 import type { ToastItem, ToastVariant } from '../../context/toastContextObject';
 
-import { DISMISS_AFTER_MS } from '../../config/toast'
+import { DISMISS_AFTER_MS } from '../../config/toast';
+import './Toast.css';
 
 // Icons for each variant
 import { type IconType } from 'react-icons';
@@ -16,8 +17,6 @@ import {
   FaCircleInfo,
   FaCircleExclamation
 } from "react-icons/fa6";
-
-import './Toast.css'
 
 
 export interface ToastProps extends ToastItem {

@@ -1,7 +1,3 @@
-/**
- * ToastContainer.css
- * Control the position and stacking of the toast notifications
- */
 
 .toast-container {
   position: fixed;
@@ -18,10 +14,8 @@
   pointer-events: none;
 }
 
-/* Small screens: span the width, so toasts aren't cramped. Matches MOBILE_QUERY in config/responsive.ts */
-@media (max-width: 768px) {
-  .toast-container {
-    left: 1rem;
-    max-width: none;
-  }
+/* Small screens: span the width, so toasts aren't cramped. The 'mobile' class is added by ToastContainer (via useIsMobile) */
+.toast-container.mobile {
+  left: 1rem;
+  max-width: none;
 }

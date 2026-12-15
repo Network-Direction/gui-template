@@ -11,7 +11,7 @@ import { Badge, type BadgeProps } from '../atoms/Badge.tsx';
 
 export interface StatusCardProps {
     title: string;
-    description?: string;
+    value: string;
     badge?: BadgeProps;
 }
 
@@ -19,16 +19,16 @@ export interface StatusCardProps {
 /**
  * A reusable status card.
  * 
- * @param props.title - The title of the status card.
- * @param props.description - An optional description of the status card.
- * @param props.badge - An optional badge to display on the status card.
+ * @param title - The title of the status card.
+ * @param value - The value to display in the card.
+ * @param badge - An optional badge to display on the status card.
  */
-export function StatusCard({ title, description, badge }: StatusCardProps) {
-    return (
-        <div className="card">
-            <span className="card-label">{title}</span>
-            <p className="card-value">{description}</p>
-            {badge && <Badge {...badge} />}
-        </div>
-    );
+export function StatusCard({ title, value, badge }: StatusCardProps) {
+  return (
+    <div className="card">
+      <span className="card-label">{title}</span>
+      <p className="card-value">{value}</p>
+      {badge && <Badge {...badge} />}
+    </div>
+  );
 };

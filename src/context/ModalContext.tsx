@@ -6,13 +6,13 @@
 
 import { useState, useCallback, useMemo, type ReactNode } from 'react';
 import { ModalContext, type ModalApi, type ModalItem, type ConfirmOptions } from './modalContextObjects';
-import { Modal } from '../components/molecules/Modal'
+import { Modal } from '../components/molecules/Modal';
 
 
 export function ModalProvider({ children }: { children: ReactNode }) {
   const [modal, setModal] = useState<ModalItem | null>(null);
 
-  // The promise: This will not resolve until the user clicks something
+  // The promise: This will not resolve until the user clicks something, or presses escape
   const confirm = useCallback((options: ConfirmOptions) => {
     // Saves the resolve, so the modal can answer later
     return new Promise<boolean>(resolve => {

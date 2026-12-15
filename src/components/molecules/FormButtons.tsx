@@ -4,7 +4,7 @@
  * @exports FormButtons
  */
 
-import './FormButtons.css'
+import './FormButtons.css';
 import { useModal } from '../../hooks/useModal';
 
 

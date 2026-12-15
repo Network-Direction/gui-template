@@ -5,9 +5,9 @@
 
 
 import { useRef, useEffect, useId } from 'react';
-import type { ModalVariant, ConfirmOptions } from '../../context/modalContextObjects'
+import type { ModalVariant, ConfirmOptions } from '../../context/modalContextObjects';
 
-import './Modal.css'
+import './Modal.css';
 
 // Icons for each variant
 import { type IconType } from 'react-icons';
@@ -36,6 +36,7 @@ const ICONS: Record<ModalVariant, IconType> = {
  * @param confirmLabel - The label on the confirm button
  * @param cancelLabel - The label on the cancel button
  * @param variant - Whether this is a 'default' or 'danger' style modal
+ * @param onDismiss - The function to dismiss the modal
  */
 export function Modal({
   title, message,
@@ -61,7 +62,7 @@ export function Modal({
       onClick={e => { if (e.target === e.currentTarget) onDismiss(false); }}  // Click on backdrop
     >
       <div className="modal-panel">
-        <h2 className="modal-title" id={titleId}>{/* icon (aria-hidden) */}
+        <h2 className="modal-title" id={titleId}>
           <span className="modal-icon" aria-hidden="true"><Icon /></span>
           {title}
         </h2>

@@ -1,11 +1,16 @@
 /**
   @fileoverview The 'Settings' page component
   Dummy page with no functionality, used as a template.
+  @exports Settings
 */
 
 import { FormTemplate } from "../templates/FormTemplate";
 
 
+/**
+ * The settings page, containing areas that can be configured.
+ * Each area is rendered in a separate card.
+ */
 export function Settings() {
   return (
     <FormTemplate

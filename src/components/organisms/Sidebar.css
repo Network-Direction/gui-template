@@ -1,16 +1,7 @@
 
-.main-content {
-  flex: 1;
-  min-width: 0;
-  overflow-y: auto;      /* scrollbar only appears when content is actually too long */
-  padding: 2rem;
-  background-color: var(--content-bg);
-}
-
 .sidebar {
   background-color: var(--sidebar-bg);
   color: var(--sidebar-text);
-  position: sticky;      /* stays in view while the page scrolls */
   top: 0;
   height: 100vh;         /* exactly one screen tall, so the toggle sits at the bottom */
   box-sizing: border-box;
@@ -80,38 +71,31 @@
 }
 
 
+/* Small screens. The 'mobile' class is added by Sidebar (via useIsMobile), so the breakpoint is only defined in config/responsive.ts */
+.sidebar.mobile {
+  height: 100dvh;
+  padding: 1rem 0.5rem;
+}
 
-/* =========================================
-   UTILITIES & MEDIA QUERIES
-   ========================================= */
+.sidebar.mobile.collapsed {
+  width: 56px;
+}
 
-/* Small screens */
-@media (max-width: 768px) {
-  .sidebar {
-    height: 100dvh;
-    padding: 1rem 0.5rem;
-  }
+/* Open sidebar floats over the content instead of squeezing it */
+.sidebar.mobile.open {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  width: min(240px, 80vw);
+  box-shadow: 4px 0 16px rgba(0, 0, 0, 0.35);
+}
 
-  .sidebar.collapsed {
-    width: 56px;
-  }
+/* Keep the content clear of the collapsed rail the open sidebar was occupying */
+.sidebar.mobile.open + .main-content {
+  margin-left: 56px;
+}
 
-  /* Open sidebar floats over the content instead of squeezing it */
-  .sidebar.open {
-    position: fixed;
-    top: 0;
-    left: 0;
-    z-index: 100;
-    width: min(240px, 80vw);
-    box-shadow: 4px 0 16px rgba(0, 0, 0, 0.35);
-  }
-
-  /* Keep the content clear of the collapsed rail the open sidebar was occupying */
-  .sidebar.open + .main-content {
-    margin-left: 56px;
-  }
-
-  .main-content {
-    padding: 1rem;
-  }
+.sidebar.mobile + .main-content {
+  padding: 1rem;
 }

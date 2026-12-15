@@ -4,31 +4,34 @@
  * @exports TextField
  */
 
-import './TextField.css'
+import './TextField.css';
 
 export interface TextFieldProps {
   label: string;
   usage: string;
   type?: string;
   placeholder?: string;
+  autoComplete?: string;
 }
 
 
 /**
  * A text field, used in a form, such as a login.
  * 
- * @param props.label - The label for the text field, and the id for the input element.
- * @param props.usage - The htmlFor value.
- * @param props.type - The value of the input field and type, such as 'username' or 'password'.
- * @param props.placeholder - The placeholder text for the input field.
- * 
- * @returns A text field component.
+ * @param label - The label text for the text field.
+ * @param usage - The input's id, and the label's htmlFor value, so they are linked.
+ * @param type - The value of the input field and type, such as 'text' or 'password'.
+ * @param placeholder - Hint text shown inside the empty input.
+ * @param autoComplete - What the browser may autofill, such as 'username' or 'current-password'.
  */
-export function TextField({ label, usage, type = "text", placeholder }: TextFieldProps) {
+export function TextField({ label, usage, type = "text", placeholder, autoComplete }: TextFieldProps) {
   return (
     <div className="field">
         <label htmlFor={usage}>{label}</label>
-        <input className="input" id={label} type={type} autoComplete={placeholder}/>
+        <input
+          className="input" id={usage} type={type} name={usage}
+          placeholder={placeholder} autoComplete={autoComplete}
+        />
     </div>
   )
 }

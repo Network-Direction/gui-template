@@ -2,6 +2,7 @@
  * @fileoverview The main entry point to the app
  * Context provider for theme (light/dark)
  * Context provider for toast popups
+ * Context provider for modals
  */
 
 import { StrictMode } from 'react'

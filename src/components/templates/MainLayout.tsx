@@ -5,12 +5,12 @@
  * Separate to the sidebar (<aside />)
  */
 
-import './MainLayout.css'
+import './MainLayout.css';
 
-import { Outlet } from 'react-router-dom'
+import { Outlet } from 'react-router-dom';
 
 // Organisms
-import { Sidebar } from '../organisms/Sidebar'
+import { Sidebar } from '../organisms/Sidebar';
 
 
 /**

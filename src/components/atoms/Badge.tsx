@@ -7,24 +7,24 @@
  * @exports BadgeProps
  */
 
-import './Badge.css'
+import './Badge.css';
 
 export interface BadgeProps {
-    type: 'success' | 'warning' | 'danger';
-    label: string;
+  type: 'success' | 'warning' | 'danger';
+  label: string;
 }
 
 
 /**
  * A reusable badge component.
  * 
- * @param props.type - The type of the badge (success, warning, danger).
- * @param props.label - The label for the badge.
+ * @param type - The type of the badge (success, warning, danger).
+ * @param label - The label for the badge.
  */
 export function Badge({ type, label }: BadgeProps) {
-    return (
-        <span className={`badge badge-${type}`}>
-            {label}
-        </span>
-    );
+  return (
+    <span className={`badge badge-${type}`}>
+      {label}
+    </span>
+  );
 };

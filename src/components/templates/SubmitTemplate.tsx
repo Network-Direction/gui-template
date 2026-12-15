@@ -42,7 +42,11 @@ export function SubmitTemplate({ title, description, textFields, submitLabel, ca
           <button className="btn btn-block" type="submit">{submitLabel}</button>
 
           {/* Cancel button is optional for forms like logins */}
-          {cancelLabel && <button className="btn btn-block btn-danger">{cancelLabel}</button>}
+          {cancelLabel && 
+            <button className="btn btn-block btn-danger" type="button">
+              {cancelLabel}
+            </button>
+          }
         </div>
       </form>
     </div>

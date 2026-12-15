@@ -12,7 +12,7 @@ import { ToggleRow, type ToggleRowProps } from "../molecules/ToggleRow";
 import { FormButtons } from '../molecules/FormButtons.tsx';
 
 
-// Let components be used as a discriminated union
+// Lets props be used as a discriminated union
 type FieldConfig = 
   | (TextFieldProps & { kind: "text" })
   | (DropDownProps & { kind: "dropdown" })
@@ -32,7 +32,7 @@ export interface FormTemplateProps {
 
 
 /**
- * A template for a page containing a more complex form within a card.
+ * A template for a page containing more complex forms.
  * This contains fields of different types.
  * Suitable for a configuration or settings page.
  * 
@@ -62,7 +62,7 @@ export function FormTemplate({ title, description, cards }: FormTemplateProps) {
       <form className="stack" onSubmit={handleSubmit}>
         {cards.map((card, cardIndex) => (
           <section
-            key={card.subheading ?? `card-${cardIndex}`}
+            key={card.subheading ? `card-${card.subheading}${cardIndex}` : `card-${card.subheading}`}
             className="card"
           >
             {card.subheading && <h2>{card.subheading}</h2>}

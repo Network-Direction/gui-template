@@ -21,14 +21,13 @@ export interface InfoCardProps {
  * 
  * @param subheading - The title on the card
  * @param contents - An array of InfoText, which contains the text to display, and optionally 'secondary' text formatting
- * @returns 
  */
 export function InfoCard({ subheading, contents }: InfoCardProps) {
   return (
     <div className="card" >
       <h2>{subheading}</h2>
-      {contents.map((entry) => (
-        <p className={entry.secondary ? "text-muted" : undefined}>
+      {contents.map((entry, index) => (
+        <p key={index} className={entry.secondary ? "text-muted" : undefined}>
           {entry.text}
         </p>
       ))}

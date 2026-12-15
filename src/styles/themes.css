@@ -1,12 +1,3 @@
-/**
- * themes.css
- * The global stylesheet for the light and dark themes
- */
-
-
-/* =========================================
-   VARIABLES & TOKENS
-   ========================================= */
 
 /* Global style (regardless of theme) */
 :root {
@@ -86,19 +77,4 @@
 
   /* Tell the browser about the color scheme */
   color-scheme: dark;
-}
-
-
-
-/* =========================================
-   APP LAYOUT
-   ========================================= */
-.theme-toggle {
-  margin-top: auto;   /* pins it to the bottom of the sidebar */
-  background: none;
-  border: none;
-  width: 100%;
-  cursor: pointer;
-  font: inherit;
-  text-align: left;
 }

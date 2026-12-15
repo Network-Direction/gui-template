@@ -1,0 +1,9 @@
+.theme-toggle {
+  margin-top: auto;   /* pins it to the bottom of the sidebar */
+  background: none;
+  border: none;
+  width: 100%;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+}

@@ -20,7 +20,8 @@ export interface StatusTableProps {
  * A status table displaying recent activity or events.
  * Each row shows event name, time, and status.
  * 
- * @param props.rows - An array of rows to display in the table, each containing event, time, and status information.
+ * @param title - The title of the table
+ * @param rows - An array of rows to display in the table, each containing event, time, and status information.
  */
 export function StatusTable({ title, rows }: StatusTableProps) {
   return (

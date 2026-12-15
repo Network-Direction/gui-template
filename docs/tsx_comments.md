@@ -13,7 +13,11 @@ When workarounds are needed (eg, something for a specific browser), use single l
 
 ## Top of File
 
+Starts with 'atom', 'molecule', etc, so they're easily recognisable when opened.
+
 Use the `@fileoverview` JSDoc to provide a brief description of the file. Place this as the first line in a multiline comment. Additional lines can provide more detail.
+
+Add `@exports` for all explicit exports
 
 Named imports are preferred to default imports. For example `import { Something } from ...`
 
@@ -28,7 +32,7 @@ Use explicit function exports rather than default exports.
 
 Function comments are multiline, and include a brief description of the function at the top. `@param` and `@return` may be useful, but omit if not needed.
 
-Do not include `@returns` for every standard react/html object.
+Do not include `@returns` for every standard react/html object, as it is clear what these are for.
 
 </br></br>
 

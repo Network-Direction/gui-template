@@ -4,6 +4,8 @@
  * @exports ThemeToggle
  */
 
+import './ThemeToggle.css';
+
 // Icons from Font Awesome 6 (react-icons/fa6)
 import {
   FaMoon,
@@ -22,7 +24,7 @@ export interface ThemeToggleProps {
 /**
  * Toggle button to change the theme
  * 
- * @param props.isOpen - A boolean value that states whether the sidebar is open
+ * @param isOpen - A boolean value that states whether the sidebar is open
  */
 export function ThemeToggle({ isOpen }: ThemeToggleProps) {
     // Set the light/dark theme and toggle function from the custom hook
@@ -32,7 +34,7 @@ export function ThemeToggle({ isOpen }: ThemeToggleProps) {
         <button
             className="nav-link theme-toggle"
             onClick={toggleTheme}
-            aria-label="Toggle Theme"
+            aria-label={theme}
         >
             <span className="nav-icon">{theme === 'light' ? <FaSun /> : <FaMoon />}</span>
             {isOpen && <span className="nav-text">{theme === 'light' ? 'Dark Mode' : 'Light Mode'}</span>}

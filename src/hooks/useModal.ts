@@ -7,7 +7,7 @@
 import { useContext } from 'react';
 
 // Import context
-import { ModalContext } from '../context/modalContextObjects'
+import { ModalContext } from '../context/modalContextObjects';
 
 
 /**

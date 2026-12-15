@@ -1,11 +1,3 @@
-/**
- * StatusTable.css
- * Control the formatting and layout of the status table component
- */
-
-/* =========================================
-   APP LAYOUT
-   ========================================= */
 
 /* Tables: wrap in .table-wrap so wide tables scroll on small screens */
 .table-wrap {

@@ -1,12 +1,11 @@
-/**
- * MainLayout.css
- * Control the formatting and layout of the main app content
- */
 
-
-/* =========================================
-  APP LAYOUT
-  ========================================= */
+.main-content {
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;      /* scrollbar only appears when content is actually too long */
+  padding: 2rem;
+  background-color: var(--content-bg);
+}
 
 .layout {
   display: flex;

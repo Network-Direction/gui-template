@@ -5,7 +5,7 @@
 import { useState, useEffect, type ReactNode } from 'react';
 
 // Import objects used in the context
-import { ThemeContext, type Theme } from './themeContextObject'
+import { ThemeContext, type Theme } from './themeContextObject';
 
 
 /**

@@ -159,6 +159,15 @@ hr {
 }
 
 
+.input:focus,
+.select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: var(--focus-ring);
+}
+
+
+
 
 /* =========================================
    UTILITIES & MEDIA QUERIES

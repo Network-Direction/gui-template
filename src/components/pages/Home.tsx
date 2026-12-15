@@ -3,7 +3,6 @@
  * Dummy page with no functionality, used as a template.
  */
 
-import './Home.css'
 import { InfoTemplate } from '../templates/InfoTemplate.tsx';
 
 
@@ -19,9 +18,9 @@ export function Home() {
         {
           kind: "grid",
           statusCards: [
-            { title: "Status", description: "Online", badge: { type: 'success', label: 'Healthy'}},
-            { title: "Uptime", description: "12d 4h", badge: { type: 'success', label: 'Stable'}},
-            { title: "Alerts", description: "2", badge: { type: 'warning', label: 'Needs attention'}},
+            { title: "Status", value: "Online", badge: { type: 'success', label: 'Healthy'}},
+            { title: "Uptime", value: "12d 4h", badge: { type: 'success', label: 'Stable'}},
+            { title: "Alerts", value: "2", badge: { type: 'warning', label: 'Needs attention'}},
           ],
         },
         {

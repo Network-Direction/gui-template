@@ -3,14 +3,17 @@
  * Contains navigation links to the different pages of the application.
  */
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { NavLink } from 'react-router-dom';
 
 import './Sidebar.css';
 
 // Variables
-import { MOBILE_QUERY } from '../../config/responsive.ts';
 import { navItems } from '../../config/navigation.ts';
+import { APP_NAME } from '../../config/app.ts';
+
+// Hooks
+import { useIsMobile } from '../../hooks/useIsMobile.ts';
 
 // Molecules
 import { ThemeToggle } from '../molecules/ThemeToggle.tsx';
@@ -25,35 +28,41 @@ import {
 /**
  * The sidebar component, displayed on the left side of the page.
  * Contains navigation links to the different pages of the application.
- * Collapsible on small screens, and can be toggled open or closed.
+ * Collapsible, and can be toggled open or closed.
  */
 export function Sidebar() {
+  const isMobile = useIsMobile();
+
   // Start collapsed on small screens, open on larger ones
-  const [isOpen, setIsOpen] = useState(() => !window.matchMedia(MOBILE_QUERY).matches);
-  
-  // Collapse or expand automatically when the screen crosses the breakpoint
-  useEffect(() => {
-    const mql = window.matchMedia(MOBILE_QUERY);
-    const onChange = (e: MediaQueryListEvent) => setIsOpen(!e.matches);
-    mql.addEventListener('change', onChange);
-    return () => mql.removeEventListener('change', onChange);
-  }, []);
+  const [isOpen, setIsOpen] = useState(!isMobile);
+
+  // Collapse or expand automatically when the screen crosses the breakpoint.
+  // Done during render (not in an effect) by remembering the previous value:
+  // React re-renders straight away, so the wrong layout is never painted
+  const [wasMobile, setWasMobile] = useState(isMobile);
+  if (wasMobile !== isMobile) {
+    setWasMobile(isMobile);
+    setIsOpen(!isMobile);
+  }
 
   // On small screens the open sidebar overlays the page, so close it after navigating
   const closeIfMobile = () => {
-    if (window.matchMedia(MOBILE_QUERY).matches) setIsOpen(false);
+    if (isMobile) setIsOpen(false);
   };
 
   return (
     // The sidebar container, separate from the main content
-    <aside className={`sidebar ${isOpen ? 'open' : 'collapsed'}`}>
+    <aside
+      className={`sidebar ${isOpen ? 'open' : 'collapsed'}${isMobile ? ' mobile' : ''}`}
+    >
       {/* Header section */}
       <div className="sidebar-header">
-        {isOpen && <span className="brand">MyApp</span>}
+        {isOpen && <span className="brand">{APP_NAME}</span>}
         <button
           className="toggle-btn"
           onClick={() => setIsOpen(!isOpen)}
           aria-label="Toggle Sidebar"
+          aria-expanded={isOpen ? "true" : "false"}
         >
           {isOpen ? <FaChevronLeft /> : <FaChevronRight />}
         </button>
@@ -63,6 +72,7 @@ export function Sidebar() {
       <nav className="sidebar-nav">
         {navItems.map((item) => (
           <NavLink
+            aria-name={item.path}
             key={item.path}
             to={item.path}
             end={item.path === '/'}

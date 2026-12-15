@@ -9,7 +9,7 @@ import { ToastContext, type ToastApi, type ToastItem, type ToastVariant } from '
 import { ToastContainer } from '../components/organisms/ToastContainer';
 
 // Import config (variables)
-import { MAX_TOASTS } from '../config/toast'
+import { MAX_TOASTS } from '../config/toast';
 
 
 /**

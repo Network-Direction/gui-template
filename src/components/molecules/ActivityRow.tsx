@@ -17,9 +17,9 @@ export interface ActivityRowProps {
 /**
  * Rows in an activity table, displaying event information and status.
  * 
- * @param props.event - The event name.
- * @param props.time - The time of the event.
- * @param props.status - The status badge to display (type and label).
+ * @param event - The event name.
+ * @param time - The time of the event.
+ * @param status - The status badge to display (type and label).
  */
 export function ActivityRow({ event, time, status }: ActivityRowProps) {
     return (
