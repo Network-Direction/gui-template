@@ -1,6 +1,6 @@
 {
-    "name":"GUI Template",
-    "short_name":"GUI",
+    "name":"Web Template",
+    "short_name":"Web",
     "icons":[
         {
             "src":"/android-chrome-192x192.png",

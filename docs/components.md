@@ -126,7 +126,7 @@ A confirmation dialog built on the native `<dialog>` element. Opened by `useModa
 ## Organisms
 
 ### Sidebar
-The navigation. Reads items from `config/navigation.ts`, holds its own open/closed state, and collapses at the mobile breakpoint (using `useIsMobile()`). No props. The brand text comes from `APP_NAME`.
+The navigation. Reads items from `config/navigation.ts`, holds its own open/closed state, and collapses at the mobile breakpoint (using `useIsMobile()`). No props. The brand text comes from `package.json`.
 </br></br>
 
 
@@ -285,7 +285,6 @@ Returns `true` when the screen matches `MOBILE_QUERY`, and re-renders the compon
 
 | File | Exports | Purpose |
 | --- | --- | --- |
-| `config/app.ts` | `APP_NAME`, `APP_DESCRIPTION`, `APP_VERSION` | Name shown in the sidebar, all three on the About page |
 | `config/navigation.ts` | `navItems` | `{ label, path, icon }` entries for the sidebar |
 | `config/responsive.ts` | `MOBILE_QUERY` | The single definition of the small-screen breakpoint. Read by `useIsMobile()` |
 | `config/toast.ts` | `DISMISS_AFTER_MS`, `MAX_TOASTS` | Time on screen per variant, and maximum shown at once |

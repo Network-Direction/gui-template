@@ -25,7 +25,7 @@ export function DropDown({ label, usage, placeholder, options }: DropDownProps) 
     return (
         <div className="field">
             <label htmlFor={usage}>{label}</label>
-            <select id={usage} className="select" defaultValue="" name={usage}>
+            <select id={usage} className="select" defaultValue="" name={usage} autoComplete="off">
                 <option value="" disabled>{placeholder}</option>
                 {options.map((item) => (
                     <option key={item}>{item}</option>

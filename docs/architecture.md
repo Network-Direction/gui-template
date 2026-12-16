@@ -191,7 +191,11 @@ The initial theme is the saved choice, or else the system preference (`prefers-c
 
 ### Why `public/theme-init.js`
 
-React loads after the page's first paint. Without help, a dark-mode user would see a light flash before React sets the theme. `index.html` loads a tiny script in `<head>` that sets `data-theme` before anything is drawn. It's plain JS (not TS) because it's served directly, not built by Vite. `ThemeProvider` repeats the same logic, so both agree.
+React loads after the page's first paint. Without help, a dark-mode user would see a light flash before React sets the theme.
+
+`index.html` loads a tiny script in `<head>` that sets `data-theme` before anything is drawn. It's plain JS (not TS) because it's served directly, not built by Vite. 
+
+`ThemeProvider` pulls this value from the DOM.
 </br></br>
 
 

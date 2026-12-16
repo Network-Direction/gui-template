@@ -8,7 +8,7 @@ import { InfoTemplate } from '../templates/InfoTemplate.tsx';
 
 
 // Config
-import { APP_NAME, APP_DESCRIPTION, APP_VERSION } from '../../config/app.ts';
+import { name, description, version } from '../../../package.json';
 
 
 /**
@@ -22,10 +22,10 @@ export function About() {
       entries={[
         {
           kind: "info",
-          subheading: APP_NAME,
+          subheading: name,
           contents: [
-            { text: APP_DESCRIPTION },
-            { text: `Version ${APP_VERSION}`, secondary: true}
+            { text: description },
+            { text: `Version ${version}`, secondary: true}
           ],
         },
       ]}

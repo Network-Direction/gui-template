@@ -29,7 +29,6 @@ The name appears in a few places. The sidebar and About page read from one confi
 
 | What | Where |
 |---|---|
-| Name, description and version (shown in the sidebar and on the About page) | `src/config/app.ts` |
 | Browser tab title | `<title>` in `index.html` |
 | Installed-app name | `name` and `short_name` in `public/site.webmanifest` |
 | Icons | Replace the images in `public/` (keep the same file names) |

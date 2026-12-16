@@ -10,7 +10,7 @@ import './Sidebar.css';
 
 // Variables
 import { navItems } from '../../config/navigation.ts';
-import { APP_NAME } from '../../config/app.ts';
+import { name } from '../../../package.json';
 
 // Hooks
 import { useIsMobile } from '../../hooks/useIsMobile.ts';
@@ -57,7 +57,7 @@ export function Sidebar() {
     >
       {/* Header section */}
       <div className="sidebar-header">
-        {isOpen && <span className="brand">{APP_NAME}</span>}
+        {isOpen && <span className="brand">{name}</span>}
         <button
           className="toggle-btn"
           onClick={() => setIsOpen(!isOpen)}
@@ -72,7 +72,7 @@ export function Sidebar() {
       <nav className="sidebar-nav">
         {navItems.map((item) => (
           <NavLink
-            aria-name={item.path}
+            aria-label={item.path}
             key={item.path}
             to={item.path}
             end={item.path === '/'}

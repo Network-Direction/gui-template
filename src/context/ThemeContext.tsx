@@ -9,17 +9,14 @@ import { ThemeContext, type Theme } from './themeContextObject';
 
 
 /**
- * Get the initial theme based on local storage or system preference.
+ * Get the initial theme from the data-theme attribute on <html>.
+ * public/theme-init.js sets it (from local storage or system preference) before React loads.
  * 
  * @returns The initial theme ('light' or 'dark').
  */
 function getInitialTheme(): Theme {
-  // Get saved theme from local storage, if available.
-  const saved = localStorage.getItem('theme');
-  if (saved === 'light' || saved === 'dark') return saved;
-
-  // If no saved theme, use system preference.
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  const current = document.documentElement.dataset.theme;
+  return current === 'light' || current === 'dark' ? current : 'light';
 }
 
 
@@ -34,7 +31,11 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   // Runs outside the Sidebar, so the saved theme applies on every page, including login (which doesn't use the sidebar)
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
-    localStorage.setItem('theme', theme);
+    try {
+      localStorage.setItem('theme', theme);
+    } catch {
+      console.warn("Could not save theme to local storage")
+    }
   }, [theme]);
 
   const toggleTheme = () => setTheme(t => (t === 'light' ? 'dark' : 'light'));

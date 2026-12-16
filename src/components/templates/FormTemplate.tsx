@@ -3,7 +3,7 @@
  * Creates a page with a form, such as for a settings page
  */
 
-import type { FormEvent } from "react";
+import type { SubmitEvent } from "react";
 import { useToast } from "../../hooks/useToast";
 import { PageHeader } from "../atoms/PageHeader";
 import { TextField, type TextFieldProps } from "../molecules/TextField";
@@ -44,7 +44,7 @@ export function FormTemplate({ title, description, cards }: FormTemplateProps) {
   // Hooks must be called at the top of the component, not inside the handler
   const toast = useToast();
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (e: SubmitEvent<HTMLFormElement>) => {
     // Stop the browser's default full-page form submit
     e.preventDefault();
 
