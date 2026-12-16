@@ -4,7 +4,7 @@
  */
 
 
-import { useEffect } from 'react';
+import { useEffect, useRef, useCallback, type CSSProperties } from 'react';
 import type { ToastItem, ToastVariant } from '../../context/toastContextObject';
 
 import { DISMISS_AFTER_MS } from '../../config/toast';
@@ -39,17 +39,48 @@ const ICONS: Record<ToastVariant, IconType> = {
  * @param onDismiss - Called with the id when the toast should be removed
  */
 export function Toast({ id, message, variant, onDismiss }: ToastProps) {
-  useEffect(() => {
-    const timer = setTimeout(() => onDismiss(id), DISMISS_AFTER_MS[variant]);
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const startTimeRef = useRef<number>(0);
+  const remainingRef = useRef<number>(DISMISS_AFTER_MS[variant]);
 
-    // Cancel the timer if the toast is closed early (or the effect re-runs), so it never fires on a removed toast
-    return () => clearTimeout(timer);
-  }, [id, variant, onDismiss]);
+  /* Timer can be started and paused.
+     When hovering over the toast, the timer pauses
+     When removing focus from the toast, the timer resumes */
+  const startTimer = useCallback(() => {
+    if (timerRef.current !== null) return;
+    startTimeRef.current = Date.now();
+    timerRef.current = setTimeout(() => {
+      onDismiss(id);
+    }, remainingRef.current);
+  }, [id, onDismiss]);
+
+  const pauseTimer = useCallback(() => {
+    if (timerRef.current !== null) {
+      clearTimeout(timerRef.current);
+      timerRef.current = null;
+      const elapsed = Date.now() - startTimeRef.current;
+      remainingRef.current = Math.max(0, remainingRef.current - elapsed);
+    }
+  }, []);
+
+  useEffect(() => {
+    startTimer();
+    return pauseTimer;
+    }, [startTimer, pauseTimer]);
+
   const Icon = ICONS[variant];
 
   return (
     // 'alert' is announced immediately by screen readers, 'status' waits for a pause
-    <div className={`toast toast-${variant}`} role={variant === 'error' ? 'alert' : 'status'}>
+    <div
+      className={`toast toast-${variant}`}
+      role={variant === 'error' ? 'alert' : 'status'}
+      style={{ '--toast-lifetime': `${DISMISS_AFTER_MS[variant]}ms`} as CSSProperties}
+      onFocus={pauseTimer}
+      onBlur={startTimer}
+      onPointerEnter={pauseTimer}
+      onPointerLeave={startTimer}
+    >
       <span className="toast-icon" aria-hidden="true"><Icon /></span>
       <p className="toast-message">{message}</p>
       <button

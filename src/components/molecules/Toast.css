@@ -41,7 +41,6 @@
   overflow-wrap: anywhere;   /* long messages wrap, rather than overflow on small screens */
 }
 
-.toast:hover,
 .toast:focus-within {
   animation-play-state: paused;
 }
@@ -64,12 +63,15 @@
   border-radius: var(--radius);
 }
 
-/* Only animate for people who haven't asked for reduced motion */
+/* 
+ * Only animate for people who haven't asked for reduced motion.
+ * The fade out is timed to end when the toast is removed.
+ */
 @media (prefers-reduced-motion: no-preference) {
   .toast {
-    animation: 
+    animation:
         toast-slide-in 0.3s ease-out,
-        toast-slide-out ease 4.0s forwards;
+        toast-slide-out 0.3s ease calc(var(--toast-lifetime) - 300ms) forwards;
   }
 }
 
@@ -92,5 +94,11 @@
   to {
     opacity: 0;
     transform: translateY(0);
+  }
+}
+
+@media (hover: hover) {
+  .toast:hover {
+    animation-play-state: paused;
   }
 }

@@ -5,6 +5,7 @@ How the app is put together, and why.
 The template is meant as a base for interfaces to a device or cloud service. The aim is that adding a page means writing data, not layout code.
 </br></br>
 
+
 ## Technology
 
 | Tool                         | Role                                           |
@@ -50,13 +51,14 @@ gui-template/
 
 Components are grouped by how much they contain, not by what they do.
 
-| Level | Rule of thumb | Example |
-|---|---|---|
-| Atom | One element, no children components | `Badge` |
-| Molecule | A few atoms working together | `StatusCard` (text and a `Badge`) |
-| Organism | A section of a page, may hold state | `Sidebar` |
-| Template | A page layout with slots, no real content | `FormTemplate` |
-| Page | A template filled with real content | `Settings` |
+| Level    | Rule of thumb                             | Example                           |
+| -------- | ----------------------------------------- | --------------------------------- |
+| Atom     | One element, no children components       | `Badge`                           |
+| Molecule | A few atoms working together              | `StatusCard` (text and a `Badge`) |
+| Organism | A section of a page, may hold state       | `Sidebar`                         |
+| Template | A page layout with slots, no real content | `FormTemplate`                    |
+| Page     | A template filled with real content       | `Settings`                        |
+</br></br>
 
 **Why:** it gives a clear answer to "where does this file go?", and it stops pages becoming large files of markup. Imports only go downwards (a page uses templates, a template uses organisms, and so on).
 
@@ -121,11 +123,13 @@ ThemeProvider
 
 Each provides a small API through context, and a hook for reading it:
 
-| Feature | Provider | Hook | State |
-|---|---|---|---|
-| Theme | `ThemeContext.tsx` | `useTheme()` | `theme` and `toggleTheme` |
-| Toasts | `ToastContext.tsx` | `useToast()` | `success`, `error`, `info` functions |
-| Modals | `ModalContext.tsx` | `useModal()` | `confirm` function |
+| Feature | Provider           | Hook         | State                                |
+| ------- | ------------------ | ------------ | ------------------------------------ |
+| Theme   | `ThemeContext.tsx` | `useTheme()` | `theme` and `toggleTheme`            |
+| Toasts  | `ToastContext.tsx` | `useToast()` | `success`, `error`, `info` functions |
+| Modals  | `ModalContext.tsx` | `useModal()` | `confirm` function                   |
+</br></br>
+
 
 ### Why context, objects and hooks are in separate files
 
@@ -134,16 +138,23 @@ Each context has three files, for example:
 - `context/themeContextObject.ts` holds the types and `createContext()`
 - `context/ThemeContext.tsx` holds the `ThemeProvider` component
 - `hooks/useTheme.ts` holds the hook
+</br></br>
 
 **Why:** Vite's fast refresh (hot reload that keeps state) only works on files that export components and nothing else. Keeping the context object out of the component file means edits don't force a full reload. The ESLint `react-refresh` rule enforces this.
+</br></br>
+
 
 ### Why hooks throw outside a provider
 
 The context default is `null`. `useToast()` and friends throw a clear error if the value is null, so a missing provider fails immediately with a useful message, not with a vague "cannot read property of null" later.
+</br></br>
+
 
 ### Why the APIs expose functions, not state
 
 Consumers of `useToast()` only get functions. The provider memoises that object, so a component that fires a toast doesn't re-render each time the list of toasts changes.
+</br></br>
+
 
 ### Modal as a promise
 
@@ -155,6 +166,8 @@ if (ok) { ... }
 ```
 
 There is no callback or "modal open" state in the caller. Only one modal shows at a time.
+</br></br>
+
 
 ### Toast lifecycle
 
@@ -170,12 +183,17 @@ Light and dark are done with CSS variables.
 2. The same tokens are redefined under `[data-theme='dark']`.
 3. Components only use the tokens, never fixed colours, so both themes work automatically.
 4. `ThemeProvider` sets `data-theme` on `<html>` and saves the choice to `localStorage`.
+</br></br>
 
 The initial theme is the saved choice, or else the system preference (`prefers-color-scheme`).
+</br></br>
+
 
 ### Why `public/theme-init.js`
 
 React loads after the page's first paint. Without help, a dark-mode user would see a light flash before React sets the theme. `index.html` loads a tiny script in `<head>` that sets `data-theme` before anything is drawn. It's plain JS (not TS) because it's served directly, not built by Vite. `ThemeProvider` repeats the same logic, so both agree.
+</br></br>
+
 
 ### Rules for new CSS
 
@@ -194,8 +212,10 @@ CSS media queries can't read a JS constant, so the CSS doesn't use one. Instead:
 1. `hooks/useIsMobile.ts` reports whether the screen matches `MOBILE_QUERY`. It uses `useSyncExternalStore`, React's hook for subscribing to something outside React (here, `matchMedia`).
 2. Components that need mobile styling add a `mobile` class: `<aside className="sidebar mobile">`.
 3. The CSS targets that class (`.sidebar.mobile { ... }`) rather than `@media`.
+</br></br>
 
 **Why:** changing the breakpoint is a one-line edit. The class is added during render, so the first paint is already correct, with no flash.
+</br></br>
 
 Other notes:
 - The sidebar starts collapsed on small screens, collapses or expands when the breakpoint is crossed, and closes itself after navigation on mobile (where it overlays the page).

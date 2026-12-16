@@ -1,11 +1,12 @@
 # Quick Start
 
-Get the template running, then make it yours. No background reading needed.
+Get the template running, then make it yours.
 </br></br>
+
 
 ## 1. Run it
 
-Requires Node.js.
+Requires Node.js. Automatically installs Vite, which displays changes in realtime
 
 ```bash
 npm install
@@ -15,6 +16,10 @@ npm run dev
 The app opens at <http://localhost:3000>. Edits appear in the browser straight away.
 
 Other commands: `npm run build` (production build into `dist/`), `npm run preview` (serve that build), `npm run lint`.
+
+> [!NOTE]
+> This is development ready, not production ready.
+> Replace Vite when its time to deploy to production.
 </br></br>
 
 
@@ -60,20 +65,32 @@ export function Devices() {
   );
 }
 ```
+</br></br>
+
 
 Pick the template that suits the page:
 
-| Template | Use it for | `kind` values / props |
-|---|---|---|
-| `InfoTemplate` | Read-only information, status | `info`, `grid`, `table` |
-| `FormTemplate` | Settings, configuration (one Save/Cancel for the page) | `text`, `dropdown`, `toggle` |
-| `SubmitTemplate` | A single centred form, such as login | `textFields`, `submitLabel` |
+| Template         | Use it for                                             | `kind` values / props        |
+| ---------------- | ------------------------------------------------------ | ---------------------------- |
+| `InfoTemplate`   | Read-only information, status                          | `info`, `grid`, `table`      |
+| `FormTemplate`   | Settings, configuration (one Save/Cancel for the page) | `text`, `dropdown`, `toggle` |
+| `SubmitTemplate` | A single centred form, such as login                   | `textFields`, `submitLabel`  |
+</br></br>
+
+
+> [!NOTE]
+> If you know what you're doing, feel free to create your own templates!
+</br></br>
+
+
 
 **b) Add the route** in `src/App.tsx`. Put it inside the `MainLayout` route to get the sidebar:
 
 ```tsx
 <Route path="/devices" element={<Devices />} />
 ```
+</br></br>
+
 
 **c) Add the nav item** in `src/config/navigation.ts`. Icons come from `react-icons/fa6`:
 

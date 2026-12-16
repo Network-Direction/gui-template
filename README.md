@@ -1,9 +1,12 @@
 # Web GUI Template
 
-A simple web interface template for controlling a device or a cloud service.
+A web interface template for controlling a device or a cloud service.
+
+Use this template as a starting point for your own apps, rather than building from scratch.
 
 Built with React, TypeScript and Vite. The pages are dummies, so you can replace them with your own.
 </br></br>
+
 
 ## Features
 
@@ -21,7 +24,7 @@ Built with React, TypeScript and Vite. The pages are dummies, so you can replace
 </br></br>
 
 
-## Quick start
+## Requirements
 
 Requires Node.js.
 
@@ -38,12 +41,12 @@ For the full walkthrough (rename the app, add a page, use toasts and modals), se
 
 ## Scripts
 
-| Command | What it does |
-|---|---|
-| `npm run dev` | Dev server on port 3000, with hot reload |
-| `npm run build` | Type-checks (`tsc -b`), then builds to `dist/` |
-| `npm run preview` | Serves the production build locally |
-| `npm run lint` | Runs ESLint |
+| Command           | Purpose                                        |
+| ----------------- | ---------------------------------------------- |
+| `npm run dev`     | Dev server on port 3000, with hot reload       |
+| `npm run build`   | Type-checks (`tsc -b`), then builds to `dist/` |
+| `npm run preview` | Serves the production build locally            |
+| `npm run lint`    | Runs ESLint                                    |
 </br></br>
 
 
@@ -66,10 +69,10 @@ Components follow the atom, molecule, organism, template, page style. Component 
 
 ## Documentation
 
-| Document | Contents |
-|---|---|
-| [Quick Start](docs/quick-start.md) | Get running, rename the app, add a page, use toasts and modals |
-| [Architecture](docs/architecture.md) | How the app works, folder structure, and why things are done the way they are |
-| [Components and API](docs/components.md) | Reference for each component, context, hook and config file |
-| [React Notes](docs/react_notes.md) | Short notes on the React features used |
-| [TSX Comment Style](docs/tsx_comments.md) | Comment conventions for `ts` and `tsx` files |
+| Document                                  | Contents                                                                      |
+| ----------------------------------------- | ----------------------------------------------------------------------------- |
+| [Quick Start](docs/quick-start.md)        | Get running, rename the app, add a page, use toasts and modals                |
+| [Architecture](docs/architecture.md)      | How the app works, folder structure, and why things are done the way they are |
+| [Components and API](docs/components.md)  | Reference for each component, context, hook and config file                   |
+| [React Notes](docs/react_notes.md)        | Short notes on the React features used                                        |
+| [TSX Comment Style](docs/tsx_comments.md) | Comment conventions for `ts` and `tsx` files                                  |
