@@ -8,6 +8,7 @@
 import type { IconType } from "react-icons";
 import {
   FaCircleInfo,
+  FaFlask,
   FaGear,
   FaHouse,
   FaRightToBracket,
@@ -25,5 +26,6 @@ export const navItems: NavItem[] = [
   { label: "Home", path: "/", icon: FaHouse },
   { label: "About", path: "/about", icon: FaCircleInfo },
   { label: "Settings", path: "/settings", icon: FaGear },
+  { label: "Components", path: "/components", icon: FaFlask },
   { label: "Login", path: "/login", icon: FaRightToBracket },
 ];

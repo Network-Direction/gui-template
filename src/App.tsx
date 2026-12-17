@@ -13,6 +13,7 @@ import { Settings } from "./components/pages/Settings";
 import { Login } from "./components/pages/Login";
 import { NotFound } from "./components/pages/NotFound";
 import { Forbidden } from "./components/pages/Forbidden";
+import { ComponentTest } from "./components/pages/ComponentTest";
 
 // Templates
 import { MainLayout } from "./components/templates/MainLayout";
@@ -29,6 +30,7 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
           <Route path="/settings" element={<Settings />} />
+          <Route path="/components" element={<ComponentTest />} />
 
           {/* Forbidden (403) */}
           <Route path="/forbidden" element={<Forbidden />} />

@@ -96,6 +96,13 @@ hr {
   gap: 1rem;
 }
 
+/* A row of buttons that wraps onto new lines on narrow screens */
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
 .text-muted {
   color: var(--text-muted);
 }
@@ -225,12 +232,12 @@ hr {
 /* Red button, such as cancel, which stands out greatly */
 .btn-danger {
   background: var(--badge-bg-danger);
-  color: var(--danger);
+  color: var(--badge-text-danger);
 }
 .btn-danger:hover {
   background: var(--badge-bg-danger);
   filter: brightness(1.5);
-  color: var(--danger);
+  color: var(--badge-text-danger);
 }
 
 /* =========================================

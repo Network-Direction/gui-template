@@ -43,10 +43,15 @@
   --accent-hover: #1d4ed8;
   --accent-text: #ffffff; /* text on accent backgrounds */
 
-  /* Status */
-  --success: #0b411f;
-  --warning: #412607;
-  --danger: #ffffff;
+  /* Status: icons, borders and text on surfaces (at least 4.5:1 on --surface and --content-bg) */
+  --success: #15803d;
+  --warning: #b45309;
+  --danger: #b91c1c;
+
+  /* Badges: text colour and background for each status */
+  --badge-text-success: #0b411f;
+  --badge-text-warning: #412607;
+  --badge-text-danger: #ffffff;
   --badge-bg-success: #b6e2c6;
   --badge-bg-warning: #e39a4c;
   --badge-bg-danger: #9e2c2c;
@@ -83,10 +88,15 @@
   --accent-hover: #93c5fd;
   --accent-text: #0b1120;
 
-  /* Status */
-  --success: #073618;
-  --warning: #3f3210;
-  --danger: #ffffff;
+  /* Status: icons, borders and text on surfaces (at least 4.5:1 on --surface and --content-bg) */
+  --success: #4ade80;
+  --warning: #fbbf24;
+  --danger: #f87171;
+
+  /* Badges: text colour and background for each status */
+  --badge-text-success: #073618;
+  --badge-text-warning: #3f3210;
+  --badge-text-danger: #ffffff;
   --badge-bg-success: #b1f1c9;
   --badge-bg-warning: #feeab9;
   --badge-bg-danger: #d71d1d;
