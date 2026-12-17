@@ -8,7 +8,6 @@ Use comments to explain why something has been done, not what the code does.
 
 When workarounds are needed (eg, something for a specific browser), use single line comments.
 
-
 </br></br>
 
 ## Top of File
@@ -24,6 +23,7 @@ Named imports are preferred to default imports. For example `import { Something 
 </br></br>
 
 ---
+
 ## Variable and Function Names
 
 Function names should be clear. Clear names are preferred to comments.
@@ -37,6 +37,7 @@ Do not include `@returns` for every standard react/html object, as it is clear w
 </br></br>
 
 ---
+
 ## Additional JSDoc
 
 For external references, use `@see`.
@@ -46,4 +47,3 @@ When there is future work, use `@todo`. Avoid unnecessary `@todo` comments.
 Interfaces and types should include comments within, to help with IDE hints.
 
 </br></br>
-

@@ -4,7 +4,7 @@
  * @export MAX_TOASTS
  */
 
-import type { ToastVariant } from '../context/toastContextObject';
+import type { ToastVariant } from "../context/toastContextObject";
 
 // The time the messages stay on the screen
 export const DISMISS_AFTER_MS: Record<ToastVariant, number> = {

@@ -6,7 +6,7 @@
  * @exports ActivityRow
  */
 
-import { Badge, type BadgeProps } from '../atoms/Badge.tsx';
+import { Badge, type BadgeProps } from "../atoms/Badge.tsx";
 
 export interface ActivityRowProps {
   /** The event name */
@@ -17,10 +17,9 @@ export interface ActivityRowProps {
   status: BadgeProps;
 }
 
-
 /**
  * Rows in an activity table, displaying event information and status.
- * 
+ *
  * @param event - The event name.
  * @param time - The time of the event.
  * @param status - The status badge to display (type and label).

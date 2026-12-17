@@ -4,27 +4,23 @@
  * @exports Sidebar
  */
 
-import { useState, useRef, useEffect } from 'react';
-import { NavLink } from 'react-router-dom';
+import { useState, useRef, useEffect } from "react";
+import { NavLink } from "react-router-dom";
 
-import './Sidebar.css';
+import "./Sidebar.css";
 
 // Variables
-import { navItems } from '../../config/navigation.ts';
-import { name } from '../../../package.json';
+import { navItems } from "../../config/navigation.ts";
+import { name } from "../../../package.json";
 
 // Hooks
-import { useIsMobile } from '../../hooks/useIsMobile.ts';
+import { useIsMobile } from "../../hooks/useIsMobile.ts";
 
 // Molecules
-import { ThemeToggle } from '../molecules/ThemeToggle.tsx';
+import { ThemeToggle } from "../molecules/ThemeToggle.tsx";
 
 // Icons from Font Awesome 6 (react-icons/fa6)
-import {
-  FaChevronLeft,
-  FaChevronRight,
-} from 'react-icons/fa6';
-
+import { FaChevronLeft, FaChevronRight } from "react-icons/fa6";
 
 /**
  * The sidebar component, displayed on the left side of the page.
@@ -51,7 +47,6 @@ export function Sidebar() {
     if (isMobile) setIsOpen(false);
   };
 
-
   /* On small screens, the sidebar takes up too much of the screen.
    * If a user presses 'esc' or clicks away from the navbar, it should close.
    * Listeners are on the document, to catch events outside the navbar.
@@ -67,18 +62,18 @@ export function Sidebar() {
     };
 
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
+      if (e.key === "Escape") {
         setIsOpen(false);
       }
     };
 
-    document.addEventListener('pointerdown', handlePointerDown);
-    document.addEventListener('keydown', handleKeyDown);
+    document.addEventListener("pointerdown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
 
     // Cleanup: Event listeners are removed when the effect's conditions change
     return () => {
-      document.removeEventListener('pointerdown', handlePointerDown);
-      document.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener("pointerdown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
     };
   }, [isMobile, isOpen]);
 
@@ -90,12 +85,10 @@ export function Sidebar() {
       {/* The sidebar container, separate from the main content */}
       <aside
         ref={sidebarRef}
-        className={`sidebar ${isOpen ? 'open' : 'collapsed'}${isMobile ? ' mobile' : ''}`}
+        className={`sidebar ${isOpen ? "open" : "collapsed"}${isMobile ? " mobile" : ""}`}
       >
         {/* Header section */}
-        <div
-          className="sidebar-header"
-        >
+        <div className="sidebar-header">
           {isOpen && <span className="brand">{name}</span>}
           <button
             className="toggle-btn"
@@ -114,13 +107,15 @@ export function Sidebar() {
               aria-label={item.path}
               key={item.path}
               to={item.path}
-              end={item.path === '/'}
+              end={item.path === "/"}
               onClick={closeIfMobile}
               className={({ isActive }) =>
-                `nav-link ${isActive ? 'active' : ''}`
+                `nav-link ${isActive ? "active" : ""}`
               }
             >
-              <span className="nav-icon"><item.icon /></span>
+              <span className="nav-icon">
+                <item.icon />
+              </span>
               {isOpen && <span className="nav-text">{item.label}</span>}
             </NavLink>
           ))}

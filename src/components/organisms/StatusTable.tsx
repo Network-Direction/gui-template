@@ -6,10 +6,10 @@
  * @exports StatusTable
  */
 
-import './StatusTable.css';
+import "./StatusTable.css";
 
-import { type ActivityRowProps } from '../molecules/ActivityRow.tsx';
-import { ActivityRow } from '../molecules/ActivityRow.tsx';
+import { type ActivityRowProps } from "../molecules/ActivityRow.tsx";
+import { ActivityRow } from "../molecules/ActivityRow.tsx";
 
 export interface StatusTableProps {
   /** The title of the table */
@@ -18,11 +18,10 @@ export interface StatusTableProps {
   rows: ActivityRowProps[];
 }
 
-
 /**
  * A status table displaying recent activity or events.
  * Each row shows event name, time, and status.
- * 
+ *
  * @param title - The title of the table
  * @param rows - An array of rows to display in the table
  * @param rows[].event - The event name
@@ -35,7 +34,7 @@ export function StatusTable({ title, rows }: StatusTableProps) {
   return (
     <section>
       <h2>{title}</h2>
-      
+
       <div className="table-wrap">
         <table className="table">
           <thead>
@@ -47,7 +46,7 @@ export function StatusTable({ title, rows }: StatusTableProps) {
           </thead>
           <tbody>
             {rows.map((row, index) => (
-                <ActivityRow key={index} {...row} />
+              <ActivityRow key={index} {...row} />
             ))}
           </tbody>
         </table>

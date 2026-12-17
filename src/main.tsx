@@ -5,27 +5,27 @@
  * Context provider for modals
  */
 
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
 
 // Custom styles
-import './styles/reset.css';
-import './styles/themes.css';
-import './styles/styles.css';
+import "./styles/reset.css";
+import "./styles/themes.css";
+import "./styles/styles.css";
 
 // The main app
-import App from './App.tsx'
+import App from "./App.tsx";
 
 // The light/dark theme provider
-import { ThemeProvider } from './context/ThemeContext.tsx'
+import { ThemeProvider } from "./context/ThemeContext.tsx";
 
 // The toast notification provider
-import { ToastProvider } from './context/ToastContext.tsx'
+import { ToastProvider } from "./context/ToastContext.tsx";
 
 // The modal handler
-import { ModalProvider } from './context/ModalContext.tsx'
+import { ModalProvider } from "./context/ModalContext.tsx";
 
-createRoot(document.getElementById('root')!).render(
+createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <ThemeProvider>
       <ToastProvider>
@@ -35,4 +35,4 @@ createRoot(document.getElementById('root')!).render(
       </ToastProvider>
     </ThemeProvider>
   </StrictMode>,
-)
+);

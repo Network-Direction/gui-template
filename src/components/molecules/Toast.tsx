@@ -3,21 +3,19 @@
  * @exports Toast
  */
 
+import { useEffect, useRef, useCallback, type CSSProperties } from "react";
+import type { ToastItem, ToastVariant } from "../../context/toastContextObject";
 
-import { useEffect, useRef, useCallback, type CSSProperties } from 'react';
-import type { ToastItem, ToastVariant } from '../../context/toastContextObject';
-
-import { DISMISS_AFTER_MS } from '../../config/toast';
-import './Toast.css';
+import { DISMISS_AFTER_MS } from "../../config/toast";
+import "./Toast.css";
 
 // Icons for each variant
-import { type IconType } from 'react-icons';
-import { 
+import { type IconType } from "react-icons";
+import {
   FaCircleCheck,
   FaCircleInfo,
-  FaCircleExclamation
+  FaCircleExclamation,
 } from "react-icons/fa6";
-
 
 interface ToastProps extends ToastItem {
   /** Function to be called with the id when the toast should be removed */
@@ -29,7 +27,6 @@ const ICONS: Record<ToastVariant, IconType> = {
   info: FaCircleInfo,
   error: FaCircleExclamation,
 };
-
 
 /**
  * A single toast. Dismisses itself after a delay, or when the close button is clicked.
@@ -67,7 +64,7 @@ export function Toast({ id, message, variant, onDismiss }: ToastProps) {
   useEffect(() => {
     startTimer();
     return pauseTimer;
-    }, [startTimer, pauseTimer]);
+  }, [startTimer, pauseTimer]);
 
   const Icon = ICONS[variant];
 
@@ -75,14 +72,20 @@ export function Toast({ id, message, variant, onDismiss }: ToastProps) {
     // 'alert' is announced immediately by screen readers, 'status' waits for a pause
     <div
       className={`toast toast-${variant}`}
-      role={variant === 'error' ? 'alert' : 'status'}
-      style={{ '--toast-lifetime': `${DISMISS_AFTER_MS[variant]}ms`} as CSSProperties}
+      role={variant === "error" ? "alert" : "status"}
+      style={
+        {
+          "--toast-lifetime": `${DISMISS_AFTER_MS[variant]}ms`,
+        } as CSSProperties
+      }
       onFocus={pauseTimer}
       onBlur={startTimer}
       onPointerEnter={pauseTimer}
       onPointerLeave={startTimer}
     >
-      <span className="toast-icon" aria-hidden="true"><Icon /></span>
+      <span className="toast-icon" aria-hidden="true">
+        <Icon />
+      </span>
       <p className="toast-message">{message}</p>
       <button
         className="toast-close"

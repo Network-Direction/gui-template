@@ -18,13 +18,12 @@ type AuthTemplateProps = {
   submitLabel: string;
   /** The label on the cancel button */
   cancelLabel?: string;
-}
-
+};
 
 /**
  * Template function for a page with a single form, such as a login or register form
  * Displays the form in a neat card.
- * 
+ *
  * @param title - The title, placed within the card
  * @param description - The text placed just under the title
  * @param textFields - An array of fields to be placed in the form
@@ -36,7 +35,13 @@ type AuthTemplateProps = {
  * @param submitLabel - The label on the submit button
  * @param cancelLabel - The label on the cancel button
  */
-export function SubmitTemplate({ title, description, textFields, submitLabel, cancelLabel }: AuthTemplateProps) {
+export function SubmitTemplate({
+  title,
+  description,
+  textFields,
+  submitLabel,
+  cancelLabel,
+}: AuthTemplateProps) {
   return (
     <div className="page-center">
       <form className="card auth-card" onSubmit={(e) => e.preventDefault()}>
@@ -50,14 +55,16 @@ export function SubmitTemplate({ title, description, textFields, submitLabel, ca
 
         <div className="stack">
           <hr></hr>
-          <button className="btn btn-block" type="submit">{submitLabel}</button>
+          <button className="btn btn-block" type="submit">
+            {submitLabel}
+          </button>
 
           {/* Cancel button is optional for forms like logins */}
-          {cancelLabel && 
+          {cancelLabel && (
             <button className="btn btn-block btn-danger" type="button">
               {cancelLabel}
             </button>
-          }
+          )}
         </div>
       </form>
     </div>

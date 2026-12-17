@@ -1,9 +1,8 @@
-
 .toast-container {
   position: fixed;
   bottom: 1rem;
   right: 1rem;
-  z-index: 1000;   /* above the sidebar and page content */
+  z-index: 1000; /* above the sidebar and page content */
 
   display: flex;
   flex-direction: column;

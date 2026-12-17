@@ -3,7 +3,6 @@
  * Uses variables, so values work no matter which theme is selected
  */
 
-
 /* =========================================
    Global Settings
    ========================================= */
@@ -17,10 +16,11 @@
   /* Shape, depth, type */
   --radius: 8px;
   --radius-lg: 12px;
-  --focus-ring: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent);       /* Global, but relies on --accent, which is theme-based */
-  --font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --focus-ring: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent); /* Global, but relies on --accent, which is theme-based */
+  --font:
+    system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+    sans-serif;
 }
-
 
 /* =========================================
    Light Theme
@@ -29,9 +29,9 @@
 
 :root {
   /* Surfaces */
-  --content-bg: #f8fafc;      /* page */
-  --surface: #ffffff;         /* cards, panels, inputs */
-  --surface-raised: #f1f5f9;  /* table headers, hovered rows */
+  --content-bg: #f8fafc; /* page */
+  --surface: #ffffff; /* cards, panels, inputs */
+  --surface-raised: #f1f5f9; /* table headers, hovered rows */
   --border: #e2e8f0;
 
   /* Text */
@@ -41,15 +41,15 @@
   /* Accent */
   --accent: #2563eb;
   --accent-hover: #1d4ed8;
-  --accent-text: #ffffff;     /* text on accent backgrounds */
+  --accent-text: #ffffff; /* text on accent backgrounds */
 
   /* Status */
-  --success: #0B411F;
+  --success: #0b411f;
   --warning: #412607;
   --danger: #ffffff;
-  --badge-bg-success: #B6E2C6;
-  --badge-bg-warning: #E39A4C;
-  --badge-bg-danger: #9E2C2C;
+  --badge-bg-success: #b6e2c6;
+  --badge-bg-warning: #e39a4c;
+  --badge-bg-danger: #9e2c2c;
 
   /* Sidebar */
   --sidebar-bg: #1e293b;
@@ -62,13 +62,12 @@
   color-scheme: light;
 }
 
-
 /* =========================================
    Dark Theme
    Settings to override the light theme
    ========================================= */
 
-[data-theme='dark'] {
+[data-theme="dark"] {
   /* Surfaces */
   --content-bg: #0b1120;
   --surface: #111827;
@@ -86,11 +85,11 @@
 
   /* Status */
   --success: #073618;
-  --warning: #3F3210;
-  --danger: #FFFFFF;
-  --badge-bg-success: #B1F1C9;
-  --badge-bg-warning: #FEEAB9;
-  --badge-bg-danger: #D71D1D;
+  --warning: #3f3210;
+  --danger: #ffffff;
+  --badge-bg-success: #b1f1c9;
+  --badge-bg-warning: #feeab9;
+  --badge-bg-danger: #d71d1d;
 
   /* Sidebar */
   --sidebar-bg: #0f172a;

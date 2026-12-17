@@ -9,9 +9,8 @@
 
 import { createContext } from "react";
 
-
 /** The type of modal ('default' or 'danger') */
-export type ModalVariant = 'default' | 'danger';
+export type ModalVariant = "default" | "danger";
 
 /**
  * Options that appear in the modal
@@ -29,7 +28,6 @@ export interface ConfirmOptions {
   /** Whether this is a 'default' or 'danger' style modal */
   variant?: ModalVariant;
 }
-
 
 export interface ModalItem extends ConfirmOptions {
   /** A function that tells the provider how to handle the user's choice */

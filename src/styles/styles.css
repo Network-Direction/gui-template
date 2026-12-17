@@ -3,7 +3,6 @@
  * The global stylesheet for the application
  */
 
-
 /* =========================================
    Base styling for all pages in the app.
    ========================================= */
@@ -14,25 +13,39 @@ body {
   line-height: 1.5;
   background-color: var(--content-bg);
   color: var(--content-text);
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
 }
 
-h1, h2, h3 {
+h1,
+h2,
+h3 {
   line-height: 1.25;
   letter-spacing: -0.01em;
 }
 
-h1 { font-size: clamp(1.5rem, 1.2rem + 1.5vw, 2rem); }
-h2 { font-size: 1.25rem; }
-h3 { font-size: 1.05rem; }
+h1 {
+  font-size: clamp(1.5rem, 1.2rem + 1.5vw, 2rem);
+}
+h2 {
+  font-size: 1.25rem;
+}
+h3 {
+  font-size: 1.05rem;
+}
 
-p { margin: 0 0 1rem; }
+p {
+  margin: 0 0 1rem;
+}
 
 a {
   color: var(--accent);
   text-underline-offset: 2px;
 }
-a:hover { color: var(--accent-hover); }
+a:hover {
+  color: var(--accent-hover);
+}
 
 hr {
   border: none;
@@ -45,10 +58,6 @@ hr {
   background: color-mix(in srgb, var(--accent) 30%, transparent);
 }
 
-
-
-
-
 /* =========================================
    Pages
    ========================================= */
@@ -57,7 +66,7 @@ hr {
 .page-center {
   display: flex;
   justify-content: center; /* horizontal */
-  align-items: center;     /* vertical */
+  align-items: center; /* vertical */
   min-height: 100vh;
   min-height: 100dvh;
   padding: 1rem;
@@ -87,9 +96,9 @@ hr {
   gap: 1rem;
 }
 
-.text-muted { color: var(--text-muted); }
-
-
+.text-muted {
+  color: var(--text-muted);
+}
 
 /* =========================================
    Forms
@@ -104,7 +113,9 @@ hr {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
 }
 
 .field {
@@ -126,8 +137,6 @@ hr {
   box-shadow: var(--focus-ring);
 }
 
-
-
 /* =========================================
    Cards
    ========================================= */
@@ -138,7 +147,9 @@ hr {
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow);
   padding: 1.25rem;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
 }
 
 .card h2,
@@ -160,8 +171,6 @@ hr {
   margin-bottom: 0.25rem;
 }
 
-
-
 /* =========================================
    Buttons
    ========================================= */
@@ -182,17 +191,25 @@ hr {
   border-radius: var(--radius);
   cursor: pointer;
   text-decoration: none;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
 }
 
 /* A button that uses the width of the card it is in */
-.btn-block { width: 100%; }
-
+.btn-block {
+  width: 100%;
+}
 
 /* Primary button, used in most cases as it stands out more */
-.btn:hover { background: var(--accent-hover); color: var(--accent-text); }
-.btn:disabled { opacity: 0.5; cursor: not-allowed; }
-
+.btn:hover {
+  background: var(--accent-hover);
+  color: var(--accent-text);
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
 
 /* Secondary button, does not stand out as much as a primary button */
 .btn-secondary {
@@ -200,8 +217,10 @@ hr {
   background: var(--surface);
   border-color: var(--border);
 }
-.btn-secondary:hover { background: var(--surface-raised); color: var(--content-text); }
-
+.btn-secondary:hover {
+  background: var(--surface-raised);
+  color: var(--content-text);
+}
 
 /* Red button, such as cancel, which stands out greatly */
 .btn-danger {
@@ -214,16 +233,15 @@ hr {
   color: var(--danger);
 }
 
-
-
 /* =========================================
    Media Queries
    ========================================= */
 
 /* Respect users who ask for less motion */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     transition: none !important;
   }
 }
-

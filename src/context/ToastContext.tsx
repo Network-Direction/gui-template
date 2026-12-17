@@ -3,14 +3,18 @@
  * @exports ToastProvider
  */
 
-import { useState, useRef, type ReactNode } from 'react';
+import { useState, useRef, type ReactNode } from "react";
 
-import { ToastContext, type ToastApi, type ToastItem, type ToastVariant } from './toastContextObject';
-import { ToastContainer } from '../components/organisms/ToastContainer';
+import {
+  ToastContext,
+  type ToastApi,
+  type ToastItem,
+  type ToastVariant,
+} from "./toastContextObject";
+import { ToastContainer } from "../components/organisms/ToastContainer";
 
 // Import config (variables)
-import { MAX_TOASTS } from '../config/toast';
-
+import { MAX_TOASTS } from "../config/toast";
 
 /**
  * Holds the list of visible toasts, and shares functions to add them with children.
@@ -26,17 +30,19 @@ export function ToastProvider({ children }: { children: ReactNode }) {
 
   const addToast = (message: string, variant: ToastVariant) => {
     const id = nextId.current++;
-    setToasts(current => [...current, { id, message, variant }].slice(-MAX_TOASTS));
+    setToasts((current) =>
+      [...current, { id, message, variant }].slice(-MAX_TOASTS),
+    );
   };
 
   const dismissToast = (id: number) => {
-    setToasts(current => current.filter(t => t.id !== id));
+    setToasts((current) => current.filter((t) => t.id !== id));
   };
 
   const api: ToastApi = {
-    success: (message) => addToast(message, 'success'),
-    error: (message) => addToast(message, 'error'),
-    info: (message) => addToast(message, 'info'),
+    success: (message) => addToast(message, "success"),
+    error: (message) => addToast(message, "error"),
+    info: (message) => addToast(message, "info"),
   };
 
   return (

@@ -3,9 +3,10 @@
  * This is to create a predictable baseline of settings
  */
 
-
 /* Create a predictable sizing layout */
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
@@ -19,7 +20,6 @@ body {
   /* remove the browser's default 8px margin */
   margin: 0;
   -webkit-font-smoothing: antialiased;
-
 }
 
 html {

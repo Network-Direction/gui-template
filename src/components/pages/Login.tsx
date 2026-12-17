@@ -14,8 +14,18 @@ export function Login() {
       title="Login"
       description="Sign in to continue"
       textFields={[
-        { label: "Username", usage: "username", type: "text", autoComplete: "username" },
-        { label: "Password", usage: "password", type: "password", autoComplete: "current-password" },
+        {
+          label: "Username",
+          usage: "username",
+          type: "text",
+          autoComplete: "username",
+        },
+        {
+          label: "Password",
+          usage: "password",
+          type: "password",
+          autoComplete: "current-password",
+        },
       ]}
       submitLabel="Sign In"
       cancelLabel="Cancel"

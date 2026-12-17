@@ -3,9 +3,7 @@
  * Error Page
  */
 
-
-import { InfoTemplate } from '../templates/InfoTemplate.tsx';
-
+import { InfoTemplate } from "../templates/InfoTemplate.tsx";
 
 export function NotFound() {
   return (

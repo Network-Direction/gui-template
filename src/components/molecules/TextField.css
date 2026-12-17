@@ -1,6 +1,8 @@
-
-.input::placeholder { color: var(--text-muted); }
+.input::placeholder {
+  color: var(--text-muted);
+}
 
 .input:hover,
-.select:hover { border-color: var(--text-muted); }
-
+.select:hover {
+  border-color: var(--text-muted);
+}

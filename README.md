@@ -7,7 +7,6 @@ Use this template as a starting point for your own apps, rather than building fr
 Built with React, TypeScript and Vite. The pages are dummies, so you can replace them with your own.
 </br></br>
 
-
 ## Features
 
 - Responsive design (the sidebar collapses on small screens)
@@ -17,12 +16,11 @@ Built with React, TypeScript and Vite. The pages are dummies, so you can replace
 - Confirmation modals (`await`-able, with a danger style)
 - Data-driven page templates, so a new page is mostly configuration
 - Dummy pages:
-    - Home page
-    - About page
-    - Settings page
-    - Login screen
-</br></br>
-
+  - Home page
+  - About page
+  - Settings page
+  - Login screen
+    </br></br>
 
 ## Requirements
 
@@ -38,7 +36,6 @@ This starts the dev server on port 3000 and opens your browser.
 For the full walkthrough (rename the app, add a page, use toasts and modals), see the [Quick Start guide](docs/quick-start.md).
 </br></br>
 
-
 ## Scripts
 
 | Command           | Purpose                                        |
@@ -47,8 +44,7 @@ For the full walkthrough (rename the app, add a page, use toasts and modals), se
 | `npm run build`   | Type-checks (`tsc -b`), then builds to `dist/` |
 | `npm run preview` | Serves the production build locally            |
 | `npm run lint`    | Runs ESLint                                    |
-</br></br>
-
+| </br></br>        |
 
 ## Project layout
 
@@ -65,7 +61,6 @@ docs/           documentation
 
 Components follow the atom, molecule, organism, template, page style. Component CSS sits alongside its `tsx` file. Global CSS is in `src/styles`.
 </br></br>
-
 
 ## Documentation
 

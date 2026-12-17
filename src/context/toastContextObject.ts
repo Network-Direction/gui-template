@@ -6,7 +6,7 @@
 
 import { createContext } from "react";
 
-export type ToastVariant = 'success' | 'error' | 'info';
+export type ToastVariant = "success" | "error" | "info";
 
 // A single toast, as stored in the provider's list and rendered by the container
 export interface ToastItem {

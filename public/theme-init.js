@@ -7,12 +7,12 @@
 (function applyInitialTheme() {
   let saved = null;
   try {
-    saved = localStorage.getItem('theme');
+    saved = localStorage.getItem("theme");
   } catch {
-    console.error("Could not read from local storage")
+    console.error("Could not read from local storage");
   }
 
-  const dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    document.documentElement.dataset.theme = 
-      saved === 'light' || saved === 'dark' ? saved : (dark ? 'dark' : 'light');
+  const dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+  document.documentElement.dataset.theme =
+    saved === "light" || saved === "dark" ? saved : dark ? "dark" : "light";
 })();

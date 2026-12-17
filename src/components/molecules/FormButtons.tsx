@@ -4,9 +4,8 @@
  * @exports FormButtons
  */
 
-import './FormButtons.css';
-import { CancelButton } from '../atoms/CancelButton';
-
+import "./FormButtons.css";
+import { CancelButton } from "../atoms/CancelButton";
 
 /**
  * Save and cancel buttons for a form
@@ -14,8 +13,10 @@ import { CancelButton } from '../atoms/CancelButton';
 export function FormButtons() {
   return (
     <div className="button-form">
-      <button className="btn" type="submit">Save changes</button>
+      <button className="btn" type="submit">
+        Save changes
+      </button>
       <CancelButton buttonLabel="Cancel" />
     </div>
-  )
+  );
 }

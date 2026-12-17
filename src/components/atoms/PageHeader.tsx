@@ -4,7 +4,7 @@
  * @exports PageHeader
  */
 
-import './PageHeader.css';
+import "./PageHeader.css";
 
 interface HeaderProps {
   /** The title of the page */
@@ -13,10 +13,9 @@ interface HeaderProps {
   description?: string;
 }
 
-
 /**
  * A reusable header component for pages.
- * 
+ *
  * @param title - The title of the page.
  * @param description - An optional description of the page.
  */
@@ -27,4 +26,4 @@ export function PageHeader({ title, description }: HeaderProps) {
       {description && <p>{description}</p>}
     </header>
   );
-};
+}

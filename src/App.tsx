@@ -4,19 +4,18 @@
  * Defines routes for the application using React Router.
  */
 
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 // Pages
-import { Home } from './components/pages/Home';
-import { About } from './components/pages/About';
-import { Settings } from './components/pages/Settings';
-import { Login } from './components/pages/Login';
-import { NotFound } from './components/pages/NotFound';
-import { Forbidden } from './components/pages/Forbidden';
+import { Home } from "./components/pages/Home";
+import { About } from "./components/pages/About";
+import { Settings } from "./components/pages/Settings";
+import { Login } from "./components/pages/Login";
+import { NotFound } from "./components/pages/NotFound";
+import { Forbidden } from "./components/pages/Forbidden";
 
 // Templates
-import { MainLayout } from './components/templates/MainLayout'
-
+import { MainLayout } from "./components/templates/MainLayout";
 
 /**
  * The main application component, defining the route layout.
@@ -42,7 +41,7 @@ function App() {
         <Route path="/login" element={<Login />} />
       </Routes>
     </BrowserRouter>
-  )
+  );
 }
 
-export default App
+export default App;

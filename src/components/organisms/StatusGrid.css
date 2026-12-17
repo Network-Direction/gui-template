@@ -1,8 +1,6 @@
-
 /* Responsive grid: as many columns as fit, never narrower than 240px */
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
   gap: 1rem;
 }
-

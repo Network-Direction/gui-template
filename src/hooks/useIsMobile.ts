@@ -3,11 +3,10 @@
  * @exports useIsMobile
  */
 
-import { useSyncExternalStore } from 'react';
+import { useSyncExternalStore } from "react";
 
 // Import config (variables)
-import { MOBILE_QUERY } from '../config/responsive';
-
+import { MOBILE_QUERY } from "../config/responsive";
 
 /**
  * Tells React how to listen for changes. React calls this once, and calls the
@@ -17,8 +16,8 @@ import { MOBILE_QUERY } from '../config/responsive';
  */
 function subscribe(onChange: () => void) {
   const mql = window.matchMedia(MOBILE_QUERY);
-  mql.addEventListener('change', onChange);
-  return () => mql.removeEventListener('change', onChange);
+  mql.addEventListener("change", onChange);
+  return () => mql.removeEventListener("change", onChange);
 }
 
 // Tells React the current value. It is read during render, so the first paint is already correct

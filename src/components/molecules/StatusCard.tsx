@@ -5,10 +5,10 @@
  * @exports StatusCard
  */
 
-import './StatusCard.css';
+import "./StatusCard.css";
 
-import '../../styles/styles.css';
-import { Badge, type BadgeProps } from '../atoms/Badge.tsx';
+import "../../styles/styles.css";
+import { Badge, type BadgeProps } from "../atoms/Badge.tsx";
 
 export interface StatusCardProps {
   /** The title of the status card */
@@ -19,10 +19,9 @@ export interface StatusCardProps {
   badge?: BadgeProps;
 }
 
-
 /**
  * A reusable status card.
- * 
+ *
  * @param title - The title of the status card.
  * @param value - The value to display in the card.
  * @param badge - An optional badge to display on the status card.
@@ -37,4 +36,4 @@ export function StatusCard({ title, value, badge }: StatusCardProps) {
       {badge && <Badge {...badge} />}
     </div>
   );
-};
+}

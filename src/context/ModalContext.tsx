@@ -3,11 +3,14 @@
  * @exports ModalProvider
  */
 
-
-import { useState, type ReactNode } from 'react';
-import { ModalContext, type ModalApi, type ModalItem, type ConfirmOptions } from './modalContextObjects';
-import { Modal } from '../components/molecules/Modal';
-
+import { useState, type ReactNode } from "react";
+import {
+  ModalContext,
+  type ModalApi,
+  type ModalItem,
+  type ConfirmOptions,
+} from "./modalContextObjects";
+import { Modal } from "../components/molecules/Modal";
 
 /**
  * To provider for displaying modals on any page that needs one
@@ -20,13 +23,13 @@ export function ModalProvider({ children }: { children: ReactNode }) {
      Having an array means nothing gets over written, so all promises can be resolved correctly.
   */
   const [queue, setQueue] = useState<ModalItem[]>([]);
-  const modal = queue[0];   // This is the modal currently on screen
+  const modal = queue[0]; // This is the modal currently on screen
 
   // The promise: This will not resolve until the user clicks something, or presses escape
   const confirm = (options: ConfirmOptions) => {
     // Saves the resolve, so the modal can answer later
-    return new Promise<boolean>(resolve => {
-      setQueue(q => [...q, { ...options, id: crypto.randomUUID(), resolve }]);
+    return new Promise<boolean>((resolve) => {
+      setQueue((q) => [...q, { ...options, id: crypto.randomUUID(), resolve }]);
     });
   };
 
@@ -36,7 +39,7 @@ export function ModalProvider({ children }: { children: ReactNode }) {
     modal?.resolve(confirmed);
 
     // Finally, remove the modal from the screen
-    setQueue(q => q.slice(1));
+    setQueue((q) => q.slice(1));
   };
 
   const api: ModalApi = { confirm };

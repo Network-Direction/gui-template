@@ -5,12 +5,11 @@
  * @exports InfoCard
  */
 
-
 interface InfoText {
   /** The text to display */
   text: string;
   /** Optional 'secondary' text formatting */
-  secondary?: boolean
+  secondary?: boolean;
 }
 
 export interface InfoCardProps {
@@ -20,11 +19,10 @@ export interface InfoCardProps {
   contents: InfoText[];
 }
 
-
 /**
  * A simple card to display a heading and information
  * Multiple of these cards could appear on a single page
- * 
+ *
  * @param subheading - The title on the card
  * @param contents - An array of InfoText
  * @param contents[].text - The text to display
@@ -32,7 +30,7 @@ export interface InfoCardProps {
  */
 export function InfoCard({ subheading, contents }: InfoCardProps) {
   return (
-    <div className="card" >
+    <div className="card">
       <h2>{subheading}</h2>
       {contents.map((entry, index) => (
         <p key={index} className={entry.secondary ? "text-muted" : undefined}>

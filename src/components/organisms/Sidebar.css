@@ -1,9 +1,8 @@
-
 .sidebar {
   background-color: var(--sidebar-bg);
   color: var(--sidebar-text);
   top: 0;
-  height: 100vh;         /* exactly one screen tall, so the toggle sits at the bottom */
+  height: 100vh; /* exactly one screen tall, so the toggle sits at the bottom */
   box-sizing: border-box;
   flex-shrink: 0;
   transition: width 0.25s ease;
@@ -70,7 +69,6 @@
   font-weight: 600;
 }
 
-
 /* Small screens. The 'mobile' class is added by Sidebar (via useIsMobile), so the breakpoint is only defined in config/responsive.ts */
 .sidebar.mobile {
   height: 100dvh;
@@ -105,5 +103,5 @@
   position: fixed;
   inset: 0;
   z-index: 99;
-  background: rgba(15, 23, 42, 0.5)
+  background: rgba(15, 23, 42, 0.5);
 }
