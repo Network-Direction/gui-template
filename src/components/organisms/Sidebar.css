@@ -99,3 +99,11 @@
 .sidebar.mobile + .main-content {
   padding: 1rem;
 }
+
+/* Backdrop on small screens when the sidebar is open */
+.sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 99;
+  background: rgba(15, 23, 42, 0.5)
+}

@@ -42,5 +42,12 @@
 
 
 /* Red button, such as cancel, which stands out greatly */
-.btn-danger { background: var(--danger); color: #fff; }
-.btn-danger:hover { background: var(--danger); filter: brightness(0.92); color: #fff; }
+.btn-danger {
+  background: var(--badge-bg-danger);
+  color: var(--danger);
+}
+.btn-danger:hover {
+  background: var(--badge-bg-danger);
+  filter: brightness(1.5);
+  color: var(--danger);
+}

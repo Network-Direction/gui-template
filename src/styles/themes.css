@@ -31,9 +31,12 @@
   --accent-text: #ffffff;     /* text on accent backgrounds */
 
   /* Status */
-  --success: #16a34a;
-  --warning: #d97706;
-  --danger: #dc2626;
+  --success: #0B411F;
+  --warning: #412607;
+  --danger: #ffffff;
+  --badge-bg-success: #B6E2C6;
+  --badge-bg-warning: #E39A4C;
+  --badge-bg-danger: #9E2C2C;
 
   /* Sidebar */
   --sidebar-bg: #1e293b;
@@ -64,9 +67,12 @@
   --accent-text: #0b1120;
 
   /* Status */
-  --success: #4ade80;
-  --warning: #fbbf24;
-  --danger: #f87171;
+  --success: #073618;
+  --warning: #3F3210;
+  --danger: #FFFFFF;
+  --badge-bg-success: #B1F1C9;
+  --badge-bg-warning: #FEEAB9;
+  --badge-bg-danger: #D71D1D;
 
   /* Sidebar */
   --sidebar-bg: #0f172a;
