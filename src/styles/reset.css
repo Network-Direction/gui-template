@@ -1,0 +1,27 @@
+/*
+ * CSS rules to clear out inconsistent browser styles.
+ * This is to create a predictable baseline of settings
+ */
+
+
+/* Create a predictable sizing layout */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* Keyboard focus is always visible, in both light and dark themes */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+body {
+  /* remove the browser's default 8px margin */
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}

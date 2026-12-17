@@ -1,6 +1,7 @@
 /**
  * @fileoverview The sidebar, displayed on the left side of the page.
  * Contains navigation links to the different pages of the application.
+ * @exports Sidebar
  */
 
 import { useState, useRef, useEffect } from 'react';

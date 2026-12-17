@@ -19,7 +19,8 @@ import {
 } from "react-icons/fa6";
 
 
-export interface ToastProps extends ToastItem {
+interface ToastProps extends ToastItem {
+  /** Function to be called with the id when the toast should be removed */
   onDismiss: (id: number) => void;
 }
 

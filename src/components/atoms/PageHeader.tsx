@@ -7,8 +7,10 @@
 import './PageHeader.css';
 
 interface HeaderProps {
-    title: string;
-    description?: string;
+  /** The title of the page */
+  title: string;
+  /** An optional description of the page */
+  description?: string;
 }
 
 

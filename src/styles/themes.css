@@ -1,5 +1,13 @@
+/*
+ * Implement light and dark themes.
+ * Uses variables, so values work no matter which theme is selected
+ */
 
-/* Global style (regardless of theme) */
+
+/* =========================================
+   Global Settings
+   ========================================= */
+
 :root {
   /* Sidebar (dark in both themes) */
   --sidebar-text: #f8fafc;
@@ -13,7 +21,12 @@
   --font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 }
 
-/* Light theme (default theme) */
+
+/* =========================================
+   Light Theme
+   The default settings
+   ========================================= */
+
 :root {
   /* Surfaces */
   --content-bg: #f8fafc;      /* page */
@@ -49,7 +62,12 @@
   color-scheme: light;
 }
 
-/* Dark theme overrides */
+
+/* =========================================
+   Dark Theme
+   Settings to override the light theme
+   ========================================= */
+
 [data-theme='dark'] {
   /* Surfaces */
   --content-bg: #0b1120;

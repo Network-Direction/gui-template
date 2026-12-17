@@ -1,16 +1,22 @@
 /**
  * Molecule
  * A text field used in forms, such as login forms.
+ * @exports TextFieldProps
  * @exports TextField
  */
 
 import './TextField.css';
 
 export interface TextFieldProps {
+  /** The label text for the text field */
   label: string;
+  /** The id of the input, and the label's `htmlFor` value */
   usage: string;
+  /** The value of the input field's type (such as 'text' or 'password') */
   type?: string;
+  /** Hint text shown inside the empty input */
   placeholder?: string;
+  /** What the browser may autofill, such as 'username' or 'current-password' */
   autoComplete?: string;
 }
 
@@ -20,7 +26,7 @@ export interface TextFieldProps {
  * 
  * @param label - The label text for the text field.
  * @param usage - The input's id, and the label's htmlFor value, so they are linked.
- * @param type - The value of the input field and type, such as 'text' or 'password'.
+ * @param type - The value of the input field's type, such as 'text' or 'password'.
  * @param placeholder - Hint text shown inside the empty input.
  * @param autoComplete - What the browser may autofill, such as 'username' or 'current-password'.
  */

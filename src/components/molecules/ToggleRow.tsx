@@ -1,15 +1,19 @@
 /**
  * Molecule
  * A checkbox used for settings
+ * @exports ToggleRowProps
  * @exports ToggleRow
  */
 
 import './ToggleRow.css';
 
 export interface ToggleRowProps {
-    label: string;
-    description: string;
-    defaultState?: 'on' | 'off';
+  /** The label to place above the row */
+  label: string;
+  /** A description to place beside the checkbox */
+  description: string;
+  /** The default state for the checkbox */
+  defaultState?: 'on' | 'off';
 }
 
 

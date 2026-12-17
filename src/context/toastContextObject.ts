@@ -10,15 +10,21 @@ export type ToastVariant = 'success' | 'error' | 'info';
 
 // A single toast, as stored in the provider's list and rendered by the container
 export interface ToastItem {
+  /** Unique id, used to tell the provider which toast to remove */
   id: number;
+  /** The text to show */
   message: string;
+  /** success, error or info */
   variant: ToastVariant;
 }
 
 // The functions components call to show a toast. The provider supplies the real implementations
 export interface ToastApi {
+  /** The 'success' toast function */
   success: (message: string) => void;
+  /** The 'error' toast function */
   error: (message: string) => void;
+  /** The 'info' toast function */
   info: (message: string) => void;
 }
 

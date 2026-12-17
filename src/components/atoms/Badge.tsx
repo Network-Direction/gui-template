@@ -3,14 +3,16 @@
  * Atom
  * Badges, such as status indicators or labels, used to highlight information.
  * 
- * @exports Badge
  * @exports BadgeProps
+ * @exports Badge
  */
 
 import './Badge.css';
 
 export interface BadgeProps {
+  /** The type of the badge (success, warning, danger) */
   type: 'success' | 'warning' | 'danger';
+  /** The label for the badge */
   label: string;
 }
 

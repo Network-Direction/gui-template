@@ -17,7 +17,8 @@ import {
 } from "react-icons/fa6";
 
 
-export interface ModalProps extends ConfirmOptions {
+interface ModalProps extends ConfirmOptions {
+  /** The function to dismiss the modal */
   onDismiss: (confirmed: boolean) => void;
 }
 
@@ -39,9 +40,12 @@ const ICONS: Record<ModalVariant, IconType> = {
  * @param onDismiss - The function to dismiss the modal
  */
 export function Modal({
-  title, message,
-  confirmLabel = "Confirm", cancelLabel = "Cancel",
-  variant = "default", onDismiss
+  title,
+  message,
+  confirmLabel = "Confirm",
+  cancelLabel = "Cancel",
+  variant = "default",
+  onDismiss
 }: ModalProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();

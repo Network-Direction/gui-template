@@ -43,5 +43,7 @@ For external references, use `@see`.
 
 When there is future work, use `@todo`. Avoid unnecessary `@todo` comments.
 
+Interfaces and types should include comments within, to help with IDE hints.
+
 </br></br>
 

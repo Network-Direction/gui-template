@@ -12,14 +12,20 @@ import './ToastContainer.css';
 
 
 interface ToastContainerProps {
+  /** The toasts to show */
   toasts: ToastItem[];
+  /** Called with a toast's id when it should be removed */
   onDismiss: (id: number) => void;
 }
+
 
 /**
  * Renders every active toast.
  *
  * @param toasts - The toasts to show
+ * @param toasts[].id - Unique id, used to tell the provider which toast to remove
+ * @param toasts[].message - The text to show
+ * @param toasts[].variant - success, error or info
  * @param onDismiss - Called with a toast's id when it should be removed
  */
 export function ToastContainer({ toasts, onDismiss }: ToastContainerProps) {

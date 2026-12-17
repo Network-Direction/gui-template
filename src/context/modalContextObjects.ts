@@ -10,6 +10,7 @@
 import { createContext } from "react";
 
 
+/** The type of modal ('default' or 'danger') */
 export type ModalVariant = 'default' | 'danger';
 
 /**
@@ -17,25 +18,26 @@ export type ModalVariant = 'default' | 'danger';
  * Some are optional, so the provider can supply defaults
  */
 export interface ConfirmOptions {
+  /** The title of the modal */
   title: string;
+  /** The helpful message on the modal */
   message: string;
+  /** The label on the confirm button */
   confirmLabel?: string;
+  /** The label on the cancel button */
   cancelLabel?: string;
+  /** Whether this is a 'default' or 'danger' style modal */
   variant?: ModalVariant;
 }
 
 
-/**
- * The modal on the screen: Includes options, and a function to send the answer back
- * 'resolve' tells the provider how to handle the user's choice.
- * Only one modal is visible at a time, so no ID is needed.
- */
 export interface ModalItem extends ConfirmOptions {
+  /** A function that tells the provider how to handle the user's choice */
   resolve: (confirmed: boolean) => void;
 }
 
-// The functions components call. Resolves to true if confirmed, or false if cancelled or closed.
 export interface ModalApi {
+  /** The functions components call. Resolves to true if confirmed, or false if cancelled or closed. */
   confirm: (options: ConfirmOptions) => Promise<boolean>;
 }
 

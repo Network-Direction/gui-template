@@ -1,6 +1,7 @@
 /**
  * @fileoverview InfoTemplate
  * Creates a page with information, displayed in cards
+ * @exports InfoTemplate
  */
 
 import { Fragment } from "react";
@@ -15,9 +16,12 @@ type ContentType =
   | (StatusGridProps & { kind: "grid" })
   | (StatusTableProps & { kind: "table" })
 
-export interface InfoTemplateProps {
+interface InfoTemplateProps {
+  /** The title at the top of the page */
   title: string;
+  /** The description, placed under the title */
   description: string;
+  /** The type of structure to render ('info', 'grid', or 'table') */
   entries: ContentType[];
 }
 
@@ -25,7 +29,7 @@ export interface InfoTemplateProps {
 /**
  * Local function to select the right component, and then render the results
  * 
- * @param entry - A subheading and a type of structure to render
+ * @param entry - The type of structure to render ('info', 'grid', or 'table')
  */
 function renderEntry(entry: ContentType) {
   switch (entry.kind) {
@@ -44,7 +48,7 @@ function renderEntry(entry: ContentType) {
  * 
  * @param title - The title at the top of the page
  * @param description - The description under the title
- * @param entries - A subheading and a type of structure to render
+ * @param entries - The type of structure to render ('info', 'grid', or 'table')
  */
 export function InfoTemplate({ title, description, entries }: InfoTemplateProps){
   return (

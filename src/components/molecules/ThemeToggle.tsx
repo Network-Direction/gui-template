@@ -16,8 +16,9 @@ import {
 import { useTheme } from '../../hooks/useTheme';
 
 
-export interface ThemeToggleProps {
-    isOpen: boolean;
+interface ThemeToggleProps {
+  /** A boolean value that states whether the sidebar is open */
+  isOpen: boolean;
 }
 
 
@@ -27,17 +28,17 @@ export interface ThemeToggleProps {
  * @param isOpen - A boolean value that states whether the sidebar is open
  */
 export function ThemeToggle({ isOpen }: ThemeToggleProps) {
-    // Set the light/dark theme and toggle function from the custom hook
-    const { theme, toggleTheme } = useTheme();
+  // Set the light/dark theme and toggle function from the custom hook
+  const { theme, toggleTheme } = useTheme();
 
-    return (
-        <button
-            className="nav-link theme-toggle"
-            onClick={toggleTheme}
-            aria-label={theme}
-        >
-            <span className="nav-icon">{theme === 'light' ? <FaSun /> : <FaMoon />}</span>
-            {isOpen && <span className="nav-text">{theme === 'light' ? 'Dark Mode' : 'Light Mode'}</span>}
-        </button>
-    )
+  return (
+    <button
+      className="nav-link theme-toggle"
+      onClick={toggleTheme}
+      aria-label={theme}
+    >
+      <span className="nav-icon">{theme === 'light' ? <FaSun /> : <FaMoon />}</span>
+      {isOpen && <span className="nav-text">{theme === 'light' ? 'Dark Mode' : 'Light Mode'}</span>}
+    </button>
+  )
 }

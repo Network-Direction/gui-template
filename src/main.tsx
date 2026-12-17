@@ -9,9 +9,9 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 
 // Custom styles
-import './styles/buttons.css'
-import './styles/themes.css'
-import './styles/styles.css'
+import './styles/reset.css';
+import './styles/themes.css';
+import './styles/styles.css';
 
 // The main app
 import App from './App.tsx'
