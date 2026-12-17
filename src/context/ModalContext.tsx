@@ -4,7 +4,7 @@
  */
 
 
-import { useState, useCallback, useMemo, type ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { ModalContext, type ModalApi, type ModalItem, type ConfirmOptions } from './modalContextObjects';
 import { Modal } from '../components/molecules/Modal';
 
@@ -23,12 +23,12 @@ export function ModalProvider({ children }: { children: ReactNode }) {
   const modal = queue[0];   // This is the modal currently on screen
 
   // The promise: This will not resolve until the user clicks something, or presses escape
-  const confirm = useCallback((options: ConfirmOptions) => {
+  const confirm = (options: ConfirmOptions) => {
     // Saves the resolve, so the modal can answer later
     return new Promise<boolean>(resolve => {
-      setQueue(q => [...q, { ...options, resolve }]);
+      setQueue(q => [...q, { ...options, id: crypto.randomUUID(), resolve }]);
     });
-  }, []);
+  };
 
   // Resolve: The answer from the promise when an action is reported
   const handleDismiss = (confirmed: boolean) => {
@@ -39,11 +39,7 @@ export function ModalProvider({ children }: { children: ReactNode }) {
     setQueue(q => q.slice(1));
   };
 
-  // Memoised so consumers don't re-render when the modal state changes
-  const api = useMemo<ModalApi>(() => ({ confirm }), [confirm]);
-
-  // Generate a random ID, so each modal is unique
-  const id = crypto.randomUUID()
+  const api: ModalApi = { confirm };
 
   return (
     <ModalContext.Provider value={api}>
@@ -51,7 +47,7 @@ export function ModalProvider({ children }: { children: ReactNode }) {
       {children}
       {modal && (
         <Modal
-          key={id}
+          key={modal.id}
           title={modal.title}
           message={modal.message}
           confirmLabel={modal.confirmLabel}

@@ -3,7 +3,7 @@
  * @exports ToastProvider
  */
 
-import { useState, useRef, useCallback, useMemo, type ReactNode } from 'react';
+import { useState, useRef, type ReactNode } from 'react';
 
 import { ToastContext, type ToastApi, type ToastItem, type ToastVariant } from './toastContextObject';
 import { ToastContainer } from '../components/organisms/ToastContainer';
@@ -24,21 +24,20 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   // A ref, not state: the counter is internal, and changing it shouldn't cause a re-render
   const nextId = useRef(0);
 
-  const addToast = useCallback((message: string, variant: ToastVariant) => {
+  const addToast = (message: string, variant: ToastVariant) => {
     const id = nextId.current++;
     setToasts(current => [...current, { id, message, variant }].slice(-MAX_TOASTS));
-  }, []);
+  };
 
-  const dismissToast = useCallback((id: number) => {
+  const dismissToast = (id: number) => {
     setToasts(current => current.filter(t => t.id !== id));
-  }, []);
+  };
 
-  // Memoised so consumers don't re-render every time the list of toasts changes
-  const api = useMemo<ToastApi>(() => ({
+  const api: ToastApi = {
     success: (message) => addToast(message, 'success'),
     error: (message) => addToast(message, 'error'),
     info: (message) => addToast(message, 'info'),
-  }), [addToast]);
+  };
 
   return (
     <ToastContext.Provider value={api}>

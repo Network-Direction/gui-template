@@ -34,6 +34,8 @@ export interface ConfirmOptions {
 export interface ModalItem extends ConfirmOptions {
   /** A function that tells the provider how to handle the user's choice */
   resolve: (confirmed: boolean) => void;
+  /** The Id for the modal */
+  id: string;
 }
 
 export interface ModalApi {
