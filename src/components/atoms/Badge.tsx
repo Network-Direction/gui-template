@@ -1,4 +1,3 @@
-
 /**
  * Atom
  * Badges, such as status indicators or labels, used to highlight information.
