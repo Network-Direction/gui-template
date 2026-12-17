@@ -7,10 +7,12 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 
 // Pages
-import { Home } from './components/pages/Home'
-import { About } from './components/pages/About'
-import { Settings } from './components/pages/Settings'
-import { Login } from './components/pages/Login'
+import { Home } from './components/pages/Home';
+import { About } from './components/pages/About';
+import { Settings } from './components/pages/Settings';
+import { Login } from './components/pages/Login';
+import { NotFound } from './components/pages/NotFound';
+import { Forbidden } from './components/pages/Forbidden';
 
 // Templates
 import { MainLayout } from './components/templates/MainLayout'
@@ -28,6 +30,12 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
           <Route path="/settings" element={<Settings />} />
+
+          {/* Forbidden (403) */}
+          <Route path="/forbidden" element={<Forbidden />} />
+
+          {/* Catch all route (404) */}
+          <Route path="*" element={<NotFound />} />
         </Route>
 
         {/* Full screen routes (no sidebar) */}
