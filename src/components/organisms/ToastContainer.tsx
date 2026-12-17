@@ -1,6 +1,5 @@
 /**
- * Organism
- * Holds the visible toast popups, stacked in a corner of the screen
+ * @fileoverview Organism. Holds the visible toast popups, stacked in a corner of the screen.
  * @exports ToastContainer
  */
 

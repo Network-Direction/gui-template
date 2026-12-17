@@ -1,7 +1,8 @@
 /**
  * @fileoverview Main application component
- * Defines a layout with a sidebar and main content area.
- * Defines routes for the application using React Router.
+ * Defines the routes for the application using React Router.
+ * Pages inside MainLayout get the sidebar, pages outside it are full screen.
+ * @exports App
  */
 
 import { BrowserRouter, Routes, Route } from "react-router-dom";
@@ -21,7 +22,7 @@ import { MainLayout } from "./components/templates/MainLayout";
 /**
  * The main application component, defining the route layout.
  */
-function App() {
+export function App() {
   return (
     <BrowserRouter>
       <Routes>
@@ -45,5 +46,3 @@ function App() {
     </BrowserRouter>
   );
 }
-
-export default App;

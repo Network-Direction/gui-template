@@ -1,6 +1,5 @@
 /**
- * Molecule
- * The button to toggle between light and dark theme
+ * @fileoverview Molecule. The button to toggle between light and dark theme.
  * @exports ThemeToggle
  */
 
@@ -30,7 +29,7 @@ export function ThemeToggle({ isOpen }: ThemeToggleProps) {
     <button
       className="nav-link theme-toggle"
       onClick={toggleTheme}
-      aria-label={theme}
+      aria-label={`Switch to ${theme === "light" ? "Dark Mode" : "Light Mode"}`}
     >
       <span className="nav-icon">
         {theme === "light" ? <FaSun /> : <FaMoon />}

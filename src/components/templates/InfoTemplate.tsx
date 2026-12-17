@@ -1,6 +1,5 @@
 /**
- * @fileoverview InfoTemplate
- * Creates a page with information, displayed in cards
+ * @fileoverview Template. Creates a page with information, displayed in cards.
  * @exports InfoTemplate
  */
 
@@ -21,14 +20,14 @@ interface InfoTemplateProps {
   title: string;
   /** The description, placed under the title */
   description: string;
-  /** The type of structure to render ('info', 'grid', or 'table') */
+  /** The sections to show on the page. Each one has a `kind` ('info', 'grid', or 'table') */
   entries: ContentType[];
 }
 
 /**
  * Local function to select the right component, and then render the results
  *
- * @param entry - The type of structure to render ('info', 'grid', or 'table')
+ * @param entry - One section of the page. Its `kind` picks the component ('info', 'grid', or 'table')
  */
 function renderEntry(entry: ContentType) {
   switch (entry.kind) {
@@ -48,7 +47,7 @@ function renderEntry(entry: ContentType) {
  *
  * @param title - The title at the top of the page
  * @param description - The description under the title
- * @param entries - The type of structure to render ('info', 'grid', or 'table')
+ * @param entries - The sections to show on the page, in order
  */
 export function InfoTemplate({
   title,

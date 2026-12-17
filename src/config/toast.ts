@@ -1,7 +1,8 @@
 /**
  * @fileoverview Variables used with toast popups
- * @export DISMISS_AFTER_MS
- * @export MAX_TOASTS
+ *
+ * @exports DISMISS_AFTER_MS - The time each toast variant stays on the screen.
+ * @exports MAX_TOASTS - The number of toasts that can be displayed at one time.
  */
 
 import type { ToastVariant } from "../context/toastContextObject";

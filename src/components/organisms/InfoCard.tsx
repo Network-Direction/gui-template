@@ -1,5 +1,5 @@
 /**
- * @fileoverview A component for a simple information card
+ * @fileoverview Organism. A simple information card.
  * Text can be regular or 'secondary'. Secondary text is less emphasised than regular text.
  * @exports InfoCardProps
  * @exports InfoCard

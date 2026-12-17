@@ -30,13 +30,14 @@ gui-template/
    ├─ main.tsx             Entry point. Imports global CSS, wraps App in providers
    ├─ App.tsx              Route table
    ├─ components/
-   │  ├─ atoms/            Smallest pieces: Badge, PageHeader
+   │  ├─ atoms/            Smallest pieces: Badge, CancelButton, PageHeader
    │  ├─ molecules/        Small groups: TextField, DropDown, ToggleRow, StatusCard,
    │  │                    ActivityRow, FormButtons, ThemeToggle, Toast, Modal
    │  ├─ organisms/        Larger sections: Sidebar, StatusGrid, StatusTable, InfoCard,
    │  │                    ToastContainer
    │  ├─ templates/        Page layouts: MainLayout, InfoTemplate, FormTemplate, SubmitTemplate
-   │  └─ pages/            Home, About, Settings, Login
+   │  └─ pages/            Home, About, Settings, Login, ComponentTest,
+   │                       NotFound (404), Forbidden (403)
    ├─ config/              Constants and data (no components)
    ├─ context/             Providers and context objects
    ├─ hooks/               Hooks: the context readers, and useIsMobile
@@ -102,6 +103,8 @@ The template uses a `switch` on `kind` to choose the component, and TypeScript n
 
 `MainLayout` renders the `Sidebar` and an `<Outlet />`. React Router puts the matching child route in the outlet. Pages that need to be full screen, like login, sit outside the layout.
 
+The last route inside the layout is `path="*"`, which matches anything not already matched, and shows the `NotFound` (404) page.
+
 The sidebar items come from `config/navigation.ts`, so adding a nav entry doesn't touch the `Sidebar` component.
 </br></br>
 
@@ -144,7 +147,7 @@ The context default is `null`. `useToast()` and friends throw a clear error if t
 
 ### Why the APIs expose functions, not state
 
-Consumers of `useToast()` only get functions. The provider memoises that object, so a component that fires a toast doesn't re-render each time the list of toasts changes.
+Consumers of `useToast()` only get functions. The React Compiler memoises that object automatically (there's no `useMemo` in the provider), so a component that fires a toast doesn't re-render each time the list of toasts changes.
 </br></br>
 
 ### Modal as a promise
@@ -230,8 +233,8 @@ Anything that is a value you might tune lives in `src/config/`, as exported cons
 ## Conventions
 
 - Prefer `const` and `let`, never `var`.
-- Comment style for TS and TSX files: [tsx_comments.md](tsx_comments.md).
-- Dummy pages don't have real behaviour. Places to connect real code are marked with `@todo` comments (for example, saving in `FormTemplate`, and cancelling in `FormButtons`).
+- Formatting and comment style: [style-guide.md](style-guide.md).
+- Dummy pages don't have real behaviour. Places to connect real code are marked with `@todo` comments (for example, saving in `FormTemplate`, and cancelling in `CancelButton`).
   </br></br>
 
 ## Known gaps (it's a template)

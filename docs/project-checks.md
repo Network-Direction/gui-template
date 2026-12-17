@@ -8,7 +8,7 @@ npm run check
 
 </br></br>
 
-This is a script defined in `packages.json`.
+This is a script defined in `package.json`.
 
 It will perform several checks, and stop as soon as one finds an error.
 

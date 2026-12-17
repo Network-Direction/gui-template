@@ -1,13 +1,12 @@
 /**
- * @fileoverview SubmitTemplate
- * Creates a form within a card, and a number of text fields
- * Used with cases such as a login screen
+ * @fileoverview Template. Creates a form within a card, and a number of text fields.
+ * Used with cases such as a login screen.
  * @exports SubmitTemplate
  */
 
 import { TextField, type TextFieldProps } from "../molecules/TextField";
 
-type AuthTemplateProps = {
+interface AuthTemplateProps {
   /** The title, placed within the card */
   title: string;
   /** Optional text to place under the title */
@@ -18,7 +17,7 @@ type AuthTemplateProps = {
   submitLabel: string;
   /** The label on the cancel button */
   cancelLabel?: string;
-};
+}
 
 /**
  * Template function for a page with a single form, such as a login or register form
@@ -28,7 +27,7 @@ type AuthTemplateProps = {
  * @param description - The text placed just under the title
  * @param textFields - An array of fields to be placed in the form
  * @param textFields[].label - The label text for the text field
- * @param textFields[].usage - The id of the input, and the label's `htmlFor` value
+ * @param textFields[].name - The id of the input, and the label's `htmlFor` value
  * @param textFields[].type - The value of the input field's type (such as 'text' or 'password')
  * @param textFields[].placeholder - Hint text shown inside the empty input
  * @param textFields[].autoComplete - What the browser may autofill, such as 'username' or 'current-password'
@@ -50,7 +49,7 @@ export function SubmitTemplate({
 
         {/* Data driven fields, so each page can create a variable number of them */}
         {textFields.map((field) => (
-          <TextField key={field.usage} {...field} />
+          <TextField key={field.name} {...field} />
         ))}
 
         <div className="stack">

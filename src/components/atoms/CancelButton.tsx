@@ -1,6 +1,5 @@
 /**
- * Atom
- * Cancel button
+ * @fileoverview Atom. A cancel button that asks for confirmation before discarding changes.
  * @exports CancelButton
  */
 
@@ -29,8 +28,10 @@ export function CancelButton({ buttonLabel }: CancelButtonProps) {
     });
 
     if (confirmed) {
-      /* Real cancel code will go here.
-        This could be to reset the form, redirect to another page, etc */
+      /**
+       * @todo Add the real cancel behaviour, such as resetting the form or
+       * redirecting to another page
+       */
     }
   };
 

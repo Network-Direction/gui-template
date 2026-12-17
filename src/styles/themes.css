@@ -29,14 +29,17 @@
 
 :root {
   /* Surfaces */
-  --content-bg: #f8fafc; /* page */
+  --content-bg: #f1f5f9; /* page */
   --surface: #ffffff; /* cards, panels, inputs */
-  --surface-raised: #f1f5f9; /* table headers, hovered rows */
-  --border: #e2e8f0;
+  --surface-raised: #f1f5f9; /* table headers, hovered rows (inside cards) */
+  --surface-overlay: #ffffff; /* modals, which float above the page */
+  --backdrop: rgba(15, 23, 42, 0.5); /* dims the page behind a modal */
+  --border: #e2e8f0; /* decorative lines: cards, tables, dividers */
+  --input-border: #7c8798; /* text boxes and dropdowns, at least 3:1 on --surface */
 
   /* Text */
   --content-text: #0f172a;
-  --text-muted: #64748b;
+  --text-muted: #5a6578; /* at least 4.5:1 on --surface-raised */
 
   /* Accent */
   --accent: #2563eb;
@@ -48,17 +51,23 @@
   --warning: #b45309;
   --danger: #b91c1c;
 
-  /* Badges: text colour and background for each status */
-  --badge-text-success: #0b411f;
-  --badge-text-warning: #412607;
-  --badge-text-danger: #ffffff;
-  --badge-bg-success: #b6e2c6;
-  --badge-bg-warning: #e39a4c;
-  --badge-bg-danger: #9e2c2c;
+  /* Badges: a soft background, and the text on it */
+  --success-bg: #dcfce7;
+  --on-success: #166534;
+  --warning-bg: #fef3c7;
+  --on-warning: #92400e;
+  --danger-bg: #fee2e2;
+  --on-danger: #991b1b;
+
+  /* Danger buttons: a strong background, and the text on it */
+  --danger-solid: #9e2c2c;
+  --danger-solid-hover: #7f1d1d; /* darker, so white text keeps its contrast */
+  --on-danger-solid: #ffffff;
 
   /* Sidebar */
   --sidebar-bg: #1e293b;
   --sidebar-hover: #334155;
+  --sidebar-edge: transparent; /* a dark sidebar already stands out on a light page */
 
   /* Shape, depth, type */
   --shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 4px 12px rgba(15, 23, 42, 0.06);
@@ -77,7 +86,10 @@
   --content-bg: #0b1120;
   --surface: #111827;
   --surface-raised: #1e293b;
-  --border: #1f2a3d;
+  --surface-overlay: #1e293b; /* lighter than cards, so modals look raised */
+  --backdrop: rgba(0, 0, 0, 0.6); /* darker, as the page is already dark */
+  --border: #2b3a52;
+  --input-border: #5b6b82;
 
   /* Text */
   --content-text: #e2e8f0;
@@ -93,17 +105,23 @@
   --warning: #fbbf24;
   --danger: #f87171;
 
-  /* Badges: text colour and background for each status */
-  --badge-text-success: #073618;
-  --badge-text-warning: #3f3210;
-  --badge-text-danger: #ffffff;
-  --badge-bg-success: #b1f1c9;
-  --badge-bg-warning: #feeab9;
-  --badge-bg-danger: #d71d1d;
+  /* Badges: a deep tint background, and the text on it */
+  --success-bg: #14532d;
+  --on-success: #bbf7d0;
+  --warning-bg: #78350f;
+  --on-warning: #fde68a;
+  --danger-bg: #7f1d1d;
+  --on-danger: #fecaca;
+
+  /* Danger buttons: a strong background, and the text on it */
+  --danger-solid: #d71d1d;
+  --danger-solid-hover: #b91c1c; /* darker, so white text keeps its contrast */
+  --on-danger-solid: #ffffff;
 
   /* Sidebar */
-  --sidebar-bg: #0f172a;
-  --sidebar-hover: #1e293b;
+  --sidebar-bg: #162033; /* slightly lighter than the page, like a panel */
+  --sidebar-hover: #253349;
+  --sidebar-edge: #2b3a52; /* separates the sidebar from the dark page */
 
   /* Shape, depth, type */
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 12px rgba(0, 0, 0, 0.3);

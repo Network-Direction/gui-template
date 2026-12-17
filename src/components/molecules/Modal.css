@@ -12,7 +12,7 @@
   /* Responsive size: Never larger than the screen */
   width: min(28rem, calc(100vw - 2rem));
 
-  background: var(--content-bg);
+  background: var(--surface-overlay);
   color: var(--content-text);
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -34,7 +34,7 @@ body:has(dialog[open]) {
 
 /* Dimmed area behind the dialog */
 .modal::backdrop {
-  background: rgba(15, 23, 42, 0.5);
+  background: var(--backdrop);
 }
 
 /* ------------------

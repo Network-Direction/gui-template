@@ -1,9 +1,10 @@
 /**
- * @fileoverview The 'Home' page component
+ * @fileoverview Page. The 'Home' page.
  * Dummy page with no functionality, used as a template.
+ * @exports Home
  */
 
-import { InfoTemplate } from "../templates/InfoTemplate.tsx";
+import { InfoTemplate } from "../templates/InfoTemplate";
 
 /**
  * The 'Home' template page.

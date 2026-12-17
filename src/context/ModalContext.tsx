@@ -3,7 +3,7 @@
  * @exports ModalProvider
  */
 
-import { useState, type ReactNode } from "react";
+import { useState, useRef, type ReactNode } from "react";
 import {
   ModalContext,
   type ModalApi,
@@ -13,7 +13,7 @@ import {
 import { Modal } from "../components/molecules/Modal";
 
 /**
- * To provider for displaying modals on any page that needs one
+ * The provider for displaying modals on any page that needs one
  * @param children - The child components or pages
  */
 export function ModalProvider({ children }: { children: ReactNode }) {
@@ -24,22 +24,26 @@ export function ModalProvider({ children }: { children: ReactNode }) {
   */
   const [queue, setQueue] = useState<ModalItem[]>([]);
   const modal = queue[0]; // This is the modal currently on screen
+  const nextId = useRef<number>(0); // A counter for modal IDs
 
   // The promise: This will not resolve until the user clicks something, or presses escape
   const confirm = (options: ConfirmOptions) => {
     // Saves the resolve, so the modal can answer later
     return new Promise<boolean>((resolve) => {
-      setQueue((q) => [...q, { ...options, id: crypto.randomUUID(), resolve }]);
+      setQueue((q) => [...q, { ...options, id: nextId.current++, resolve }]);
     });
   };
 
   // Resolve: The answer from the promise when an action is reported
   const handleDismiss = (confirmed: boolean) => {
+    if (!modal) return; // Return if there is no modal on screen
+
     // The await finishes with true or false
     modal?.resolve(confirmed);
 
     // Finally, remove the modal from the screen
-    setQueue((q) => q.slice(1));
+    const closingId = modal.id;
+    setQueue((q) => q.filter((item) => item.id !== closingId));
   };
 
   const api: ModalApi = { confirm };

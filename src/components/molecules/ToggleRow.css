@@ -7,9 +7,17 @@
   padding: 0.85rem 0;
   border-bottom: 1px solid var(--border);
 }
+
+/* Stack the label and description vertically */
+.setting-row-text {
+  display: flex;
+  flex-direction: column;
+}
+
 .setting-row:last-child {
   border-bottom: none;
 }
+
 .setting-row p {
   margin: 0;
 }

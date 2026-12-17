@@ -1,10 +1,13 @@
 /**
- * @fileoverview 404 - Not Found
- * Error Page
+ * @fileoverview Page. 404 - Not Found error page.
+ * @exports NotFound
  */
 
-import { InfoTemplate } from "../templates/InfoTemplate.tsx";
+import { InfoTemplate } from "../templates/InfoTemplate";
 
+/**
+ * The 404 page. Shown by the catch-all route when no other route matches.
+ */
 export function NotFound() {
   return (
     <InfoTemplate

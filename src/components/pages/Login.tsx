@@ -1,7 +1,8 @@
 /**
-  @fileoverview The 'Login' page component
-  Dummy page with no functionality, used as a template.
-*/
+ * @fileoverview Page. The 'Login' page.
+ * Dummy page with no functionality, used as a template.
+ * @exports Login
+ */
 
 import { SubmitTemplate } from "../templates/SubmitTemplate";
 
@@ -16,13 +17,13 @@ export function Login() {
       textFields={[
         {
           label: "Username",
-          usage: "username",
+          name: "username",
           type: "text",
           autoComplete: "username",
         },
         {
           label: "Password",
-          usage: "password",
+          name: "password",
           type: "password",
           autoComplete: "current-password",
         },

@@ -1,7 +1,11 @@
 /**
- * @fileoverview Objects used to manage a toast popup
- * Supports success, error, and info types
- * These objects are kept separate from the provider, so fast refresh (in Vite) continues to work
+ * @fileoverview Objects used to manage a toast popup.
+ * Supports success, error, and info types.
+ * These objects are kept separate from the provider, so fast refresh (in Vite) continues to work.
+ * @exports ToastVariant
+ * @exports ToastItem
+ * @exports ToastApi
+ * @exports ToastContext
  */
 
 import { createContext } from "react";

@@ -17,14 +17,14 @@
   background: currentColor;
 }
 .badge-success {
-  --badge-color: var(--badge-text-success);
-  --badge-bg: var(--badge-bg-success);
+  --badge-color: var(--on-success);
+  --badge-bg: var(--success-bg);
 }
 .badge-warning {
-  --badge-color: var(--badge-text-warning);
-  --badge-bg: var(--badge-bg-warning);
+  --badge-color: var(--on-warning);
+  --badge-bg: var(--warning-bg);
 }
 .badge-danger {
-  --badge-color: var(--badge-text-danger);
-  --badge-bg: var(--badge-bg-danger);
+  --badge-color: var(--on-danger);
+  --badge-bg: var(--danger-bg);
 }

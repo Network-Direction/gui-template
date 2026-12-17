@@ -1,8 +1,8 @@
 /**
-  @fileoverview The 'Settings' page component
-  Dummy page with no functionality, used as a template.
-  @exports Settings
-*/
+ * @fileoverview Page. The 'Settings' page.
+ * Dummy page with no functionality, used as a template.
+ * @exports Settings
+ */
 
 import { FormTemplate } from "../templates/FormTemplate";
 
@@ -22,14 +22,14 @@ export function Settings() {
             {
               kind: "text",
               label: "Device Name",
-              usage: "device-name",
+              name: "device-name",
               type: "text",
               placeholder: "My device",
             },
             {
               kind: "dropdown",
               label: "Region",
-              usage: "region",
+              name: "region",
               placeholder: "Select a Region",
               options: ["Europe", "North America", "Asia Pacific"],
             },
@@ -47,14 +47,14 @@ export function Settings() {
             {
               kind: "text",
               label: "Hostname",
-              usage: "hostname",
+              name: "hostname",
               type: "text",
               placeholder: "device.local",
             },
             {
               kind: "dropdown",
               label: "Connection Mode",
-              usage: "connection-mode",
+              name: "connection-mode",
               placeholder: "Select a mode",
               options: ["DHCP", "Static", "Manual"],
             },

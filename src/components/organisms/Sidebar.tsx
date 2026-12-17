@@ -1,5 +1,5 @@
 /**
- * @fileoverview The sidebar, displayed on the left side of the page.
+ * @fileoverview Organism. The sidebar, displayed on the left side of the page.
  * Contains navigation links to the different pages of the application.
  * @exports Sidebar
  */
@@ -11,13 +11,13 @@ import "./Sidebar.css";
 
 // Variables
 import { navItems } from "../../config/navigation.ts";
-import { name } from "../../../package.json";
+import { APP_NAME } from "../../config/app";
 
 // Hooks
 import { useIsMobile } from "../../hooks/useIsMobile.ts";
 
 // Molecules
-import { ThemeToggle } from "../molecules/ThemeToggle.tsx";
+import { ThemeToggle } from "../molecules/ThemeToggle";
 
 // Icons from Font Awesome 6 (react-icons/fa6)
 import { FaChevronLeft, FaChevronRight } from "react-icons/fa6";
@@ -89,12 +89,12 @@ export function Sidebar() {
       >
         {/* Header section */}
         <div className="sidebar-header">
-          {isOpen && <span className="brand">{name}</span>}
+          {isOpen && <span className="brand">{APP_NAME}</span>}
           <button
             className="toggle-btn"
             onClick={() => setIsOpen(!isOpen)}
             aria-label="Toggle Sidebar"
-            aria-expanded={isOpen ? "true" : "false"}
+            aria-expanded={isOpen}
           >
             {isOpen ? <FaChevronLeft /> : <FaChevronRight />}
           </button>
@@ -104,7 +104,7 @@ export function Sidebar() {
         <nav className="sidebar-nav">
           {navItems.map((item) => (
             <NavLink
-              aria-label={item.path}
+              aria-label={item.label}
               key={item.path}
               to={item.path}
               end={item.path === "/"}

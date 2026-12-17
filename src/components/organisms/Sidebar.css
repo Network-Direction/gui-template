@@ -1,6 +1,7 @@
 .sidebar {
   background-color: var(--sidebar-bg);
   color: var(--sidebar-text);
+  border-right: 1px solid var(--sidebar-edge);
   top: 0;
   height: 100vh; /* exactly one screen tall, so the toggle sits at the bottom */
   box-sizing: border-box;
@@ -82,7 +83,6 @@
 /* Open sidebar floats over the content instead of squeezing it */
 .sidebar.mobile.open {
   position: fixed;
-  top: 0;
   left: 0;
   z-index: 100;
   width: min(240px, 80vw);
@@ -103,5 +103,5 @@
   position: fixed;
   inset: 0;
   z-index: 99;
-  background: rgba(15, 23, 42, 0.5);
+  background: var(--backdrop);
 }

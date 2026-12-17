@@ -1,6 +1,5 @@
 /**
- * Organism
- * A table used to display status information, such as recent activity or events.
+ * @fileoverview Organism. A table used to display status information, such as recent activity or events.
  * Uses the ActivityRow molecule to render each row of the table.
  * @exports StatusTableProps
  * @exports StatusTable
@@ -8,8 +7,8 @@
 
 import "./StatusTable.css";
 
-import { type ActivityRowProps } from "../molecules/ActivityRow.tsx";
-import { ActivityRow } from "../molecules/ActivityRow.tsx";
+import { type ActivityRowProps } from "../molecules/ActivityRow";
+import { ActivityRow } from "../molecules/ActivityRow";
 
 export interface StatusTableProps {
   /** The title of the table */
@@ -27,8 +26,8 @@ export interface StatusTableProps {
  * @param rows[].event - The event name
  * @param rows[].time - The time of the event
  * @param rows[].status - The status badge to display
- * @param rows[].status[].type - The type of the badge (success, warning, danger)
- * @param rows[].status[].label - The label for the badge
+ * @param rows[].status.type - The type of the badge (success, warning, danger)
+ * @param rows[].status.label - The label for the badge
  */
 export function StatusTable({ title, rows }: StatusTableProps) {
   return (

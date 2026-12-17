@@ -1,12 +1,13 @@
 /**
- * @fileoverview The 'About' page component
+ * @fileoverview Page. The 'About' page.
  * Dummy page with no functionality, used as a template.
+ * @exports About
  */
 
-import { InfoTemplate } from "../templates/InfoTemplate.tsx";
+import { InfoTemplate } from "../templates/InfoTemplate";
 
 // Config
-import { name, description, version } from "../../../package.json";
+import { APP_NAME, APP_DESCRIPTION, APP_VERSION } from "../../config/app";
 
 /**
  * The 'About' page.
@@ -19,10 +20,10 @@ export function About() {
       entries={[
         {
           kind: "info",
-          subheading: name,
+          subheading: APP_NAME,
           contents: [
-            { text: description },
-            { text: `Version ${version}`, secondary: true },
+            { text: APP_DESCRIPTION },
+            { text: `Version ${APP_VERSION}`, secondary: true },
           ],
         },
       ]}

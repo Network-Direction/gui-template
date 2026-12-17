@@ -13,9 +13,6 @@ body {
   line-height: 1.5;
   background-color: var(--content-bg);
   color: var(--content-text);
-  transition:
-    background-color 0.2s ease,
-    color 0.2s ease;
 }
 
 h1,
@@ -118,7 +115,7 @@ hr {
   font: inherit;
   color: var(--content-text);
   background: var(--surface);
-  border: 1px solid var(--border);
+  border: 1px solid var(--input-border);
   border-radius: var(--radius);
   transition:
     border-color 0.15s ease,
@@ -154,9 +151,6 @@ hr {
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow);
   padding: 1.25rem;
-  transition:
-    background-color 0.2s ease,
-    border-color 0.2s ease;
 }
 
 .card h2,
@@ -221,23 +215,33 @@ hr {
 /* Secondary button, does not stand out as much as a primary button */
 .btn-secondary {
   color: var(--content-text);
-  background: var(--surface);
+  background: transparent; /* takes the colour of the card or modal it sits on */
   border-color: var(--border);
 }
 .btn-secondary:hover {
-  background: var(--surface-raised);
+  /* A faint wash of the text colour: darker in light theme, lighter in dark, on any background */
+  background: color-mix(in srgb, var(--content-text) 8%, transparent);
   color: var(--content-text);
 }
 
 /* Red button, such as cancel, which stands out greatly */
 .btn-danger {
-  background: var(--badge-bg-danger);
-  color: var(--badge-text-danger);
+  background: var(--danger-solid);
+  color: var(--on-danger-solid);
 }
 .btn-danger:hover {
-  background: var(--badge-bg-danger);
-  filter: brightness(1.5);
-  color: var(--badge-text-danger);
+  background: var(--danger-solid-hover);
+  color: var(--on-danger-solid);
+}
+
+/* =========================================
+   Theme Switching
+   ========================================= */
+
+/* Theme switch crossfade (see ThemeContext) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.2s;
 }
 
 /* =========================================
@@ -250,5 +254,12 @@ hr {
   *::before,
   *::after {
     transition: none !important;
+  }
+
+  /* The theme switches instantly, rather than crossfading */
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }

@@ -1,8 +1,10 @@
 /**
  * @fileoverview Theme context manager. Applies the theme to the entire app.
+ * @exports ThemeProvider
  */
 
 import { useState, useEffect, type ReactNode } from "react";
+import { flushSync } from "react-dom";
 
 // Import objects used in the context
 import { ThemeContext, type Theme } from "./themeContextObject";
@@ -36,7 +38,29 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     }
   }, [theme]);
 
-  const toggleTheme = () => setTheme((t) => (t === "light" ? "dark" : "light"));
+  /**
+   * Switches between light and dark themes.
+   * Where the browser supports it, the change crossfades using the View Transitions API.
+   * @see https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API
+   */
+  const toggleTheme = () => {
+    const next: Theme = theme === "light" ? "dark" : "light";
+
+    const applyTheme = () => {
+      // Set the attribute here as well as in the effect, so the new theme is in place before the browser takes its 'after' snapshot
+      document.documentElement.dataset.theme = next;
+      // flushSync makes React update the page now, rather than later, so the toggle icon is also in the snapshot
+      flushSync(() => setTheme(next));
+    };
+
+    // Browsers without view transitions switch instantly
+    if (!("startViewTransition" in document)) {
+      applyTheme();
+      return;
+    }
+
+    document.startViewTransition(applyTheme);
+  };
 
   return (
     <ThemeContext.Provider value={{ theme, toggleTheme }}>

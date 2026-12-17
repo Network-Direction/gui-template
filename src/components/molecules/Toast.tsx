@@ -1,5 +1,6 @@
 /**
- * @fileoverview A single toast notification
+ * @fileoverview Molecule. A single toast notification.
+ * Shown with useToast(), not rendered directly.
  * @exports Toast
  */
 
@@ -42,8 +43,8 @@ export function Toast({ id, message, variant, onDismiss }: ToastProps) {
   const remainingRef = useRef<number>(DISMISS_AFTER_MS[variant]);
 
   /* Timer can be started and paused.
-     When hovering over the toast, the timer pauses
-     When removing focus from the toast, the timer resumes */
+     Hovering over the toast, or focusing inside it, pauses the timer.
+     Hover and focus are tracked separately, so the timer only resumes when neither applies */
   const startTimer = useCallback(() => {
     if (timerRef.current !== null) return;
     startTimeRef.current = Date.now();
@@ -66,6 +67,17 @@ export function Toast({ id, message, variant, onDismiss }: ToastProps) {
     return pauseTimer;
   }, [startTimer, pauseTimer]);
 
+  // Each reason to pause is tracked separately, so one ending doesn't restart the timer while the other still applies
+  const isHoveredRef = useRef<boolean>(false);
+  const isFocusedRef = useRef<boolean>(false);
+
+  /**
+   * Restarts the timer, but only if the toast is neither hovered nor focused.
+   */
+  const resumeIfIdle = () => {
+    if (!isHoveredRef.current && !isFocusedRef.current) startTimer();
+  };
+
   const Icon = ICONS[variant];
 
   return (
@@ -78,10 +90,24 @@ export function Toast({ id, message, variant, onDismiss }: ToastProps) {
           "--toast-lifetime": `${DISMISS_AFTER_MS[variant]}ms`,
         } as CSSProperties
       }
-      onFocus={pauseTimer}
-      onBlur={startTimer}
-      onPointerEnter={pauseTimer}
-      onPointerLeave={startTimer}
+      onFocus={() => {
+        isFocusedRef.current = true;
+        pauseTimer();
+      }}
+      onBlur={(e) => {
+        // Focus moving between elements inside the toast still counts as focused
+        if (e.currentTarget.contains(e.relatedTarget)) return;
+        isFocusedRef.current = false;
+        resumeIfIdle();
+      }}
+      onPointerEnter={() => {
+        isHoveredRef.current = true;
+        pauseTimer();
+      }}
+      onPointerLeave={() => {
+        isHoveredRef.current = false;
+        resumeIfIdle();
+      }}
     >
       <span className="toast-icon" aria-hidden="true">
         <Icon />

@@ -1,10 +1,11 @@
 /**
- * @fileoverview Objects used to manage modal popups
- * These objects are kept separate from the provider, so fast refresh (in Vite) continues to work
+ * @fileoverview Objects used to manage modal popups.
+ * These objects are kept separate from the provider, so fast refresh (in Vite) continues to work.
  * @exports ModalVariant
  * @exports ConfirmOptions
  * @exports ModalItem
  * @exports ModalApi
+ * @exports ModalContext
  */
 
 import { createContext } from "react";
@@ -14,7 +15,7 @@ export type ModalVariant = "default" | "danger";
 
 /**
  * Options that appear in the modal
- * Some are optional, so the provider can supply defaults
+ * Some are optional, so the modal component can supply defaults
  */
 export interface ConfirmOptions {
   /** The title of the modal */
@@ -33,7 +34,7 @@ export interface ModalItem extends ConfirmOptions {
   /** A function that tells the provider how to handle the user's choice */
   resolve: (confirmed: boolean) => void;
   /** The Id for the modal */
-  id: string;
+  id: number;
 }
 
 export interface ModalApi {

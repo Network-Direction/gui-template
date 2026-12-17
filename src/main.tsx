@@ -14,16 +14,16 @@ import "./styles/themes.css";
 import "./styles/styles.css";
 
 // The main app
-import App from "./App.tsx";
+import { App } from "./App";
 
 // The light/dark theme provider
-import { ThemeProvider } from "./context/ThemeContext.tsx";
+import { ThemeProvider } from "./context/ThemeContext";
 
 // The toast notification provider
-import { ToastProvider } from "./context/ToastContext.tsx";
+import { ToastProvider } from "./context/ToastContext";
 
 // The modal handler
-import { ModalProvider } from "./context/ModalContext.tsx";
+import { ModalProvider } from "./context/ModalContext";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

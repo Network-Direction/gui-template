@@ -1,14 +1,11 @@
 /**
- * Molecule
- * A reusable status card.
+ * @fileoverview Molecule. A reusable status card.
  * @exports StatusCardProps
  * @exports StatusCard
  */
 
 import "./StatusCard.css";
-
-import "../../styles/styles.css";
-import { Badge, type BadgeProps } from "../atoms/Badge.tsx";
+import { Badge, type BadgeProps } from "../atoms/Badge";
 
 export interface StatusCardProps {
   /** The title of the status card */
@@ -25,8 +22,8 @@ export interface StatusCardProps {
  * @param title - The title of the status card.
  * @param value - The value to display in the card.
  * @param badge - An optional badge to display on the status card.
- * @param badge[].type - The type of the badge (success, warning, danger)
- * @param badge[].label - The label for the badge
+ * @param badge.type - The type of the badge (success, warning, danger)
+ * @param badge.label - The label for the badge
  */
 export function StatusCard({ title, value, badge }: StatusCardProps) {
   return (

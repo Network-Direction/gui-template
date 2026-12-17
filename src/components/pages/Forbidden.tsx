@@ -1,10 +1,13 @@
 /**
- * @fileoverview 403 - Forbidden
- * Error Page
+ * @fileoverview Page. 403 - Forbidden error page.
+ * @exports Forbidden
  */
 
-import { InfoTemplate } from "../templates/InfoTemplate.tsx";
+import { InfoTemplate } from "../templates/InfoTemplate";
 
+/**
+ * The 403 page. Shown when the user is not allowed to see a page.
+ */
 export function Forbidden() {
   return (
     <InfoTemplate

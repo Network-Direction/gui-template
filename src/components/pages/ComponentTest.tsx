@@ -1,5 +1,5 @@
 /**
- * @fileoverview The 'Component Test' page component
+ * @fileoverview Page. The 'Component Test' page.
  * A place to try out components by hand, such as toasts and modals.
  * @exports ComponentTest
  */

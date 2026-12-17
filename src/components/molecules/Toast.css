@@ -64,11 +64,6 @@
 .toast-close:hover {
   color: var(--content-text);
 }
-.toast-close:focus-visible {
-  outline: none;
-  box-shadow: var(--focus-ring);
-  border-radius: var(--radius);
-}
 
 /* 
  * Only animate for people who haven't asked for reduced motion.
@@ -93,14 +88,15 @@
   }
 }
 
+/* Starts where the toast sits, then drops down as it fades (the reverse of the slide in) */
 @keyframes toast-slide-out {
   from {
     opacity: 1;
-    transform: translateY(0.5rem);
+    transform: translateY(0);
   }
   to {
     opacity: 0;
-    transform: translateY(0);
+    transform: translateY(0.5rem);
   }
 }
 

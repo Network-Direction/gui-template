@@ -5,7 +5,7 @@ Get the template running, then make it yours.
 
 ## 1. Run it
 
-Requires Node.js. Automatically installs Vite, which displays changes in realtime
+Requires Node.js. `npm install` also installs Vite, which shows changes in real time.
 
 ```bash
 npm install
@@ -17,20 +17,23 @@ The app opens at <http://localhost:3000>. Edits appear in the browser straight a
 Other commands: `npm run build` (production build into `dist/`), `npm run preview` (serve that build), `npm run lint`.
 
 > [!NOTE]
-> This is development ready, not production ready.
-> Replace Vite when its time to deploy to production.
+> `npm run dev` is for development only.
+> For production, run `npm run build`, then serve the `dist/` folder with a static web server, such as nginx.
+> You don't need to replace Vite. Its build step creates the production files.
 > </br></br>
 
 ## 2. Rename the app
 
 The name appears in a few places. The sidebar and About page read from one config file, but the browser files below are separate.
 
-| What               | Where                                                       |
-| ------------------ | ----------------------------------------------------------- |
-| Browser tab title  | `<title>` in `index.html`                                   |
-| Installed-app name | `name` and `short_name` in `public/site.webmanifest`        |
-| Icons              | Replace the images in `public/` (keep the same file names)  |
-| Browser UI colour  | `theme-color` in `index.html` and `public/site.webmanifest` |
+| What               | Where                                                               |
+| ------------------ | ------------------------------------------------------------------- |
+| Sidebar and About  | `APP_NAME`, `APP_DESCRIPTION`, `APP_VERSION` in `src/config/app.ts` |
+| Package name       | `name` and `version` in `package.json`                              |
+| Browser tab title  | `<title>` in `index.html`                                           |
+| Installed-app name | `name` and `short_name` in `public/site.webmanifest`                |
+| Icons              | Replace the images in `public/` (keep the same file names)          |
+| Browser UI colour  | `theme-color` in `index.html` and `public/site.webmanifest`         |
 | </br></br>         |
 
 ## 3. Add a page and a nav item

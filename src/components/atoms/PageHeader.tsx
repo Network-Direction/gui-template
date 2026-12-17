@@ -1,6 +1,5 @@
 /**
- * Atom
- * A reusable header component for pages.
+ * @fileoverview Atom. A reusable header for pages.
  * @exports PageHeader
  */
 

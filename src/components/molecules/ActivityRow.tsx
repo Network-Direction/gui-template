@@ -1,12 +1,11 @@
 /**
- * Molecule
- * Rows in a table used to display status, such as recent activity or events.
+ * @fileoverview Molecule. Rows in a table used to display status, such as recent activity or events.
  * Uses the Badge atom to display status information.
  * @exports ActivityRowProps
  * @exports ActivityRow
  */
 
-import { Badge, type BadgeProps } from "../atoms/Badge.tsx";
+import { Badge, type BadgeProps } from "../atoms/Badge";
 
 export interface ActivityRowProps {
   /** The event name */
@@ -23,8 +22,8 @@ export interface ActivityRowProps {
  * @param event - The event name.
  * @param time - The time of the event.
  * @param status - The status badge to display (type and label).
- * @param status[].type - The type of the badge (success, warning, danger)
- * @param status[].label - The label for the badge
+ * @param status.type - The type of the badge (success, warning, danger)
+ * @param status.label - The label for the badge
  */
 export function ActivityRow({ event, time, status }: ActivityRowProps) {
   return (

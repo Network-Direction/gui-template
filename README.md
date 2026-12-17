@@ -11,7 +11,7 @@ Built with React, TypeScript and Vite. The pages are dummies, so you can replace
 
 - Responsive design (the sidebar collapses on small screens)
 - Collapsible sidebar for navigation
-- Light and dark mode (defaults to the system setting, and remembers your choice)
+- Light and dark mode (defaults to the system setting on first load, and remembers the state after that)
 - Toast notifications (`success`, `error`, `info`)
 - Confirmation modals (`await`-able, with a danger style)
 - Data-driven page templates, so a new page is mostly configuration
@@ -20,7 +20,9 @@ Built with React, TypeScript and Vite. The pages are dummies, so you can replace
   - About page
   - Settings page
   - Login screen
-    </br></br>
+- Error pages (404 Not Found, 403 Forbidden)
+- A component test page, to try out toasts and modals
+  </br></br>
 
 ## Requirements
 
@@ -38,12 +40,13 @@ For the full walkthrough (rename the app, add a page, use toasts and modals), se
 
 ## Scripts
 
-| Command           | Purpose                                        |
-| ----------------- | ---------------------------------------------- |
-| `npm run dev`     | Dev server on port 3000, with hot reload       |
-| `npm run build`   | Type-checks (`tsc -b`), then builds to `dist/` |
-| `npm run preview` | Serves the production build locally            |
-| `npm run lint`    | Runs ESLint                                    |
+| Command           | Purpose                                                                                                        |
+| ----------------- | -------------------------------------------------------------------------------------------------------------- |
+| `npm run dev`     | Dev server on port 3000, with hot reload                                                                       |
+| `npm run build`   | Type-checks (`tsc -b`), then builds to `dist/`                                                                 |
+| `npm run preview` | Serves the production build locally                                                                            |
+| `npm run lint`    | Runs ESLint                                                                                                    |
+| `npm run check`   | Runs all checks (types, lint, format, unused code, build, audit). See [Project Checks](docs/project-checks.md) |
 | </br></br>        |
 
 ## Project layout
@@ -64,10 +67,11 @@ Components follow the atom, molecule, organism, template, page style. Component 
 
 ## Documentation
 
-| Document                                  | Contents                                                                      |
-| ----------------------------------------- | ----------------------------------------------------------------------------- |
-| [Quick Start](docs/quick-start.md)        | Get running, rename the app, add a page, use toasts and modals                |
-| [Architecture](docs/architecture.md)      | How the app works, folder structure, and why things are done the way they are |
-| [Components and API](docs/components.md)  | Reference for each component, context, hook and config file                   |
-| [React Notes](docs/react_notes.md)        | Short notes on the React features used                                        |
-| [TSX Comment Style](docs/tsx_comments.md) | Comment conventions for `ts` and `tsx` files                                  |
+| Document                                 | Contents                                                                      |
+| ---------------------------------------- | ----------------------------------------------------------------------------- |
+| [Quick Start](docs/quick-start.md)       | Get running, rename the app, add a page, use toasts and modals                |
+| [Architecture](docs/architecture.md)     | How the app works, folder structure, and why things are done the way they are |
+| [Components and API](docs/components.md) | Reference for each component, context, hook and config file                   |
+| [React Notes](docs/react_notes.md)       | Short notes on the React features used                                        |
+| [Style Guide](docs/style-guide.md)       | Formatting, naming and comment conventions                                    |
+| [Project Checks](docs/project-checks.md) | The `npm run check` script, and checks to do by hand                          |

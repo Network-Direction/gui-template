@@ -1,7 +1,5 @@
 /**
- * Atom
- * Badges, such as status indicators or labels, used to highlight information.
- *
+ * @fileoverview Atom. Badges, such as status indicators or labels, used to highlight information.
  * @exports BadgeProps
  * @exports Badge
  */

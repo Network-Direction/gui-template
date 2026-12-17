@@ -1,6 +1,5 @@
 /**
- * Molecule
- * Save and cancel buttons, used in forms
+ * @fileoverview Molecule. Save and cancel buttons, used in forms.
  * @exports FormButtons
  */
 

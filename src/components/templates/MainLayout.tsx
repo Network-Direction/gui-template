@@ -1,7 +1,6 @@
 /**
- * @fileoverview Main layout template
- * Defines the layout for the main app
- * Separate to the sidebar (<aside />)
+ * @fileoverview Template. Defines the layout for the main app.
+ * Contains the sidebar, and an outlet where React Router renders the current page.
  * @exports MainLayout
  */
 

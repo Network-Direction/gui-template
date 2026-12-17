@@ -1,6 +1,5 @@
 /**
- * Molecule
- * A checkbox used for settings
+ * @fileoverview Molecule. A checkbox used for settings.
  * @exports ToggleRowProps
  * @exports ToggleRow
  */
@@ -30,13 +29,14 @@ export function ToggleRow({
 }: ToggleRowProps) {
   return (
     <label className="setting-row">
-      <div>
+      <span className="setting-row-text">
         <strong>{label}</strong>
-        <p className="text-muted">{description}</p>
-      </div>
+        <span className="text-muted">{description}</span>
+      </span>
       <input
         type="checkbox"
-        aria-label={label ? label : "Check Box"}
+        /* Lint: Form label must have accessible text */
+        aria-label={label ? label : description}
         name={label ? label : "Check Box"}
         defaultChecked={defaultState === "on"}
       />

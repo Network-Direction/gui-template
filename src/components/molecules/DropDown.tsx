@@ -1,6 +1,5 @@
 /**
- * Molecule
- * A drop down field used in forms, such as in settings.
+ * @fileoverview Molecule. A drop down field used in forms, such as in settings.
  * @exports DropDownProps
  * @exports DropDown
  */
@@ -9,7 +8,7 @@ export interface DropDownProps {
   /** The label to display above the dropdown */
   label: string;
   /** The `htmlFor` value */
-  usage: string;
+  name: string;
   /** The default non-selectable value in the list */
   placeholder: string;
   /** An array of strings to add as selectable options */
@@ -20,24 +19,24 @@ export interface DropDownProps {
  * A dropdown item for a form or card.
  *
  * @param label - The label to display above the dropdown
- * @param usage - The htmlFor value
+ * @param name - The htmlFor value
  * @param placeholder - The default non-selectable value in the list
  * @param options - An array of strings to add as selectable options
  */
 export function DropDown({
   label,
-  usage,
+  name: name,
   placeholder,
   options,
 }: DropDownProps) {
   return (
     <div className="field">
-      <label htmlFor={usage}>{label}</label>
+      <label htmlFor={name}>{label}</label>
       <select
-        id={usage}
+        id={name}
         className="select"
         defaultValue=""
-        name={usage}
+        name={name}
         autoComplete="off"
       >
         <option value="" disabled>

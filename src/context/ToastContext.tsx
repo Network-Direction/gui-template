@@ -26,7 +26,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   const [toasts, setToasts] = useState<ToastItem[]>([]);
 
   // A ref, not state: the counter is internal, and changing it shouldn't cause a re-render
-  const nextId = useRef(0);
+  const nextId = useRef<number>(0);
 
   const addToast = (message: string, variant: ToastVariant) => {
     const id = nextId.current++;

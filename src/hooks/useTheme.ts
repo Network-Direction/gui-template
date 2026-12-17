@@ -1,5 +1,6 @@
 /**
  * @fileoverview A custom React hook to manage the application's theme (light or dark).
+ * @exports useTheme
  */
 
 import { useContext } from "react";

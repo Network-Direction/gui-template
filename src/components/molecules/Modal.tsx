@@ -1,5 +1,6 @@
 /**
- * @fileoverview A modal
+ * @fileoverview Molecule. A confirmation dialog, built on the native <dialog> element.
+ * Opened with useModal(), not rendered directly.
  * @exports Modal
  */
 

@@ -1,7 +1,9 @@
 /**
  * @fileoverview Objects used to manage the theme context.
  * This defines object types for theme management, and an empty context.
- * These objects are kept separate from the provider, so fast refresh (in Vite) continues to work
+ * These objects are kept separate from the provider, so fast refresh (in Vite) continues to work.
+ * @exports Theme
+ * @exports ThemeContext
  */
 
 import { createContext } from "react";

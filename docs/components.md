@@ -19,6 +19,15 @@ Optional props are marked with `?`.
 | `label`    | `string`                             | Text shown      |
 | </br></br> |
 
+### CancelButton
+
+`components/atoms/CancelButton.tsx`. A secondary button that asks "Discard changes?" in a modal (using `useModal()`). What happens after the user confirms is still a placeholder.
+
+| Prop          | Type     | Notes              |
+| ------------- | -------- | ------------------ |
+| `buttonLabel` | `string` | Text on the button |
+| </br></br>    |
+
 ### PageHeader
 
 `components/atoms/PageHeader.tsx`. The `<h1>` and optional description at the top of a page.
@@ -40,7 +49,7 @@ A labelled text input. Used by `FormTemplate` and `SubmitTemplate`.
 | Prop            | Type     | Notes                                                                                                     |
 | --------------- | -------- | --------------------------------------------------------------------------------------------------------- |
 | `label`         | `string` | Label text                                                                                                |
-| `usage`         | `string` | The input's `id` and the label's `htmlFor`, and the React `key` in templates, so keep it unique on a page |
+| `name`          | `string` | The input's `id` and the label's `htmlFor`, and the React `key` in templates, so keep it unique on a page |
 | `type?`         | `string` | Input type. Default `"text"` (use `"password"` etc.)                                                      |
 | `placeholder?`  | `string` | Hint text shown in the empty input                                                                        |
 | `autoComplete?` | `string` | Browser autofill hint, such as `"username"` or `"current-password"`                                       |
@@ -53,7 +62,7 @@ A labelled `<select>`.
 | Prop          | Type       | Notes                            |
 | ------------- | ---------- | -------------------------------- |
 | `label`       | `string`   |                                  |
-| `usage`       | `string`   | `id` / `htmlFor`, and unique key |
+| `name`        | `string`   | `id` / `htmlFor`, and unique key |
 | `placeholder` | `string`   | Disabled first option            |
 | `options`     | `string[]` | Selectable values                |
 | </br></br>    |
@@ -64,7 +73,7 @@ A checkbox with a description, for on/off settings.
 
 | Prop            | Type            | Notes                           |
 | --------------- | --------------- | ------------------------------- |
-| `label?`        | `string`        | Bold text above the description |
+| `label`         | `string`        | Bold text above the description |
 | `description`   | `string`        |                                 |
 | `defaultState?` | `'on' \| 'off'` | Default `'on'`                  |
 | </br></br>      |
@@ -73,12 +82,12 @@ A checkbox with a description, for on/off settings.
 
 A card showing one status value.
 
-| Prop           | Type         |
-| -------------- | ------------ |
-| `title`        | `string`     |
-| `description?` | `string`     |
-| `badge?`       | `BadgeProps` |
-| </br></br>     |
+| Prop       | Type         |
+| ---------- | ------------ |
+| `title`    | `string`     |
+| `value`    | `string`     |
+| `badge?`   | `BadgeProps` |
+| </br></br> |
 
 ### ActivityRow
 
@@ -93,7 +102,7 @@ A table row (`<tr>`) for an event. Must be placed inside a table.
 
 ### FormButtons
 
-Save (submit) and Cancel buttons. Cancel opens a confirmation modal with `useModal()`. No props. The real cancel behaviour is still a placeholder.
+Save (submit) and Cancel buttons. Cancel is a `CancelButton`, which opens a confirmation modal. No props.
 </br></br>
 
 ### ThemeToggle
@@ -129,7 +138,7 @@ A confirmation dialog built on the native `<dialog>` element. Opened by `useModa
 
 ### Sidebar
 
-The navigation. Reads items from `config/navigation.ts`, holds its own open/closed state, and collapses at the mobile breakpoint (using `useIsMobile()`). No props. The brand text comes from `package.json`.
+The navigation. Reads items from `config/navigation.ts`, holds its own open/closed state, and collapses at the mobile breakpoint (using `useIsMobile()`). No props. The brand text is `APP_NAME` from `config/app.ts`.
 </br></br>
 
 ### StatusGrid
@@ -233,7 +242,14 @@ A single centred card form, for login and similar.
 ## Pages
 
 `Home`, `About`, `Settings` and `Login` are dummy pages. Each just renders a template with data (see [Quick Start](quick-start.md#3-add-a-page-and-a-nav-item) for adding your own).
-</br></br>
+
+| Page            | Route         | Purpose                                                     |
+| --------------- | ------------- | ----------------------------------------------------------- |
+| `NotFound`      | `*`           | 404 page, for any path that doesn't match a route           |
+| `Forbidden`     | `/forbidden`  | 403 page, for when the user isn't allowed to see something  |
+| `ComponentTest` | `/components` | A page to try out components by hand, such as toasts/modals |
+| </br></br>      |
+| </br></br>      |
 
 ---
 
@@ -286,19 +302,21 @@ Returns `true` when the screen matches `MOBILE_QUERY`, and re-renders the compon
 
 ## Config
 
-| File                   | Exports                          | Purpose                                                                       |
-| ---------------------- | -------------------------------- | ----------------------------------------------------------------------------- |
-| `config/navigation.ts` | `navItems`                       | `{ label, path, icon }` entries for the sidebar                               |
-| `config/responsive.ts` | `MOBILE_QUERY`                   | The single definition of the small-screen breakpoint. Read by `useIsMobile()` |
-| `config/toast.ts`      | `DISMISS_AFTER_MS`, `MAX_TOASTS` | Time on screen per variant, and maximum shown at once                         |
+| File                   | Exports                                      | Purpose                                                                       |
+| ---------------------- | -------------------------------------------- | ----------------------------------------------------------------------------- |
+| `config/app.ts`        | `APP_NAME`, `APP_DESCRIPTION`, `APP_VERSION` | Shown in the sidebar and on the About page                                    |
+| `config/navigation.ts` | `navItems`                                   | `{ label, path, icon }` entries for the sidebar                               |
+| `config/responsive.ts` | `MOBILE_QUERY`                               | The single definition of the small-screen breakpoint. Read by `useIsMobile()` |
+| `config/toast.ts`      | `DISMISS_AFTER_MS`, `MAX_TOASTS`             | Time on screen per variant, and maximum shown at once                         |
 | </br></br>             |
 
 ---
 
 ## Global CSS
 
-| File                 | Contents                                                                                                                               |
-| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `styles/themes.css`  | Colour, spacing and shadow variables for light and dark                                                                                |
-| `styles/buttons.css` | `.btn`, `.btn-secondary`, `.btn-danger`, `.btn-block`                                                                                  |
-| `styles/styles.css`  | Base styles and shared classes: `.page`, `.page-center`, `.stack`, `.card`, `.field`, `.input`, `.select`, `.text-muted`, `.auth-card` |
+| File                | Contents                                                                                                                               |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `styles/themes.css` | Colour, spacing and shadow variables for light and dark                                                                                |
+| `styles/reset.css`  | Removes browser default styles, so every browser starts from the same base                                                             |
+| `styles/styles.css` | Base styles and shared classes: `.page`, `.page-center`, `.stack`, `.card`, `.field`, `.input`, `.select`, `.text-muted`, `.auth-card` |
+|                     | Buttons: `.btn`, `.btn-secondary`, `.btn-danger`, `.btn-block`, and `.button-row` to lay out a group of buttons                        |
