@@ -177,10 +177,10 @@ Light and dark are done with CSS variables.
 1. `themes.css` defines tokens (`--surface`, `--accent`, `--content-text` ...) in `:root` (light).
 2. The same tokens are redefined under `[data-theme='dark']`.
 3. Components only use the tokens, never fixed colours, so both themes work automatically.
-4. `ThemeProvider` sets `data-theme` on `<html>` and saves the choice to `localStorage`.
+4. `ThemeProvider` sets `data-theme` on `<html>` and saves the choice to `localStorage`. It also copies `--content-bg` into the `theme-color` meta tags, so the browser's own UI (such as the mobile address bar) matches the page.
    </br></br>
 
-The initial theme is the saved choice, or else the system preference (`prefers-color-scheme`).
+The initial theme is the saved choice, or else the system preference (`prefers-color-scheme`). Until the user picks a theme, `ThemeProvider` also follows the system preference if it changes while the app is open.
 </br></br>
 
 ### Why `public/theme-init.js`
@@ -230,14 +230,14 @@ Anything that is a value you might tune lives in `src/config/`, as exported cons
 
 - Toasts use `role="alert"` (errors) or `role="status"` (others), inside an `aria-live` container.
 - Icon-only buttons have `aria-label`.
-- A visible focus ring comes from `--focus-ring`.
+- Keyboard focus always shows an outline (`:focus-visible` in `reset.css`). The sidebar uses `--sidebar-focus` for it, as the accent is too faint on the dark sidebar in the light theme. Inputs and dropdowns also get a glow from `--focus-ring`.
   </br></br>
 
 ## Conventions
 
 - Prefer `const` and `let`, never `var`.
 - Formatting and comment style: [style-guide.md](style-guide.md).
-- Dummy pages don't have real behaviour. Places to connect real code are marked with `@todo` comments (for example, saving in `FormTemplate`, and cancelling in `CancelButton`).
+- Dummy pages don't have real behaviour. Places to connect real code are marked with `@todo` comments (for example, saving in `FormTemplate`, submitting in `SubmitTemplate`, and cancelling in `CancelButton`).
   </br></br>
 
 ## Known gaps (it's a template)

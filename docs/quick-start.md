@@ -22,7 +22,7 @@ Other commands: `npm run build` (production build into `dist/`), `npm run previe
 
 > [!NOTE]
 > `npm run dev` is for development only.
-> For production, run `npm run build`, then serve the `dist/` folder with a static web server, such as nginx.
+> For production, run `npm run build`, then serve the `dist/` folder with a static web server, such as nginx. See [7. Serve it in production](#7-serve-it-in-production).
 > You don't need to replace Vite. Its build step creates the production files.
 > </br></br>
 
@@ -175,6 +175,35 @@ It resolves to `true` if the user confirms, and `false` if they cancel or close 
 Colours are CSS variables in `src/styles/themes.css`. Light values are in `:root`, dark overrides are in `[data-theme='dark']`. Change `--accent` in both blocks to re-brand the app.
 
 Always check both themes after a change.
+</br></br>
+
+## 7. Serve it in production
+
+Run `npm run build`, then copy the `dist/` folder to a static web server, such as nginx.
+
+**Send every page to `index.html`.** The app uses client-side routing (`BrowserRouter`), so a path like `/settings` only exists in the browser. If someone refreshes that page or opens a bookmark, the server looks for a file called `settings`, doesn't find one, and shows its own 404. Instead, have the server send `index.html` for any path that isn't a real file, and React Router shows the right page:
+
+```nginx
+location / {
+    try_files $uri $uri/ /index.html;
+}
+```
+
+</br></br>
+
+**Add security headers.** This matters most when the interface controls a device. A starting point for nginx, in the `server` block:
+
+```nginx
+add_header Content-Security-Policy "default-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'" always;
+add_header X-Content-Type-Options "nosniff" always;
+add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+```
+
+- `Content-Security-Policy` only lets the page load scripts, styles and data from its own server, and `frame-ancestors 'none'` stops other sites showing it in a frame (clickjacking). If the app calls an API on another address, add it with `connect-src`, such as `connect-src 'self' https://api.example.com`.
+- `X-Content-Type-Options` stops the browser guessing what type a file is.
+- `Referrer-Policy` stops full URLs being sent to other sites.
+
+Serve the app over HTTPS, especially if users sign in.
 </br></br>
 
 ## Where next?

@@ -4,6 +4,8 @@
  * @exports SubmitTemplate
  */
 
+import type { SubmitEvent } from "react";
+import { useLocation, useNavigate } from "react-router";
 import { TextField, type TextFieldProps } from "../molecules/TextField";
 
 interface SubmitTemplateProps {
@@ -15,7 +17,7 @@ interface SubmitTemplateProps {
   textFields: TextFieldProps[];
   /** The label on the submit button */
   submitLabel: string;
-  /** The label on the cancel button */
+  /** The label on the cancel button, which goes back to the previous page. No cancel button if omitted */
   cancelLabel?: string;
 }
 
@@ -32,7 +34,7 @@ interface SubmitTemplateProps {
  * @param textFields[].placeholder - Hint text shown inside the empty input
  * @param textFields[].autoComplete - What the browser may autofill, such as 'username' or 'current-password'
  * @param submitLabel - The label on the submit button
- * @param cancelLabel - The label on the cancel button
+ * @param cancelLabel - The label on the cancel button, which goes back to the previous page. No cancel button if omitted
  */
 export function SubmitTemplate({
   title,
@@ -41,10 +43,36 @@ export function SubmitTemplate({
   submitLabel,
   cancelLabel,
 }: SubmitTemplateProps) {
+  // Hooks must be called at the top of the component, not inside the handlers
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  const handleSubmit = (e: SubmitEvent<HTMLFormElement>) => {
+    // Stop the browser's default full-page form submit
+    e.preventDefault();
+
+    /**
+     * @todo Send the form's values, such as to a login API, and show a toast if it fails
+     */
+  };
+
+  /**
+   * Leaves the form, going back to the previous page.
+   * If the form was the first page opened (such as from a bookmark), there's no page in the app to go back to, so go home instead.
+   */
+  const handleCancel = () => {
+    // React Router gives the first page of a visit the key 'default'
+    if (location.key === "default") {
+      navigate("/");
+    } else {
+      navigate(-1);
+    }
+  };
+
   return (
     <div className="page-center">
       <title>{title}</title>
-      <form className="card auth-card" onSubmit={(e) => e.preventDefault()}>
+      <form className="card auth-card" onSubmit={handleSubmit}>
         <h1>{title}</h1>
         {description && <p className="text-muted">{description}</p>}
 
@@ -61,7 +89,11 @@ export function SubmitTemplate({
 
           {/* Cancel button is optional for forms like logins */}
           {cancelLabel && (
-            <button className="btn btn-block btn-danger" type="button">
+            <button
+              className="btn btn-block btn-danger"
+              type="button"
+              onClick={handleCancel}
+            >
               {cancelLabel}
             </button>
           )}

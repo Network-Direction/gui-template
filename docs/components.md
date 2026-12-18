@@ -76,11 +76,12 @@ A labelled `<select>`.
 
 A checkbox with a description, for on/off settings.
 
-| Prop            | Type            | Notes                           |
-| --------------- | --------------- | ------------------------------- |
-| `label`         | `string`        | Bold text above the description |
-| `description`   | `string`        |                                 |
-| `defaultState?` | `'on' \| 'off'` | Default `'on'`                  |
+| Prop            | Type            | Notes                                                                                        |
+| --------------- | --------------- | -------------------------------------------------------------------------------------------- |
+| `label`         | `string`        | Bold text above the description                                                              |
+| `name`          | `string`        | The checkbox's form name, and the React `key` in `FormTemplate`, so keep it unique on a page |
+| `description`   | `string`        |                                                                                              |
+| `defaultState?` | `'on' \| 'off'` | Default `'on'`                                                                               |
 
 </br></br>
 
@@ -243,7 +244,7 @@ Each field has a `kind` plus that component's own props:
 
 ### SubmitTemplate
 
-A single centred card form, for login and similar.
+A single centred card form, for login and similar. Submit has a `@todo` for sending the values. Cancel goes back to the previous page, or to the home page if the form was the first page opened.
 
 | Prop           | Type                                   |
 | -------------- | -------------------------------------- |
@@ -280,7 +281,7 @@ const { theme, toggleTheme } = useTheme();
 // theme: 'light' | 'dark'
 ```
 
-The provider sets `data-theme` on `<html>` and saves the choice in `localStorage` under the key `theme`.
+The provider sets `data-theme` on `<html>` and saves the choice in `localStorage` under the key `theme`. Until a choice is saved, it follows the system setting, including changes while the app is open. It also keeps the browser's `theme-color` in step with the page.
 </br></br>
 
 ### Toast: `useToast()`

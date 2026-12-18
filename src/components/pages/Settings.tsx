@@ -36,7 +36,7 @@ export function Settings() {
             {
               kind: "toggle",
               label: "Notifications",
-              name: "Notifications",
+              name: "notifications",
               description: "Receive alerts when something needs attention.",
               defaultState: "on",
             },
@@ -62,7 +62,7 @@ export function Settings() {
             {
               kind: "toggle",
               label: "Auto Reconnect",
-              name: "Auto Reconnect",
+              name: "auto-reconnect",
               description: "Reconnect automatically if the connection drops.",
               defaultState: "off",
             },

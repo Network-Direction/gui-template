@@ -21,6 +21,22 @@ function getInitialTheme(): Theme {
 }
 
 /**
+ * Whether the user has chosen a theme. A choice is only saved when they toggle the theme.
+ * Uses the same check as public/theme-init.js.
+ *
+ * @returns true if a valid theme is saved in local storage
+ */
+function hasSavedTheme(): boolean {
+  try {
+    const saved = localStorage.getItem("theme");
+    return saved === "light" || saved === "dark";
+  } catch {
+    // Local storage can't be read, so nothing can have been saved
+    return false;
+  }
+}
+
+/**
  * Provides the current theme and a toggle function to children
  *
  * @param children - The child nodes that the theme applies to
@@ -31,7 +47,30 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   // Runs outside the Sidebar, so the theme applies on every page, including login (which doesn't use the sidebar)
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
+
+    /* Match the browser's own UI (such as the mobile address bar) to the page.
+       The colour is read from the CSS, so it is still only defined in themes.css.
+       Both theme-color tags in index.html are updated, as the browser picks between them using the OS setting */
+    const pageColour = getComputedStyle(document.documentElement)
+      .getPropertyValue("--content-bg")
+      .trim();
+    document
+      .querySelectorAll('meta[name="theme-color"]')
+      .forEach((meta) => meta.setAttribute("content", pageColour));
   }, [theme]);
+
+  /* Follow the OS setting if it changes while the app is open, such as automatic dark mode at sunset.
+     Only until the user picks a theme. After that, their saved choice wins */
+  useEffect(() => {
+    const darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
+
+    const followSystem = () => {
+      if (!hasSavedTheme()) setTheme(darkQuery.matches ? "dark" : "light");
+    };
+
+    darkQuery.addEventListener("change", followSystem);
+    return () => darkQuery.removeEventListener("change", followSystem);
+  }, []);
 
   /**
    * Switches between light and dark themes.

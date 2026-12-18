@@ -4,12 +4,14 @@
  * @exports ToggleRow
  */
 
+import { useId } from "react";
+
 import "./ToggleRow.css";
 
 export interface ToggleRowProps {
   /** The label to place above the row */
   label: string;
-  /** The name of the component */
+  /** The checkbox's name, used as its key when the form is submitted. Keep it unique on a page */
   name: string;
   /** A description to place beside the checkbox */
   description: string;
@@ -21,7 +23,7 @@ export interface ToggleRowProps {
  * A checkbox in a row, used for settings
  *
  * @param label - The label to place above the row
- * @param name - The name of the component
+ * @param name - The checkbox's name, used as its key when the form is submitted
  * @param description - A description to place beside the checkbox
  * @param defaultState - The default state for the checkbox
  */
@@ -31,18 +33,26 @@ export function ToggleRow({
   description,
   defaultState = "on",
 }: ToggleRowProps) {
+  // Unique ids, so the checkbox can point at its label and description
+  const labelId = useId();
+  const descriptionId = useId();
+
   return (
+    // The whole row is the label, so clicking anywhere on it toggles the checkbox
     <label className="setting-row">
       <span className="setting-row-text">
-        <strong>{label}</strong>
-        <span className="text-muted">{description}</span>
+        <strong id={labelId}>{label}</strong>
+        <span id={descriptionId} className="text-muted">
+          {description}
+        </span>
       </span>
       <input
         type="checkbox"
-        /* Lint: Form label must have accessible text */
-        aria-describedby={name}
-        aria-label={label ? label : description}
-        name={label ? label : "Check Box"}
+        name={name}
+        /* The row label wraps the description too, so screen readers would read both as the name.
+           Pointing at each part separately reads the label as the name, then the description */
+        aria-labelledby={labelId}
+        aria-describedby={descriptionId}
         defaultChecked={defaultState === "on"}
       />
     </label>

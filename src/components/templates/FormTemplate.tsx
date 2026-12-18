@@ -73,14 +73,14 @@ export function FormTemplate({ title, description, cards }: FormTemplateProps) {
           >
             {card.subheading && <h2>{card.subheading}</h2>}
 
-            {card.fields.map((field, index) => {
+            {card.fields.map((field) => {
               switch (field.kind) {
                 case "text":
                   return <TextField key={field.name} {...field} />;
                 case "dropdown":
                   return <DropDown key={field.name} {...field} />;
                 case "toggle":
-                  return <ToggleRow key={`toggle-${index}`} {...field} />;
+                  return <ToggleRow key={field.name} {...field} />;
               }
             })}
           </section>

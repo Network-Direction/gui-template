@@ -70,7 +70,7 @@ Components follow the atom, molecule, organism, template, page style. Component 
 
 | Document                                 | Contents                                                                      |
 | ---------------------------------------- | ----------------------------------------------------------------------------- |
-| [Quick Start](docs/quick-start.md)       | Get running, rename the app, add a page, use toasts and modals                |
+| [Quick Start](docs/quick-start.md)       | Get running, rename the app, add a page, use toasts and modals, deploy        |
 | [Architecture](docs/architecture.md)     | How the app works, folder structure, and why things are done the way they are |
 | [Components and API](docs/components.md) | Reference for each component, context, hook and config file                   |
 | [React Notes](docs/react_notes.md)       | Short notes on the React features used                                        |

@@ -4,6 +4,7 @@
   border-right: 1px solid var(--sidebar-edge);
   top: 0;
   height: 100vh; /* exactly one screen tall, so the toggle sits at the bottom */
+  height: 100dvh; /* mobile browsers: excludes the collapsing address bar (matches .layout) */
   box-sizing: border-box;
   flex-shrink: 0;
   transition: width 0.25s ease;
@@ -70,9 +71,13 @@
   font-weight: 600;
 }
 
+/* The sidebar is dark in both themes, and the light theme's accent is too faint on it for a focus outline */
+.sidebar :focus-visible {
+  outline-color: var(--sidebar-focus);
+}
+
 /* Small screens. The 'mobile' class is added by Sidebar (via useIsMobile), so the breakpoint is only defined in config/responsive.ts */
 .sidebar.mobile {
-  height: 100dvh;
   padding: 1rem 0.5rem;
 }
 
