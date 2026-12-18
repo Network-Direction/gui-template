@@ -20,10 +20,10 @@ export function ModalProvider({ children }: { children: ReactNode }) {
   /* An array of modal items, or an empty array when nothing is showing.
      This prevents a problem where multiple modals spawn, when there should only be one.
      This would mean that the first promise would not be resolved, as it would be overwritten.
-     Having an array means nothing gets over written, so all promises can be resolved correctly.
+     Having an array means nothing gets overwritten, so all promises can be resolved correctly.
   */
   const [queue, setQueue] = useState<ModalItem[]>([]);
-  const modal = queue[0]; // This is the modal currently on screen
+  const modal = queue.at(0); // This is the modal currently on screen
   const nextId = useRef<number>(0); // A counter for modal IDs
 
   // The promise: This will not resolve until the user clicks something, or presses escape
@@ -39,7 +39,7 @@ export function ModalProvider({ children }: { children: ReactNode }) {
     if (!modal) return; // Return if there is no modal on screen
 
     // The await finishes with true or false
-    modal?.resolve(confirmed);
+    modal.resolve(confirmed);
 
     // Finally, remove the modal from the screen
     const closingId = modal.id;

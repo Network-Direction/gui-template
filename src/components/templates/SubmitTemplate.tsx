@@ -6,7 +6,7 @@
 
 import { TextField, type TextFieldProps } from "../molecules/TextField";
 
-interface AuthTemplateProps {
+interface SubmitTemplateProps {
   /** The title, placed within the card */
   title: string;
   /** Optional text to place under the title */
@@ -40,9 +40,10 @@ export function SubmitTemplate({
   textFields,
   submitLabel,
   cancelLabel,
-}: AuthTemplateProps) {
+}: SubmitTemplateProps) {
   return (
     <div className="page-center">
+      <title>{title}</title>
       <form className="card auth-card" onSubmit={(e) => e.preventDefault()}>
         <h1>{title}</h1>
         {description && <p className="text-muted">{description}</p>}

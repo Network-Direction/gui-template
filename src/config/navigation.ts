@@ -16,8 +16,11 @@ import {
 
 // The type structure for a navigation item
 interface NavItem {
+  /** A label (name) for the navigation item */
   label: string;
+  /** The URL path to link to */
   path: string;
+  /** The fa6 icon type, used with displaying icons */
   icon: IconType;
 }
 

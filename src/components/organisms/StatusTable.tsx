@@ -7,8 +7,7 @@
 
 import "./StatusTable.css";
 
-import { type ActivityRowProps } from "../molecules/ActivityRow";
-import { ActivityRow } from "../molecules/ActivityRow";
+import { ActivityRow, type ActivityRowProps } from "../molecules/ActivityRow";
 
 export interface StatusTableProps {
   /** The title of the table */

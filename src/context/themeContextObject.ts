@@ -13,10 +13,10 @@ export type Theme = "light" | "dark";
 
 // The value shared through the theme context
 interface ThemeContextValue {
-  // Variable containing the theme
+  /** Variable containing the theme */
   theme: Theme;
 
-  // Variable containing a function to change the theme
+  /** Variable containing a function to change the theme */
   toggleTheme: () => void;
 }
 

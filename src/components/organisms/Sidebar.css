@@ -86,7 +86,7 @@
   left: 0;
   z-index: 100;
   width: min(240px, 80vw);
-  box-shadow: 4px 0 16px rgba(0, 0, 0, 0.35);
+  box-shadow: var(--box-shadow);
 }
 
 /* Keep the content clear of the collapsed rail the open sidebar was occupying */

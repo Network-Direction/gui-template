@@ -9,7 +9,7 @@
   try {
     saved = localStorage.getItem("theme");
   } catch {
-    console.error("Could not read from local storage");
+    console.warn("Could not read from local storage");
   }
 
   const dark = window.matchMedia("(prefers-color-scheme: dark)").matches;

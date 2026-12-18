@@ -5,16 +5,16 @@
  */
 
 import { useState, useRef, useEffect } from "react";
-import { NavLink } from "react-router-dom";
+import { NavLink } from "react-router";
 
 import "./Sidebar.css";
 
 // Variables
-import { navItems } from "../../config/navigation.ts";
+import { navItems } from "../../config/navigation";
 import { APP_NAME } from "../../config/app";
 
 // Hooks
-import { useIsMobile } from "../../hooks/useIsMobile.ts";
+import { useIsMobile } from "../../hooks/useIsMobile";
 
 // Molecules
 import { ThemeToggle } from "../molecules/ThemeToggle";

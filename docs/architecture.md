@@ -50,14 +50,15 @@ gui-template/
 
 Components are grouped by how much they contain, not by what they do.
 
-| Level      | Rule of thumb                             | Example                           |
-| ---------- | ----------------------------------------- | --------------------------------- |
-| Atom       | One element, no children components       | `Badge`                           |
-| Molecule   | A few atoms working together              | `StatusCard` (text and a `Badge`) |
-| Organism   | A section of a page, may hold state       | `Sidebar`                         |
-| Template   | A page layout with slots, no real content | `FormTemplate`                    |
-| Page       | A template filled with real content       | `Settings`                        |
-| </br></br> |
+| Level    | Rule of thumb                             | Example                           |
+| -------- | ----------------------------------------- | --------------------------------- |
+| Atom     | One element, no children components       | `Badge`                           |
+| Molecule | A few atoms working together              | `StatusCard` (text and a `Badge`) |
+| Organism | A section of a page, may hold state       | `Sidebar`                         |
+| Template | A page layout with slots, no real content | `FormTemplate`                    |
+| Page     | A template filled with real content       | `Settings`                        |
+
+</br></br>
 
 **Why:** it gives a clear answer to "where does this file go?", and it stops pages becoming large files of markup. Imports only go downwards (a page uses templates, a template uses organisms, and so on).
 
@@ -86,7 +87,8 @@ The template uses a `switch` on `kind` to choose the component, and TypeScript n
 - A new page is about 20 lines.
 - Layout and style stay consistent, because they only exist once.
 - The data could later come from a device or an API, with the template unchanged.
-- Adding a new kind of field is one change in the template, and TypeScript flags any `switch` that misses it.
+- Adding a new kind of field is one change in the template. Inside each `case`, TypeScript checks that the props match that component.
+  Note: TypeScript does not currently flag a `switch` that misses a `kind`. A missed one renders nothing. Enabling `noImplicitReturns` in `tsconfig.app.json` would make it an error.
   </br></br>
 
 ## Routing and layout
@@ -121,12 +123,13 @@ ThemeProvider
 
 Each provides a small API through context, and a hook for reading it:
 
-| Feature    | Provider           | Hook         | State                                |
-| ---------- | ------------------ | ------------ | ------------------------------------ |
-| Theme      | `ThemeContext.tsx` | `useTheme()` | `theme` and `toggleTheme`            |
-| Toasts     | `ToastContext.tsx` | `useToast()` | `success`, `error`, `info` functions |
-| Modals     | `ModalContext.tsx` | `useModal()` | `confirm` function                   |
-| </br></br> |
+| Feature | Provider           | Hook         | State                                |
+| ------- | ------------------ | ------------ | ------------------------------------ |
+| Theme   | `ThemeContext.tsx` | `useTheme()` | `theme` and `toggleTheme`            |
+| Toasts  | `ToastContext.tsx` | `useToast()` | `success`, `error`, `info` functions |
+| Modals  | `ModalContext.tsx` | `useModal()` | `confirm` function                   |
+
+</br></br>
 
 ### Why context, objects and hooks are in separate files
 
@@ -214,7 +217,7 @@ Other notes:
 
 - The sidebar starts collapsed on small screens, collapses or expands when the breakpoint is crossed, and closes itself after navigation on mobile (where it overlays the page).
 - Other layout CSS uses relative sizing, so pages reflow without special cases.
-- `Modal.css` has its own `30rem` query for the dialog width. That's about the dialog's size, not the app breakpoint.
+- `Modal.css` has its own `30rem` query, which stacks the dialog's buttons when the dialog is narrow. That's about the dialog's size, not the app breakpoint. The dialog's width uses `min()`, so it never needs a query.
 - To make a new component responsive, call `useIsMobile()` and add the `mobile` class.
   </br></br>
 

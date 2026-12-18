@@ -5,7 +5,7 @@
 
 import "./PageHeader.css";
 
-interface HeaderProps {
+interface PageHeaderProps {
   /** The title of the page */
   title: string;
   /** An optional description of the page */
@@ -18,7 +18,7 @@ interface HeaderProps {
  * @param title - The title of the page.
  * @param description - An optional description of the page.
  */
-export function PageHeader({ title, description }: HeaderProps) {
+export function PageHeader({ title, description }: PageHeaderProps) {
   return (
     <header className="page-header">
       <h1>{title}</h1>

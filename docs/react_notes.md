@@ -7,8 +7,8 @@ Most people can ignore this, as there's nothing here that's not in a tutorial.
 
 ## ReactRouter
 
-`import { BrowserRouter, Routes, Route, Outlet } from 'react-router-dom';`
-`import { NavLink } from 'react-router-dom';`
+`import { BrowserRouter, Routes, Route, Outlet } from 'react-router';`
+`import { NavLink } from 'react-router';`
 </br></br>
 
 ### BrowserRouter and Routes

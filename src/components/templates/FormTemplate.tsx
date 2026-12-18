@@ -61,17 +61,14 @@ export function FormTemplate({ title, description, cards }: FormTemplateProps) {
 
   return (
     <div className="page stack">
+      <title>{title}</title>
       <PageHeader title={title} description={description} />
 
       {/* One form for the whole page, so Save submits every card's fields */}
       <form className="stack" onSubmit={handleSubmit}>
         {cards.map((card, cardIndex) => (
           <section
-            key={
-              card.subheading
-                ? `card-${card.subheading}`
-                : `card-${card.subheading}${cardIndex}`
-            }
+            key={card.subheading ?? `card-${cardIndex}`}
             className="card"
           >
             {card.subheading && <h2>{card.subheading}</h2>}

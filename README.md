@@ -11,7 +11,7 @@ Built with React, TypeScript and Vite. The pages are dummies, so you can replace
 
 - Responsive design (the sidebar collapses on small screens)
 - Collapsible sidebar for navigation
-- Light and dark mode (defaults to the system setting on first load, and remembers the state after that)
+- Light and dark mode (follows the system setting until the user picks a theme, then remembers their choice)
 - Toast notifications (`success`, `error`, `info`)
 - Confirmation modals (`await`-able, with a danger style)
 - Data-driven page templates, so a new page is mostly configuration
@@ -26,7 +26,7 @@ Built with React, TypeScript and Vite. The pages are dummies, so you can replace
 
 ## Requirements
 
-Requires Node.js.
+Requires Node.js 20.19 or later, or 22.12 or later (the versions Vite 8 supports).
 
 ```bash
 npm install
@@ -47,7 +47,8 @@ For the full walkthrough (rename the app, add a page, use toasts and modals), se
 | `npm run preview` | Serves the production build locally                                                                            |
 | `npm run lint`    | Runs ESLint                                                                                                    |
 | `npm run check`   | Runs all checks (types, lint, format, unused code, build, audit). See [Project Checks](docs/project-checks.md) |
-| </br></br>        |
+
+</br></br>
 
 ## Project layout
 

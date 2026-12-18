@@ -6,7 +6,7 @@
 
 import "./MainLayout.css";
 
-import { Outlet } from "react-router-dom";
+import { Outlet } from "react-router";
 
 // Organisms
 import { Sidebar } from "../organisms/Sidebar";

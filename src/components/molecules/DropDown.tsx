@@ -23,12 +23,7 @@ export interface DropDownProps {
  * @param placeholder - The default non-selectable value in the list
  * @param options - An array of strings to add as selectable options
  */
-export function DropDown({
-  label,
-  name: name,
-  placeholder,
-  options,
-}: DropDownProps) {
+export function DropDown({ label, name, placeholder, options }: DropDownProps) {
   return (
     <div className="field">
       <label htmlFor={name}>{label}</label>

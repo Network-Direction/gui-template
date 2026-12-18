@@ -28,14 +28,9 @@ function getInitialTheme(): Theme {
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setTheme] = useState<Theme>(getInitialTheme);
 
-  // Runs outside the Sidebar, so the saved theme applies on every page, including login (which doesn't use the sidebar)
+  // Runs outside the Sidebar, so the theme applies on every page, including login (which doesn't use the sidebar)
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
-    try {
-      localStorage.setItem("theme", theme);
-    } catch {
-      console.warn("Could not save theme to local storage");
-    }
   }, [theme]);
 
   /**
@@ -45,6 +40,14 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
    */
   const toggleTheme = () => {
     const next: Theme = theme === "light" ? "dark" : "light";
+
+    /* Only save when the user chooses a theme (not on first load).
+       Until then nothing is saved, so theme-init.js keeps following the OS setting on each visit */
+    try {
+      localStorage.setItem("theme", next);
+    } catch {
+      console.warn("Could not save theme to local storage");
+    }
 
     const applyTheme = () => {
       // Set the attribute here as well as in the effect, so the new theme is in place before the browser takes its 'after' snapshot

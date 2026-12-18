@@ -12,7 +12,7 @@ This is a script defined in `package.json`.
 
 It will perform several checks, and stop as soon as one finds an error.
 
-This script runs the checks below.
+This script runs each check below, except `npm outdated`, which only reports newer versions and is run by hand.
 
 ## Manual Checks
 
@@ -32,10 +32,10 @@ npm audit
 
 </br></br>
 
-Type checking.
+Type checking. The `-b` (build) flag is needed: the root `tsconfig.json` only references the app and node configs, and plain `tsc` doesn't follow references, so it would check no files.
 
 ```bash
-npx tsc --noEmit
+npx tsc -b
 ```
 
 </br></br>
@@ -51,7 +51,7 @@ npm run lint
 Check formatting
 
 ```bash
-npx prettier .
+npx prettier --check .
 ```
 
 </br></br>

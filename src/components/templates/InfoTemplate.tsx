@@ -56,6 +56,7 @@ export function InfoTemplate({
 }: InfoTemplateProps) {
   return (
     <div className="page stack">
+      <title>{title}</title>
       <PageHeader title={title} description={description} />
       {entries.map((entry, index) => (
         <Fragment key={index}>{renderEntry(entry)}</Fragment>

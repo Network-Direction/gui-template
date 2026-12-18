@@ -13,20 +13,22 @@ Optional props are marked with `?`.
 
 `components/atoms/Badge.tsx`. A small coloured label.
 
-| Prop       | Type                                 | Notes           |
-| ---------- | ------------------------------------ | --------------- |
-| `type`     | `'success' \| 'warning' \| 'danger'` | Sets the colour |
-| `label`    | `string`                             | Text shown      |
-| </br></br> |
+| Prop    | Type                                 | Notes           |
+| ------- | ------------------------------------ | --------------- |
+| `type`  | `'success' \| 'warning' \| 'danger'` | Sets the colour |
+| `label` | `string`                             | Text shown      |
+
+</br></br>
 
 ### CancelButton
 
-`components/atoms/CancelButton.tsx`. A secondary button that asks "Discard changes?" in a modal (using `useModal()`). What happens after the user confirms is still a placeholder.
+`components/atoms/CancelButton.tsx`. A red (danger style) button that asks "Discard changes?" in a modal (using `useModal()`). What happens after the user confirms is still a placeholder.
 
 | Prop          | Type     | Notes              |
 | ------------- | -------- | ------------------ |
 | `buttonLabel` | `string` | Text on the button |
-| </br></br>    |
+
+</br></br>
 
 ### PageHeader
 
@@ -36,7 +38,8 @@ Optional props are marked with `?`.
 | -------------- | -------- |
 | `title`        | `string` |
 | `description?` | `string` |
-| </br></br>     |
+
+</br></br>
 
 ---
 
@@ -53,7 +56,8 @@ A labelled text input. Used by `FormTemplate` and `SubmitTemplate`.
 | `type?`         | `string` | Input type. Default `"text"` (use `"password"` etc.)                                                      |
 | `placeholder?`  | `string` | Hint text shown in the empty input                                                                        |
 | `autoComplete?` | `string` | Browser autofill hint, such as `"username"` or `"current-password"`                                       |
-| </br></br>      |
+
+</br></br>
 
 ### DropDown
 
@@ -65,7 +69,8 @@ A labelled `<select>`.
 | `name`        | `string`   | `id` / `htmlFor`, and unique key |
 | `placeholder` | `string`   | Disabled first option            |
 | `options`     | `string[]` | Selectable values                |
-| </br></br>    |
+
+</br></br>
 
 ### ToggleRow
 
@@ -76,29 +81,32 @@ A checkbox with a description, for on/off settings.
 | `label`         | `string`        | Bold text above the description |
 | `description`   | `string`        |                                 |
 | `defaultState?` | `'on' \| 'off'` | Default `'on'`                  |
-| </br></br>      |
+
+</br></br>
 
 ### StatusCard
 
 A card showing one status value.
 
-| Prop       | Type         |
-| ---------- | ------------ |
-| `title`    | `string`     |
-| `value`    | `string`     |
-| `badge?`   | `BadgeProps` |
-| </br></br> |
+| Prop     | Type         |
+| -------- | ------------ |
+| `title`  | `string`     |
+| `value`  | `string`     |
+| `badge?` | `BadgeProps` |
+
+</br></br>
 
 ### ActivityRow
 
 A table row (`<tr>`) for an event. Must be placed inside a table.
 
-| Prop       | Type         |
-| ---------- | ------------ |
-| `event`    | `string`     |
-| `time`     | `string`     |
-| `status`   | `BadgeProps` |
-| </br></br> |
+| Prop     | Type         |
+| -------- | ------------ |
+| `event`  | `string`     |
+| `time`   | `string`     |
+| `status` | `BadgeProps` |
+
+</br></br>
 
 ### FormButtons
 
@@ -109,10 +117,11 @@ Save (submit) and Cancel buttons. Cancel is a `CancelButton`, which opens a conf
 
 Sidebar button that switches theme using `useTheme()`.
 
-| Prop       | Type      | Notes                                                    |
-| ---------- | --------- | -------------------------------------------------------- |
-| `isOpen`   | `boolean` | Whether the sidebar is expanded (shows text label if so) |
-| </br></br> |
+| Prop     | Type      | Notes                                                    |
+| -------- | --------- | -------------------------------------------------------- |
+| `isOpen` | `boolean` | Whether the sidebar is expanded (shows text label if so) |
+
+</br></br>
 
 ### Toast
 
@@ -130,7 +139,8 @@ A confirmation dialog built on the native `<dialog>` element. Opened by `useModa
 | `cancelLabel?`     | `string`                       | Default `"Cancel"`           |
 | `variant?`         | `'default' \| 'danger'`        | Changes the icon and styling |
 | `onDismiss`        | `(confirmed: boolean) => void` | Supplied by the provider     |
-| </br></br>         |
+
+</br></br>
 
 ---
 
@@ -148,17 +158,19 @@ A responsive grid of `StatusCard`s.
 | Prop          | Type                |
 | ------------- | ------------------- |
 | `statusCards` | `StatusCardProps[]` |
-| </br></br>    |
+
+</br></br>
 
 ### StatusTable
 
 A titled table of `ActivityRow`s.
 
-| Prop       | Type                 |
-| ---------- | -------------------- |
-| `title`    | `string`             |
-| `rows`     | `ActivityRowProps[]` |
-| </br></br> |
+| Prop    | Type                 |
+| ------- | -------------------- |
+| `title` | `string`             |
+| `rows`  | `ActivityRowProps[]` |
+
+</br></br>
 
 ### InfoCard
 
@@ -168,7 +180,8 @@ A card with a subheading and paragraphs.
 | ------------ | ----------------------------------------- | -------------------------------- |
 | `subheading` | `string`                                  |                                  |
 | `contents`   | `{ text: string; secondary?: boolean }[]` | `secondary` makes the text muted |
-| </br></br>   |
+
+</br></br>
 
 ### ToastContainer
 
@@ -193,16 +206,18 @@ A read-only page made of any mix of sections.
 | `title`       | `string`        |
 | `description` | `string`        |
 | `entries`     | `ContentType[]` |
-| </br></br>    |
+
+</br></br>
 
 Each entry has a `kind`:
 
-| `kind`     | Extra props              | Renders       |
-| ---------- | ------------------------ | ------------- |
-| `"info"`   | `subheading`, `contents` | `InfoCard`    |
-| `"grid"`   | `statusCards`            | `StatusGrid`  |
-| `"table"`  | `title`, `rows`          | `StatusTable` |
-| </br></br> |
+| `kind`    | Extra props              | Renders       |
+| --------- | ------------------------ | ------------- |
+| `"info"`  | `subheading`, `contents` | `InfoCard`    |
+| `"grid"`  | `statusCards`            | `StatusGrid`  |
+| `"table"` | `title`, `rows`          | `StatusTable` |
+
+</br></br>
 
 ### FormTemplate
 
@@ -213,7 +228,8 @@ A settings-style page. One `<form>`, so one Save and Cancel for the page. Save c
 | `title`       | `string`                                           |
 | `description` | `string`                                           |
 | `cards`       | `{ subheading?: string; fields: FieldConfig[] }[]` |
-| </br></br>    |
+
+</br></br>
 
 Each field has a `kind` plus that component's own props:
 
@@ -222,7 +238,8 @@ Each field has a `kind` plus that component's own props:
 | `"text"`     | `TextField` |
 | `"dropdown"` | `DropDown`  |
 | `"toggle"`   | `ToggleRow` |
-| </br></br>   |
+
+</br></br>
 
 ### SubmitTemplate
 
@@ -235,7 +252,8 @@ A single centred card form, for login and similar.
 | `textFields`   | `TextFieldProps[]`                     |
 | `submitLabel`  | `string`                               |
 | `cancelLabel?` | `string` (no cancel button if omitted) |
-| </br></br>     |
+
+</br></br>
 
 ---
 
@@ -248,8 +266,8 @@ A single centred card form, for login and similar.
 | `NotFound`      | `*`           | 404 page, for any path that doesn't match a route           |
 | `Forbidden`     | `/forbidden`  | 403 page, for when the user isn't allowed to see something  |
 | `ComponentTest` | `/components` | A page to try out components by hand, such as toasts/modals |
-| </br></br>      |
-| </br></br>      |
+
+</br></br>
 
 ---
 
@@ -308,7 +326,8 @@ Returns `true` when the screen matches `MOBILE_QUERY`, and re-renders the compon
 | `config/navigation.ts` | `navItems`                                   | `{ label, path, icon }` entries for the sidebar                               |
 | `config/responsive.ts` | `MOBILE_QUERY`                               | The single definition of the small-screen breakpoint. Read by `useIsMobile()` |
 | `config/toast.ts`      | `DISMISS_AFTER_MS`, `MAX_TOASTS`             | Time on screen per variant, and maximum shown at once                         |
-| </br></br>             |
+
+</br></br>
 
 ---
 

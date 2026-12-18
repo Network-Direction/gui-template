@@ -3,9 +3,13 @@
 Get the template running, then make it yours.
 </br></br>
 
+> [!NOTE]
+> If you are using AI, such as copilot or claude, give it instructions to read the style-guide.md file.
+> </br></br>
+
 ## 1. Run it
 
-Requires Node.js. `npm install` also installs Vite, which shows changes in real time.
+Requires Node.js 20.19+ or 22.12+. `npm install` also installs Vite, which shows changes in real time.
 
 ```bash
 npm install
@@ -34,7 +38,8 @@ The name appears in a few places. The sidebar and About page read from one confi
 | Installed-app name | `name` and `short_name` in `public/site.webmanifest`                |
 | Icons              | Replace the images in `public/` (keep the same file names)          |
 | Browser UI colour  | `theme-color` in `index.html` and `public/site.webmanifest`         |
-| </br></br>         |
+
+</br></br>
 
 ## 3. Add a page and a nav item
 
@@ -74,7 +79,8 @@ Pick the template that suits the page:
 | `InfoTemplate`   | Read-only information, status                          | `info`, `grid`, `table`      |
 | `FormTemplate`   | Settings, configuration (one Save/Cancel for the page) | `text`, `dropdown`, `toggle` |
 | `SubmitTemplate` | A single centred form, such as login                   | `textFields`, `submitLabel`  |
-| </br></br>       |
+
+</br></br>
 
 > [!NOTE]
 > If you know what you're doing, feel free to create your own templates!
